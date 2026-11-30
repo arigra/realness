@@ -56,8 +56,15 @@ def gate():
     sel = json.loads((RES / "selected.json").read_text())
     tm = load("val", "tmvanet")
     ratio = CFG["gate"]["ratio"]
-    bar = ratio * tm["primary"]
-    print(f"TMVA-Net projected ({tm['variant']}): val primary {tm['primary']:.4f}; bar {ratio:.2f} x = {bar:.4f}")
+    # Threshold (Ari, 2026-11-30): ratio x TMVA-Net val primary / GT round-trip ceiling, the ceiling being what
+    # the val ground-truth masks score through the final converter settings (scripts/rd_gate_checks.py).
+    chk = json.loads((RES / "checks.json").read_text())
+    sel_conv = json.loads((RES / "tmvanet_variant.json").read_text())
+    assert chk["roundtrip_calibrated_join"] == sel_conv["join_by_class"], "ceiling not from the final converter"
+    ceiling = chk["roundtrip_calibrated_primary"]
+    bar = ratio * tm["primary"] / ceiling
+    print(f"TMVA-Net projected ({tm['variant']}): val primary {tm['primary']:.4f}; GT round-trip ceiling "
+          f"{ceiling:.4f}; bar {ratio:.2f} x {tm['primary']:.4f} / {ceiling:.4f} = {bar:.4f}")
     seeds = CFG["gate"]["seeds"] + [CFG["gate"]["extra_seed"]]
     res = {}
     for s in seeds:
@@ -65,7 +72,7 @@ def gate():
         r = load("val", n)
         if r:
             res[s] = r["primary"]
-            print(f"seed {s} {n:28s} val primary {r['primary']:.4f}  ratio {r['primary'] / tm['primary']:.3f}  "
+            print(f"seed {s} {n:28s} val primary {r['primary']:.4f}  ratio {r['primary'] / (tm['primary'] / ceiling):.3f}  "
                   f"{'pass' if r['primary'] >= bar else 'fail'}")
     a, b = CFG["gate"]["seeds"]
     if a not in res or b not in res:
@@ -78,7 +85,7 @@ def gate():
     else:
         print(f"seeds split: run seed {CFG['gate']['extra_seed']}; 2 of 3 must pass")
         return
-    out = {"decision": decision, "tmvanet_val_primary": tm["primary"], "bar": bar, "ratio": ratio,
+    out = {"decision": decision, "tmvanet_val_primary": tm["primary"], "gt_roundtrip_ceiling": ceiling, "bar": bar, "ratio": ratio,
            "seed_val_primary": res, "selected": sel, "backbone": sel["backbone"]}
     (RES / "gate.json").write_text(json.dumps(out, indent=1))
     print("GATE:", decision)

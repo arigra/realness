@@ -20,6 +20,8 @@ grid:                     # one seed each, selected on val by the primary score
   epochs: [100, 200]
   seed: 0
 gate:
-  seeds: [1, 2]           # each must reach ratio x TMVA-Net on val; if they split, seed 3 and 2 of 3 must pass
+  # each seed must reach ratio x (TMVA-Net val primary / GT round-trip ceiling) on val; if they split, seed 3
+  # and 2 of 3 must pass. Ceiling: val GT masks through the final converter (results/rd_gate/checks.json).
+  seeds: [1, 2]
   extra_seed: 3
   ratio: 0.90

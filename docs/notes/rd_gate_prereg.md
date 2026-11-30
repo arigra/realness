@@ -6,7 +6,9 @@ Nothing below changes after the first grid run. A fallback gets its own config a
 ## Question
 Can one common RD-only detector stand in for the official detectors as "the truth"? It must first match projected
 TMVA-Net on real CARRADA:
-- **Pass:** each gate seed reaches ≥ 0.90 × TMVA-Net's primary score, on **val**.
+- **Pass:** each gate seed reaches, on **val**, ≥ 0.90 × (TMVA-Net's primary ÷ the GT round-trip ceiling).
+  - The ceiling is what the val ground-truth masks score through the final converter settings. Even a perfect segmentation loses that much in the conversion, so TMVA-Net's score is divided by it.
+  - **Ceiling = 0.9695. Adjusted threshold = 0.90 × 0.4326 ÷ 0.9695 = 0.4016.** This replaces the 0.3893 of the first freeze (Ari, 2026-11-30, before any run).
 - **Seeds split:** run seed 3; then 2 of 3 must pass.
 - **Test:** scored **once**, after the gate is decided, for the detector that passed and for TMVA-Net. Test is reported only; it decides nothing.
 
@@ -35,8 +37,9 @@ TMVA-Net on real CARRADA:
   4. Centre = the box centre, or the P_c-weighted centroid.
 - **join per class:** calibrated on the **val ground-truth masks** (labels only) to best recover the val boxes. Result: pedestrian 0, cyclist 4, car 6 cells.
 - **Variant:** (region = argmax / P_c ≥ 0.3 / ≥ 0.5) × (score mean / max) × (minimum size 1 / 4) × (centre box / weighted), 24 variants. Chosen on val to maximise TMVA-Net's own score.
-- **Chosen:** `thr0.5_mean_min1_box`. **TMVA-Net val primary = 0.4326. Gate bar = 0.3893.** Box AP@0.3 is 0.580.
-- **Ceiling:** the val ground-truth masks through the same converter score 0.969 (pedestrian 0.921, cyclist 1.000, car 0.987). The converter costs a perfect segmentation 3 points.
+- **Chosen:** `thr0.5_mean_min1_box`. **TMVA-Net val primary = 0.4326.** Box AP@0.3 is 0.580.
+- **GT round-trip ceiling:** the val ground-truth masks through the final converter (join 0/4/6, argmax, box centre) score **0.9695** (pedestrian 0.921, cyclist 1.000, car 0.987). The converter costs a perfect segmentation 3 points.
+- **Gate threshold = 0.90 × 0.4326 ÷ 0.9695 = 0.4016** (`scripts/rd_gate_report.py gate` computes it from `results/rd_gate/`).
 
 ## Detector and recipe (`configs/rd_gate.yaml`, `src/rd_detector.py`, `scripts/rd_train.py`)
 - **Model:** CenterNet with per-class centre heatmaps, extent (range, Doppler) and sub-cell offset. Targets and losses follow the CenterNet paper: Gaussian radius for IoU 0.7, focal loss + 0.1·L1 extent + L1 offset.
@@ -54,6 +57,10 @@ TMVA-Net on real CARRADA:
 - **Input views:** TMVA-Net reads RD + RA + AD; ours reads RD only. The yardstick sees more than our detector.
 - **The 2-cell shrink:** undoes the mask margin, so TMVA-Net's box AP is not penalised for its label convention.
 - **Unlabelled clutter:** CARRADA labels only the recorded moving objects. Detections on other, unlabelled reflectors count as false positives, and they do so equally for both models.
+
+## Deviations from the approved plan (2026-11-30, all before any training run)
+1. **Converter:** per-class fragment join and box centre added (details below). The variant grid grew from 12 to 24 (the centre type).
+2. **Threshold:** normalised by the GT round-trip ceiling of that converter (0.3893 → 0.4016), decided by Ari.
 
 ## Found during verification (2026-11-30): a change to the planned converter
 - **What was planned:** plain components with the P-weighted centroid.
