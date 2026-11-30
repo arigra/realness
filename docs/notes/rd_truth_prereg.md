@@ -1,7 +1,6 @@
 # RD study step 2: CARRADA truth runs (pre-registration)
 
-Prepared 2026-11-30 on Ari's instructions, before any step-2 run. The frozen commit is recorded in the next commit;
-see `git log -- docs/notes/rd_truth_prereg.md`. Gate: `docs/notes/rd_gate_prereg.md`.
+Prepared 2026-11-30 on Ari's instructions, before any step-2 run. Frozen at commit `10514cb6e84546ad4e590ad7f903283183eca9e8`. Gate: `docs/notes/rd_gate_prereg.md`.
 
 ## Question
 How well does the common RD detector do on **real** CARRADA when it is trained **only** on synthetic CARRADA data from:
