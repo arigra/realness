@@ -1,0 +1,13 @@
+{
+ "rd_miou": 0.6683536928184514,
+ "rd_miou_by_class": [
+  0.9976597319264462,
+  0.5764868637519318,
+  0.5164737681058978,
+  0.5827944074895295
+ ],
+ "ra_miou": 0.4218719514856617,
+ "model": "benchmarks/runs/carrada/final_model.pt",
+ "split": "Validation",
+ "code": "MVRSS Tester.predict"
+}

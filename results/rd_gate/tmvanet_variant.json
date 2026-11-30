@@ -1,0 +1,82 @@
+{
+ "variant": {
+  "mode": "thr0.5",
+  "score": "mean",
+  "min_size": 1,
+  "centre": "box"
+ },
+ "join": {
+  "0": 0,
+  "1": 4,
+  "2": 6
+ },
+ "join_by_class": {
+  "pedestrian": 0,
+  "cyclist": 4,
+  "car": 6
+ },
+ "join_roundtrip_table": {
+  "0": {
+   "pedestrian": 0.921198836903697,
+   "cyclist": 0.9549905515393823,
+   "car": 0.3110336521933566
+  },
+  "1": {
+   "pedestrian": 0.9043815112917803,
+   "cyclist": 0.9799673743717933,
+   "car": 0.4408080215714109
+  },
+  "2": {
+   "pedestrian": 0.8904258923949263,
+   "cyclist": 0.9944352664985653,
+   "car": 0.622048464971333
+  },
+  "3": {
+   "pedestrian": 0.8688196393779398,
+   "cyclist": 0.9944352664985653,
+   "car": 0.8041723184545698
+  },
+  "4": {
+   "pedestrian": 0.8580415946177178,
+   "cyclist": 1.0,
+   "car": 0.9067582183751114
+  },
+  "6": {
+   "pedestrian": 0.8159381656479793,
+   "cyclist": 1.0,
+   "car": 0.9872186135997437
+  },
+  "8": {
+   "pedestrian": 0.7692335265631994,
+   "cyclist": 1.0,
+   "car": 0.9763736699570859
+  }
+ },
+ "val_primary_by_variant": {
+  "argmax_mean_min1_box": 0.4314316012240423,
+  "argmax_mean_min1_weighted": 0.4149031934998879,
+  "argmax_mean_min4_box": 0.4286825754788361,
+  "argmax_mean_min4_weighted": 0.41201716725021553,
+  "argmax_max_min1_box": 0.3967372126845808,
+  "argmax_max_min1_weighted": 0.37891755225618723,
+  "argmax_max_min4_box": 0.39376486562246477,
+  "argmax_max_min4_weighted": 0.3758100945514175,
+  "thr0.3_mean_min1_box": 0.429988489902891,
+  "thr0.3_mean_min1_weighted": 0.4136339167966645,
+  "thr0.3_mean_min4_box": 0.4278456950432313,
+  "thr0.3_mean_min4_weighted": 0.4115127493985158,
+  "thr0.3_max_min1_box": 0.39684225593739814,
+  "thr0.3_max_min1_weighted": 0.3819769375306203,
+  "thr0.3_max_min4_box": 0.39443756196821367,
+  "thr0.3_max_min4_weighted": 0.37962141535857014,
+  "thr0.5_mean_min1_box": 0.4326022313588724,
+  "thr0.5_mean_min1_weighted": 0.41536470688517674,
+  "thr0.5_mean_min4_box": 0.42986754584353964,
+  "thr0.5_mean_min4_weighted": 0.41249459446146003,
+  "thr0.5_max_min1_box": 0.39776328733784966,
+  "thr0.5_max_min1_weighted": 0.37914040194382403,
+  "thr0.5_max_min4_box": 0.39479089342308177,
+  "thr0.5_max_min4_weighted": 0.3760343070419679
+ },
+ "chosen_on": "val (Validation split), maximising TMVA-Net's own primary score"
+}

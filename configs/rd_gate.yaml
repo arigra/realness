@@ -1,0 +1,25 @@
+# RD gate, step 1 of the RD-only study. Pre-registered: docs/notes/rd_gate_prereg.md (frozen at the commit
+# recorded there). Nothing here is changed after the first grid run; a fallback gets its own config.
+dataset: carrada
+model:
+  backbone: unet          # primary; fallback (a) resnet18 (stride 2), fallback (b) YOLO-style (not built)
+  width: 64
+  in_frames: 5
+train:
+  batch_size: 32
+  weight_decay: 1.0e-4    # AdamW
+  warmup_frac: 0.05       # linear warmup, then cosine to 0
+  grad_clip: 5.0
+  doppler_flip: 0.5       # the only augmentation: mirror input and boxes along Doppler
+  amp: bf16
+  checkpoints: 10         # every 10% of training; the final one is the model
+eval:
+  top_k: 50               # detections kept per frame
+grid:                     # one seed each, selected on val by the primary score
+  lr: [3.0e-4, 1.0e-3]
+  epochs: [100, 200]
+  seed: 0
+gate:
+  seeds: [1, 2]           # each must reach ratio x TMVA-Net on val; if they split, seed 3 and 2 of 3 must pass
+  extra_seed: 3
+  ratio: 0.90
