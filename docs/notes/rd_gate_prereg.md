@@ -61,6 +61,7 @@ TMVA-Net on real CARRADA:
 ## Deviations from the approved plan (2026-11-30, all before any training run)
 1. **Converter:** per-class fragment join and box centre added (details below). The variant grid grew from 12 to 24 (the centre type).
 2. **Threshold:** normalised by the GT round-trip ceiling of that converter (0.3893 → 0.4016), decided by Ari.
+3. **Hardware:** the gate chain (4 grid runs, then seeds 1 and 2) was moved from shared_a5000 to shared_a6000 (RTX A6000) before job 1 started, by overriding the partition at submission. `~/jobs/rd_gate.sh` itself still names shared_a5000. Code, recipe and data are unchanged; only the GPU model differs from the A5000 used for the timing and verification runs.
 
 ## Found during verification (2026-11-30): a change to the planned converter
 - **What was planned:** plain components with the P-weighted centroid.
