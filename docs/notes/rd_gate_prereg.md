@@ -1,6 +1,6 @@
 # RD gate: pre-registration (step 1 of the RD-only study)
 
-Frozen at commit: `14350ea061ba98cad41d36715199231172e259c4` (code, config and this note). Decided by Ari on 2026-11-30.
+Frozen at commit: `3e0c29633c0a3309e954f3f3f0dd6b5189c5a5cd` (code, config and this note; first freeze 14350ea had the unnormalised threshold). Decided by Ari on 2026-11-30.
 Nothing below changes after the first grid run. A fallback gets its own config and note.
 
 ## Question
