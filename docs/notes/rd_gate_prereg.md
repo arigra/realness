@@ -1,6 +1,6 @@
 # RD gate: pre-registration (step 1 of the RD-only study)
 
-Frozen at commit: *recorded in the next commit; see `git log -- docs/notes/rd_gate_prereg.md`*. Decided by Ari on 2026-11-30.
+Frozen at commit: `14350ea061ba98cad41d36715199231172e259c4` (code, config and this note). Decided by Ari on 2026-11-30.
 Nothing below changes after the first grid run. A fallback gets its own config and note.
 
 ## Question
