@@ -1,0 +1,8 @@
+{
+ "backbone": "unet",
+ "lr": 0.001,
+ "epochs": 200,
+ "grid_run": "unet_lr0.001_e200_s0",
+ "val_primary": 0.47130811901603903,
+ "rule": "max val primary over the grid; ties: lower lr, fewer epochs"
+}

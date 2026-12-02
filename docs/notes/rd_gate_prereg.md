@@ -3,6 +3,18 @@
 Frozen at commit: `3e0c29633c0a3309e954f3f3f0dd6b5189c5a5cd` (code, config and this note; first freeze 14350ea had the unnormalised threshold). Decided by Ari on 2026-11-30.
 Nothing below changes after the first grid run. A fallback gets its own config and note.
 
+## Outcome (added 2026-12-02, after the gate was decided)
+- **Grid (seed 0, val primary):** lr 3e-4 / 100 epochs 0.4133, 3e-4 / 200 0.4510, 1e-3 / 100 0.4391, **1e-3 / 200 0.4713 (selected)**.
+- **Gate: PASS.** The selected recipe, seeds 1 and 2, scored val primary **0.4561 / 0.4746** against the bar of **0.4016**. Both pass, so no seed 3 was needed.
+- **One-time test evaluation** (run 2026-12-02, after `results/rd_gate/gate.json` was written):
+  - ours (seeds 1 / 2): primary **0.3716 / 0.3768**, box AP@0.3 0.485 / 0.495
+  - TMVA-Net projected: primary **0.3286**, box AP@0.3 0.431
+  - Test is reported only; it decided nothing.
+- **Observations:**
+  - Every run of the selected recipe reached its val level by 10% of training (seed 0: 0.508 at 10%, 0.471 at the end), so the later epochs added nothing on val.
+  - Test is lower than val for both models; TMVA-Net's mIoU drops similarly (val 0.668, test 0.563).
+- **Files:** everything is in `results/rd_gate/`: `val/`, `runs/*/val_curve.jsonl`, `selected.json`, `gate.json`, `test/`.
+
 ## Question
 Can one common RD-only detector stand in for the official detectors as "the truth"? It must first match projected
 TMVA-Net on real CARRADA:

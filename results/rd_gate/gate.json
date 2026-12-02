@@ -1,0 +1,20 @@
+{
+ "decision": "PASS",
+ "tmvanet_val_primary": 0.4326022313588724,
+ "gt_roundtrip_ceiling": 0.9694724835011469,
+ "bar": 0.40160191738183,
+ "ratio": 0.9,
+ "seed_val_primary": {
+  "1": 0.4560530095694126,
+  "2": 0.4745848238073583
+ },
+ "selected": {
+  "backbone": "unet",
+  "lr": 0.001,
+  "epochs": 200,
+  "grid_run": "unet_lr0.001_e200_s0",
+  "val_primary": 0.47130811901603903,
+  "rule": "max val primary over the grid; ties: lower lr, fewer epochs"
+ },
+ "backbone": "unet"
+}
