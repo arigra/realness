@@ -56,8 +56,8 @@ from src.raddet_sim import MODEL, SIZE, SPEED, RaddetSimulator
 from src.radial_sim import SceneSimulator
 
 TUNING = Path("results/tuning")
-CARRADA_ROOT = Path("/truenas/home/arigra/permuter/ariGranevich/radar data/Carrada")
-RADIAL_LABELS = Path("/truenas/home/arigra/permuter/ariGranevich/radar data/RADial/RADIal/labels.csv")
+CARRADA_ROOT = Path("/truenas/home/arigra/permuter/ariGranevich/radar data/real data/Carrada")
+RADIAL_LABELS = Path("/truenas/home/arigra/permuter/ariGranevich/radar data/real data/RADial/RADIal/labels.csv")
 
 
 def table(dataset):

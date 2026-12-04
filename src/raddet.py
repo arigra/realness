@@ -20,7 +20,7 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path("/truenas/home/arigra/permuter/ariGranevich/radar data/RADDet/raw")
+ROOT = Path("/truenas/home/arigra/permuter/ariGranevich/radar data/real data/RADDet/raw")
 N_RANGE, N_DOPPLER = 256, 64
 
 
