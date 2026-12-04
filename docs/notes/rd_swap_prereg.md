@@ -106,3 +106,74 @@ The **windows** swap should raise the **car** score. Real cars show Doppler side
 - **background and windows:** same labelled objects as coherent; only the maps change. Under windows the box extents change too.
 - **scenes, dropped objects:** **50** real-label objects in the 1,002 training sequences and **7** in the 100 val sequences were dropped. Their label range left no safe trajectory under coherent's clearance rule, for example a car closer than its 2 m clearance plus body radius, so they are absent from both map and labels.
 - **Files:** `info.json` in each set folder (`code_md5` 0c117d7a…).
+
+# Step 4b: reverse swaps (added 2026-12-04, before any reverse run; Ari's instruction)
+
+## Question and rule
+- **Setup:** the old tuned simulator, exactly as in step 2 (`results/tuning/best.json` CARRADA switches: processing, range_gain, scenes, label, body, clutter_profile), with exactly ONE component taken from coherent. The same 6 components.
+- **Runs:** same set size, seeds, format, recipe and real-val scoring; 1 training seed (seed 1) per swap. Never test.
+- **Reference:** the **tuned mean, 0.1202** (seeds 1–3: 0.1249 / 0.1170 / 0.1186).
+  - The threshold stays **0.042** (2 × the coherent seed SD), as fixed for step 4. The tuned seeds' own SD is 0.004.
+  - A reverse swap matters if |rev − 0.1202| > 0.042.
+  - The difference to tuned seed 1 (0.1249) is reported too.
+- **Reported:** the same fields as the one-way swaps (primary, per-class primary, class-agnostic centre AP@4).
+
+## The six reverse swaps (`src/rd_reverse.py`)
+| swap | coherent version taken | old tuned version replaced |
+|---|---|---|
+| `rev_scenes` | coherent's statistical sampler: empty probability, 1–2 objects, class weights, range 3–45 m, ±60°, class speeds, heading kinds, safe trajectories. Objects are placed bin for bin (positions × 0.2 / 0.1953). Bodies are tuned's. | real-label scenes |
+| `rev_strength` | coherent's object RCS, drawn once per object: N(−4, 4) / N(2, 4) / N(10, 4) dBsm for pedestrian / cyclist / car. Each scatterer is shifted by (coherent draw − old nominal). | car 10 dBsm; person and rider U(−10, 5) dBsm, drawn every frame |
+| `rev_background` | coherent's ground (900 scatterers, σ0 −25 dB) and poles at coherent's SNR, placed bin for bin | old static scene + clutter profile + range gain (both removed) |
+| `rev_snr` | coherent's SNR model for every scatterer: reference SNR − 40·log r + Gaussian two-way beam, receiver/ADC noise. Ranges are taken bin for bin, z = 0. | link budget − 24·(dep/40°)² + cos² azimuth |
+| `rev_windows` | Hamming / Hamming | Hann / none |
+| `rev_labels` | coherent's existence rule: any return with SNR ≥ 0 dB and a label range inside the grid. Coherent's position: range is the SNR-power-weighted mean of the detectable returns, Doppler is the object centre's radial velocity. The extent comes from the common noise-floor rule, re-centred on that position. | the old in-view rule; the noise-floor box |
+
+## Caveats (reverse)
+1. **`rev_strength` is not the mirror of the one-way strength swap.** The old tuned set has no per-object SNR draw (contrast was dropped for CARRADA). Its strength is the link budget from its own RCS model, so the component taken from coherent is coherent's RCS distribution.
+2. **The old renderer re-draws phases every frame.**
+   - With the same scatterer count (strength, snr, windows, labels), the phase draws are the baseline's.
+   - `rev_scenes` and `rev_background` change the count, so their phases come from the second generator.
+   - The noise maps are identical in every swap.
+3. **`rev_background`** also removes the range gain: in the one-way swap it was part of the background.
+4. **The tuned maps** have white (unwindowed) noise, unlike coherent's windowed ADC noise. This is the old renderer's and is not swapped by `rev_windows`.
+
+## Checks (`scripts/rd_swap_check.py --reverse` → `results/rd_swap/checks_reverse.json`)
+- **No swap reproduces the step-2 tuned set:** on the first 20 sequences, boxes are identical and maps are within 0.00045 dB.
+- **Sequences (of 20) where a part differs from tuned:**
+
+| swap | noise | phases | static geometry | static level | object geometry | object level | map | boxes |
+|---|---|---|---|---|---|---|---|---|
+| rev_scenes | 0 | 20 | 0 | 0 | 17 | 17 | 20 | 17 |
+| rev_strength | 0 | 0 | 0 | 0 | 0 | 9 | 9 | 8 |
+| rev_background | 0 | 20 | 20 | 20 | 0 | 0 | 20 | 0 |
+| rev_snr | 0 | 0 | 0 | 20 | 0 | 9 | 20 | 8 |
+| rev_windows | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 8 |
+| rev_labels | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 8 |
+
+Tuned sequences with a visible object: 9 of these 20.
+
+## Dataset statistics (reverse)
+Filled in once the sets are built, before any reverse run starts. Jobs are chained after the one-way jobs, which end with 23812.
+
+# Realism scores (added 2026-12-04, before the job runs; Ari's instruction)
+- **Script and output:** `scripts/rd_realism.py` → `results/rd_realism/<set>.json`, `summary.json`.
+- **Sets:** coherent, tuned, spec, blobs, the 6 one-way and the 6 reverse swaps.
+- **Inputs:** the training samples each detector sees.
+- **Reference:** the **real CARRADA training split only**; val and test are never loaded.
+- **Scores:**
+  1. **FID / KID, Inception:**
+     - Input: the sample's last frame, mapped to [0, 1] with the real training split's 0.5 / 99.9 percentiles (clipped), copied to 3 channels, at 299 × 299. 2048-d pool3 features.
+     - Network: `src/fid_inception.py`, torchvision Inception3 with the FID pooling changes, loading the standard FID weights `pt_inception-2015-12-05`. Parity with the pytorch-fid package is not checked: its code could not be run here.
+  2. **FID / KID, radar features:** the real-trained gate detector (seed 1), its U-Net bottleneck, global average pooled, on the 5-frame sample. This encoder was trained on the reference split itself.
+  3. **KID:** unbiased MMD², cubic polynomial kernel, 100 subsets of 1,000; mean and SD.
+  4. **Domain classifier, real vs synthetic:**
+     - Model: a small CNN on the 5-frame sample, 3,000 steps, balanced batches, seed 0.
+     - Fit on 2/3 of each side's sequences; scored on the held-out third. Reported: AUC and balanced accuracy.
+  5. **The earlier realism score** (`docs/notes/2026-11-01-realness-score.md`):
+     - Measures: texture, contrast and label agreement; per-measure Wasserstein / real SD; group means.
+     - Score: the unfitted sum of the 3 groups (higher = less real).
+- **Floor:** a real-vs-real row (real training split, halves by sequence) for every score.
+- **Use:** no decision rule. The scores are reported next to the step-2 and step-4 real-val scores.
+- **Smoke test (2026-12-04, 200 classifier steps, not the reported run):**
+  - real vs real: Inception FID 3.9, domain AUC 0.53, earlier score 0.45
+  - coherent: Inception FID 189, domain AUC 0.99, earlier score 4.64

@@ -6,7 +6,10 @@
    noise (the shared generator's state before every render call), the static scene (geometry; level = RCS + the
    calibration's static offset), the objects (geometry; level), the map and the boxes.
 
-    python scripts/rd_swap_check.py [--n 10]      -> results/rd_swap/checks.json
+    python scripts/rd_swap_check.py [--n 10]                -> results/rd_swap/checks.json
+    python scripts/rd_swap_check.py --reverse [--n 10]      -> results/rd_swap/checks_reverse.json
+      (reverse swaps, src/rd_reverse.py: the same against the step-2 tuned set; render noise = the noise maps,
+      phases = the per-frame phase draws)
 """
 import argparse
 import json
@@ -99,11 +102,69 @@ def reproduction(n):
     return {"sequences": n, "max_abs_diff_normalised_map": max_diff, "boxes_equal": boxes_equal}
 
 
+def rev_trace(swap, seed):
+    from src.rd_reverse import reverse_simulator
+    sim = reverse_simulator(swap, seed)
+    sim.trace = []
+    o = sim.gen_sequence()
+    return sim.trace, o
+
+
+def rev_isolation(swap, seeds):
+    keys = ("render_noise", "phases", "static_geometry", "static_level", "object_geometry", "object_level", "map",
+            "boxes")
+    differs = {k: 0 for k in keys}
+    for seed in seeds:
+        tb, ob = rev_trace(None, seed)
+        ts, os_ = rev_trace(swap, seed)
+        d = {k: False for k in keys}
+        for fb, fs, lb, ls, xb, xs in zip(tb, ts, ob["labels"], os_["labels"], ob["x"], os_["x"]):
+            d["render_noise"] |= not same(fb["noise"], fs["noise"])
+            for k in ("phases", "static_geometry", "static_level", "object_geometry", "object_level"):
+                d[k] |= not same(fb[k], fs[k])
+            d["map"] |= not same(xb, xs)
+            d["boxes"] |= not np.array_equal(_objects(lb), _objects(ls))
+        for k in keys:
+            differs[k] += int(d[k])
+    return {"seeds": len(seeds), "sequences_where_part_differs": differs}
+
+
+def rev_reproduction(n):
+    from src.rd_reverse import reverse_simulator
+    z = np.load(OUT["tuned"] / "train.npz")
+    info = json.loads((OUT["tuned"] / "info.json").read_text())
+    bounds = np.concatenate([[0], np.cumsum(z["n_obj"])])
+    max_diff, boxes_equal = 0.0, True
+    for i in range(n):
+        o = reverse_simulator(None, SEED0["train"] + i).gen_sequence()
+        x = o["x"].float().cpu().numpy()
+        x = (x - info["source_train_mean"]) / info["source_train_std"] * info["real_train_input_std"] \
+            + info["real_train_input_mean"]
+        max_diff = max(max_diff, float(np.abs(x - z["rd"][i * SEQ_LEN:(i + 1) * SEQ_LEN]).max()))
+        for j, t in enumerate(range(4, SEQ_LEN)):
+            k = i * (SEQ_LEN - 4) + j
+            boxes_equal &= bool(np.array_equal(_objects(o["labels"][t]), z["objs"][bounds[k]:bounds[k + 1]]))
+    return {"sequences": n, "max_abs_diff_normalised_map": max_diff,
+            "max_abs_diff_db": max_diff / info["real_train_input_std"] * info["source_train_std"],
+            "boxes_equal": boxes_equal}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=10)
+    ap.add_argument("--reverse", action="store_true")
     a = ap.parse_args()
     seeds = [SEED0["train"] + i for i in range(a.n)]
+    if a.reverse:
+        t0 = time.time()
+        out = {"reproduction_of_step2_tuned": rev_reproduction(a.n)}
+        print(json.dumps(out, indent=1), flush=True)
+        for s in SWAPS:
+            out[s] = rev_isolation(s, seeds)
+            print(s, json.dumps(out[s]), f"{time.time() - t0:.0f}s", flush=True)
+        p = REPO / "results" / "rd_swap" / "checks_reverse.json"
+        p.write_text(json.dumps(out, indent=1))
+        return
     t0 = time.time()
     out = {"reproduction_of_step2_coherent": reproduction(a.n)}
     print(json.dumps(out, indent=1), flush=True)

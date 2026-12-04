@@ -1,0 +1,86 @@
+{
+ "reproduction_of_step2_tuned": {
+  "sequences": 20,
+  "max_abs_diff_normalised_map": 7.867813110351562e-06,
+  "max_abs_diff_db": 0.0004522392042140618,
+  "boxes_equal": true
+ },
+ "scenes": {
+  "seeds": 20,
+  "sequences_where_part_differs": {
+   "render_noise": 0,
+   "phases": 20,
+   "static_geometry": 0,
+   "static_level": 0,
+   "object_geometry": 17,
+   "object_level": 17,
+   "map": 20,
+   "boxes": 17
+  }
+ },
+ "strength": {
+  "seeds": 20,
+  "sequences_where_part_differs": {
+   "render_noise": 0,
+   "phases": 0,
+   "static_geometry": 0,
+   "static_level": 0,
+   "object_geometry": 0,
+   "object_level": 9,
+   "map": 9,
+   "boxes": 8
+  }
+ },
+ "background": {
+  "seeds": 20,
+  "sequences_where_part_differs": {
+   "render_noise": 0,
+   "phases": 20,
+   "static_geometry": 20,
+   "static_level": 20,
+   "object_geometry": 0,
+   "object_level": 0,
+   "map": 20,
+   "boxes": 0
+  }
+ },
+ "snr": {
+  "seeds": 20,
+  "sequences_where_part_differs": {
+   "render_noise": 0,
+   "phases": 0,
+   "static_geometry": 0,
+   "static_level": 20,
+   "object_geometry": 0,
+   "object_level": 9,
+   "map": 20,
+   "boxes": 8
+  }
+ },
+ "windows": {
+  "seeds": 20,
+  "sequences_where_part_differs": {
+   "render_noise": 0,
+   "phases": 0,
+   "static_geometry": 0,
+   "static_level": 0,
+   "object_geometry": 0,
+   "object_level": 0,
+   "map": 20,
+   "boxes": 8
+  }
+ },
+ "labels": {
+  "seeds": 20,
+  "sequences_where_part_differs": {
+   "render_noise": 0,
+   "phases": 0,
+   "static_geometry": 0,
+   "static_level": 0,
+   "object_geometry": 0,
+   "object_level": 0,
+   "map": 0,
+   "boxes": 8
+  }
+ }
+}
