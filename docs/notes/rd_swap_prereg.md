@@ -77,5 +77,32 @@ Each set is coherent with one component replaced by the old tuned simulator's ve
    - Speeds, RCS and bodies are coherent's.
 7. **One seed:** each swap is one training seed. The threshold is 2 SD of a single coherent run.
 
-## Dataset statistics
-Filled in after the sets are built, before any run.
+## Reported for every swap run
+From the final checkpoint, on real val only:
+- the primary score
+- per-class primary for pedestrian, cyclist and car (centre AP averaged over radii 1/2/4)
+- the class-agnostic centre AP at radius 4: classes merged in both detections and labels
+
+The first two are in `results/rd_swap/val/<run>.json`. The third is computed afterwards from `final.pt` by `scripts/rd_swap_report.py`.
+
+Only the primary score decides "matters". The rest is reported.
+
+## Prediction (Ari, 2026-12-04, before any run)
+The **windows** swap should raise the **car** score. Real cars show Doppler sidelobe streaks, and coherent cars are compact (step-2 sanity check: coherent car primary 0.050 vs real-trained 0.437).
+
+## Dataset statistics (built 2026-12-04, before any run)
+| set | frames with objects (train) | objects by class (train: ped / cyc / car) | median box, range × Doppler cells (ped / cyc / car) |
+|---|---|---|---|
+| real CARRADA train | 0.539 | 1446 / 1240 / 2632 | 5×5 / 7×7 / 15×10 |
+| coherent (step 2) | 0.498 | 1726 / 1145 / 2457 | 5×7 / 8×10 / 22×4 |
+| swap_scenes | 0.486 | 1381 / 984 / 2439 | 5×10 / 8×16 / 19×6 |
+| swap_strength | 0.546 | 2400 / 1248 / 2545 | 6×11 / 11×20 / 22×3 |
+| swap_background | 0.498 | 1726 / 1145 / 2457 | 5×7 / 8×10 / 22×4 |
+| swap_snr | 0.524 | 2052 / 1228 / 2527 | 6×8 / 8×15 / 23×5 |
+| swap_windows | 0.498 | 1726 / 1145 / 2457 | 6×9 / 8×10 / 22×5 |
+| swap_labels | 0.541 | 2400 / 1236 / 2468 | 4×4 / 7×7 / 22×4 |
+
+- **Every set:** 8,016 training samples and 800 val samples.
+- **background and windows:** same labelled objects as coherent; only the maps change. Under windows the box extents change too.
+- **scenes, dropped objects:** **50** real-label objects in the 1,002 training sequences and **7** in the 100 val sequences were dropped. Their label range left no safe trajectory under coherent's clearance rule, for example a car closer than its 2 m clearance plus body radius, so they are absent from both map and labels.
+- **Files:** `info.json` in each set folder (`code_md5` 0c117d7a…).
