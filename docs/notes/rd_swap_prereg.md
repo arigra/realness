@@ -153,7 +153,22 @@ The **windows** swap should raise the **car** score. Real cars show Doppler side
 Tuned sequences with a visible object: 9 of these 20.
 
 ## Dataset statistics (reverse)
-Filled in once the sets are built, before any reverse run starts. Jobs are chained after the one-way jobs, which end with 23812.
+Built 2026-12-04, before any reverse run. The jobs are chained after one-way job 23812.
+
+| set | frames with objects (train) | objects by class (train: ped / cyc / car) | median box, range × Doppler cells (ped / cyc / car) |
+|---|---|---|---|
+| real CARRADA train | 0.539 | 1446 / 1240 / 2632 | 5×5 / 7×7 / 15×10 |
+| tuned (step 2) | 0.505 | 1520 / 1010 / 2462 | 5×12 / 8×21 / 20×21 |
+| rev_scenes | 0.581 | 2589 / 1266 / 2860 | 5×9 / 9×7 / 7×11 |
+| rev_strength | 0.505 | 1520 / 1010 / 2462 | 5×11 / 8×29 / 20×21 |
+| rev_background | 0.505 | 1520 / 1010 / 2462 | 5×12 / 8×21 / 20×21 |
+| rev_snr | 0.505 | 1520 / 1010 / 2462 | 5×9 / 7×17 / 18×14 |
+| rev_windows | 0.505 | 1520 / 1010 / 2462 | 5×9 / 7×15 / 20×7 |
+| rev_labels | 0.546 | 1519 / 1051 / 2844 | 5×12 / 8×21 / 19×23 |
+
+- **Every set:** 8,016 training and 800 val samples. Each set's `code_md5` matches the code at cf5d0ed.
+- **rev_scenes:** cars are short in range (median 7 cells). Coherent's sampler draws approach, recede and crossing headings equally, and a crossing car shows its side.
+- **rev_labels:** it labels more objects. Coherent's existence rule needs only one return ≥ 0 dB, not the whole object in view.
 
 # Realism scores (added 2026-12-04, before the job runs; Ari's instruction)
 - **Script and output:** `scripts/rd_realism.py` → `results/rd_realism/<set>.json`, `summary.json`.
