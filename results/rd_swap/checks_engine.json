@@ -1,0 +1,59 @@
+{
+ "reproduction_of_step2_coherent": {
+  "sequences": 20,
+  "max_abs_diff_normalised_map": 2.384185791015625e-07,
+  "max_abs_diff_db": 1.335031091201248e-05,
+  "boxes_equal": true
+ },
+ "temporal": {
+  "seeds": 20,
+  "sequences_where_part_differs": {
+   "render_noise": 0,
+   "static_geometry": 0,
+   "static_phases": 20,
+   "static_level": 0,
+   "object_geometry": 0,
+   "object_phases": 15,
+   "object_level": 10,
+   "map": 20,
+   "boxes": 10
+  },
+  "max_map_abs_diff_db": 23.552955627441406,
+  "object_scatterers_per_frame_base": 28.9,
+  "object_scatterers_per_frame_swap": 28.9
+ },
+ "noise": {
+  "seeds": 20,
+  "sequences_where_part_differs": {
+   "render_noise": 20,
+   "static_geometry": 0,
+   "static_phases": 0,
+   "static_level": 0,
+   "object_geometry": 0,
+   "object_phases": 0,
+   "object_level": 0,
+   "map": 20,
+   "boxes": 0
+  },
+  "max_map_abs_diff_db": 13.64200210571289,
+  "object_scatterers_per_frame_base": 28.9,
+  "object_scatterers_per_frame_swap": 28.9
+ },
+ "objects": {
+  "seeds": 20,
+  "sequences_where_part_differs": {
+   "render_noise": 0,
+   "static_geometry": 0,
+   "static_phases": 0,
+   "static_level": 0,
+   "object_geometry": 15,
+   "object_phases": 15,
+   "object_level": 15,
+   "map": 20,
+   "boxes": 15
+  },
+  "max_map_abs_diff_db": 42.3766975402832,
+  "object_scatterers_per_frame_base": 28.9,
+  "object_scatterers_per_frame_swap": 20.8
+ }
+}

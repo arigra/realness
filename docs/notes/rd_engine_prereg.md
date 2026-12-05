@@ -1,0 +1,90 @@
+# RD study step 4c: engine sub-swaps on CARRADA (pre-registration)
+
+Written 2026-12-05 on Ari's instructions, before any engine set was built or any run started. Same protocol as the
+one-way swaps (`docs/notes/rd_swap_prereg.md`).
+
+## Why
+- All 6 reverse swaps tie with the old tuned simulator, and no one-way swap clears the bar.
+- What the 12 component swaps left untouched is the **rendering engine**.
+- This step swaps three engine pieces, one at a time, from the old engine (`src/carrada_sim.py`, which the old tuned simulator renders with) into the new (coherent) simulator.
+
+## Rule (fixed now; as step 4)
+- **Score:** the real CARRADA val primary (class-mean centre AP over radii 1/2/4) of the final checkpoint.
+- **A piece matters** if |score − **0.1650**| > **0.042**.
+  - 0.1650 is the coherent mean (seeds 1–3: 0.1785 / 0.1413 / 0.1753).
+  - 0.042 is 2 × the coherent seed SD of 0.021.
+  - The difference to coherent seed 1 (0.1785, the same training seed) is reported too.
+  - A piece under the threshold is reported as "not resolved at 1 seed", not as "no effect".
+- **Test:** never evaluated.
+
+## The three engine pieces (`src/rd_engine.py`)
+| set | old engine's version swapped in | coherent version replaced |
+|---|---|---|
+| `eng_temporal` | Every scatterer (static and objects) gets a new random phase every frame. Pedestrian and cyclist total RCS is re-drawn every frame, from coherent's own per-object distributions (N(−4, 4) / N(2, 4) dBsm). Cars keep their per-object draw, as the old engine's cars keep 10 dBsm. | One fixed phase per scatterer, plus the −4πR/λ path term (coherent over frames). One RCS draw per object. |
+| `eng_noise` | Noise added to the summed power after the FFT: per cell, the sum over the 8 virtual channels of \|complex Gaussian\|², white. | Complex ADC noise added per channel before \|·\|², which passes through the windows and the FFT. |
+| `eng_objects` | The old point models (`carrada_sim._car_outline`, `_returns`): <br>• car: the 2-D footprint outline, self-shadowing, RCS renormalised at every aspect, scintillation N(0, 3) dB<br>• pedestrian: the 5-point walker (torso + 4 limbs, micro-range ±0.4 m)<br>• cyclist: rider + 3 frame points + 2 × 8 rim points | Coherent's 3-D models:<br>• car: faces, wheels and body points, peak-aspect RCS, self-shadowing, scintillation N(0, 2.5) dB<br>• pedestrian: the 9-point walker<br>• cyclist: 6 frame/rider points + 2 × 12 rim points |
+
+### What each piece keeps from coherent
+- **`eng_noise`:** the noise power is coherent's, 1.01 per channel and cell: thermal 1 plus ADC 20 dB below. The CARRADA spec has no receiver response or range gain, so this is flat.
+  - The expected noise power, the noise floor and its distribution per cell are unchanged. Median map level: 8.95 vs 8.95 dB on 12 sequences.
+  - What changes:
+    1. noise no longer interferes with the signal in each channel
+    2. neighbouring cells are no longer correlated through the windows. Doppler lag-1 correlation in far rows drops from 0.39 to 0.01.
+- **`eng_objects`:** placement, motion and the per-object total RCS stay coherent's.
+  - The old models are driven by the coherent object's start, velocity, heading and gait phase.
+  - **RCS:**
+    - Person and rider: the old per-frame U(−10, 5) draw is cancelled, so the body total equals the coherent object's total. Wheels keep their old offset to the old mean person total (−2.5 dBsm).
+    - Car: the old nominal 10 dBsm is replaced by the coherent object's total.
+  - **Geometry:** scatterers sit at the radar height (1 m). This is the old engine's 2-D geometry: 3-D range = 2-D range, elevation 0. Velocity is radial, equal to the old line-of-sight velocity.
+  - **Phase:** each scatterer keeps one fixed random phase, as coherent's do. Re-drawing the phase every frame is `eng_temporal`'s piece.
+
+## Unchanged from step 2 / step 4
+- **Sets:** 1,002 + 100 sequences of 12 frames, giving 8,016 training samples. Seeds are coherent's (30,000,000 + i; val 31,000,000 + i).
+- **Format and normalisation:** the same box rule and file format. Each set is standardised by its own training mean/std, then mapped to the real input's.
+- **Recipe:** from `results/rd_gate/selected.json`.
+  - `scripts/rd_engine_train.py` runs `scripts/rd_truth_train.py`'s loop unchanged.
+  - Outputs go to `data/rd_swap/runs/` and `results/rd_swap/` (run names `eng_*`), next to the other swaps.
+- **Runs:** 1 training seed (seed 1) per piece, 3 runs on shared_a6000, chained (afterany), one GPU at a time.
+
+## Isolation (`scripts/rd_engine_check.py --n 20` → `results/rd_swap/checks_engine.json`)
+- **Shared generator:** each sequence draws its static scene and objects from it exactly as coherent does. The swapped piece draws from a second generator (seed 10⁹ + the sequence seed).
+- **Reproduction:** with no piece swapped, the code reproduces the step-2 coherent set on the first 20 training sequences:
+  - boxes are identical
+  - maps match within 1.3e-5 dB
+- **Sequences (of 20) where a part differs from coherent:**
+
+| set | render noise | static geometry | static phases | static level | object geometry | object phases | object level | map | boxes |
+|---|---|---|---|---|---|---|---|---|---|
+| eng_temporal | 0 | 0 | 20 | 0 | 0 | 15 | 10 | 20 | 10 |
+| eng_noise | 20 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 |
+| eng_objects | 0 | 0 | 0 | 0 | 15 | 15 | 15 | 20 | 15 |
+
+- **Below 20:**
+  - 15 of the 20 sequences have objects.
+  - `eng_temporal`'s object level and boxes differ only where a pedestrian or cyclist is present (10). Car-only sequences keep their RCS.
+- **Scatterer count:** `eng_objects` has 20.8 object scatterers per frame against coherent's 28.9.
+
+## Caveats (stated before any run)
+1. **`eng_temporal` moves labels.** The label rule (existence: any return ≥ 0 dB; box from the noise-floor rule) sees the per-frame RCS, so boxes change with it. That is what the old engine did too. On 12 sequences, 158 labels against coherent's 168.
+2. **`eng_temporal` RCS distributions are coherent's, not the old U(−10, 5).** Only the re-draw *rate* is the old engine's. The distribution is the strength component, already covered by `rev_strength`.
+3. **`eng_noise` is not the whole old noise path.** The old engine also had no −4πR/λ term and no 3-D geometry; those belong to the other pieces. Its noise was also drawn from a separate CUDA generator. Here the noise is drawn on CPU from the second generator, with the same distribution.
+4. **`eng_objects`:**
+   - The old car outline is also shorter in Doppler: no wheel micro-Doppler, and one velocity for all points.
+   - The rider's limbs swing along the heading only.
+   - Wheels have a fixed old RCS offset.
+   - Old scatterers have no height, so the elevation beam loss is 0 for them. Coherent's object scatterers sit at 0.05–1.7 m, a loss of at most about 0.1 dB at ≥ 5 m.
+5. **One seed:** each piece is one training seed. Two pieces whose scores differ by less than about 0.03 (√2 × 0.021) are not resolved against each other.
+
+## Reported for every run
+From the final checkpoint, on real val only:
+- the primary score
+- per-class primary for pedestrian, cyclist and car (centre AP over radii 1/2/4)
+- the class-agnostic centre AP at radius 4: classes merged in detections and labels
+
+The first two are in `results/rd_swap/val/eng_*.json`. The third is computed from `final.pt` by `scripts/rd_swap_report.py`.
+
+Only the primary score decides "matters".
+
+## Prediction (Ari, 2026-12-05, before any run)
+**`eng_temporal` drops the most:** its real-val primary is the lowest of the three.
+- Reported alongside: whether its drop from 0.1650 exceeds 0.042, and whether its gap to the next-lowest piece exceeds 0.03 (caveat 5).
