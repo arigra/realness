@@ -92,6 +92,11 @@ STUDY2B |= {f"annotation+{d}": ("t2", {"annotation_db": float(d)}) for d in (6, 
 STUDY2B |= {f"tail{c}": ("t2", {"tail": float(c)}) for c in (2, 4, 8, 16)}
 STUDY2B |= {f"confusers{k}": ("t2", {"confusers": k}) for k in (0, 0.5, 2, 4)}
 BUDGET = {"clean": ("clean", None)}
+# The coherent simulators (src/coherent_sim.py, 2026-11-13) against the old ones: as delivered,
+# and with the facts measured on the 50 real training sequences that its spec/scenario fields
+# expose (docs/notes/2026-11-02-simulators.md): CARRADA/RADDet windows Hann range / none Doppler,
+# labels at the centre of the box around the object's returns (its "energy_box").
+COHERENT = {"clean": ("clean", None), "coherent": ("coherent", "spec"), "coherent_known": ("coherent", "known")}
 # suite -> (versions, families counted by the rule, families reported only);
 # a family is a defect, its versions in increasing damage after clean
 SUITES = {"v1": (V1, ("drop", "range", "doppler", "blink", "contrast"), ("clutter",)),
@@ -102,7 +107,8 @@ SUITES = {"v1": (V1, ("drop", "range", "doppler", "blink", "contrast"), ("clutte
           "study2": (STUDY2, (), ("blur", "sidelobes", "smoothing", "contrast", "noise", "clutter",
                                   "unrender", "extra", "rangeshift", "dopplershift")),
           "study2b": (STUDY2B, (), ("support", "annotation", "tail", "confusers")),
-          "budget": (BUDGET, (), ())}
+          "budget": (BUDGET, (), ()),
+          "coherent": (COHERENT, (), ())}
 ON_BEST = ("study2", "study2b", "budget")     # suites whose clean is the best tuned simulator
 ON_CACHE = ("clean", "drop", "range", "doppler", "smooth", "smoothall")      # the rest are re-rendered
 
@@ -171,12 +177,32 @@ def _tuned_sequence(dataset, switches, tables, i, damage=None):
     return o["x"].numpy(), o["labels"], {}
 
 
+def _coherent_sequence(dataset, variant, i):
+    from src import coherent_sim as cs
+    sim, kw = {"carrada": (cs.CarradaSimulator, {}), "raddet": (cs.RaddetSimulator, {}),
+               "radial": (cs.RadialSimulator, {})}[dataset]
+    if variant == "known" and dataset != "radial":
+        spec = cs.CARRADA_SPEC if dataset == "carrada" else cs.RADDET_SPEC
+        scen = cs.CarradaScenario() if dataset == "carrada" else cs.RaddetScenario()
+        kw = {"spec": dataclasses.replace(spec, range_window="hann", doppler_window="none"),
+              "scenario": dataclasses.replace(scen, label_mode="energy_box")}
+    o = sim(generator=torch.Generator().manual_seed(SEED0 + i), device=torch.device("cuda"), **kw).gen_sequence()
+    meta = ({"road_type": o["road_type"], "ego_speed": o["ego_speed"]} if dataset == "radial"
+            else {"classes": o["classes"]})
+    return o["x"].numpy(), o["labels"], meta
+
+
 def render(dataset, name, kind, value):
     """The cache of a re-rendered version, written on first use. Tuned versions
     live in data/tuned/<dataset>/ and are rendered again when their tuning
     table changes."""
     ds = DATASETS[dataset]
-    if kind in ("tuned2", "t2"):
+    if kind == "coherent":
+        code = Path("src/coherent_sim.py").read_text()
+        out = Path("data/coherent") / dataset / name
+        done = {"kind": kind, "value": value, "code_md5": hashlib.md5(code.encode()).hexdigest()}
+        seq = lambda i: _coherent_sequence(dataset, value, i)
+    elif kind in ("tuned2", "t2"):
         text = (TUNING / f"{dataset}.json").read_text()
         switches, damage = (value, None) if kind == "tuned2" else (best(dataset), value)
         sub = "" if kind == "tuned2" else "damage_"
