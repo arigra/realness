@@ -67,4 +67,28 @@ After this note is committed:
 - **Secondary:** per class, a lower v2_class predicts a higher AP for that class.
 - **Scoring:** the number of correctly ordered pairs out of 6 (and Spearman, n = 4). Reported, no pass/fail.
 
-(Ranking: added in the follow-up commit.)
+### Ranking (computed 2026-12-07 ~14:30, before any 4d run finished; `results/rd_metric/v2_predictions_4d.json`)
+
+| set | footprint_v2 | pedestrian | cyclist | car |
+|---|---|---|---|---|
+| eng_temporal_noise | **5.25** | 3.05 | 3.44 | 9.25 |
+| eng_obj_car | 5.46 | 2.88 | 3.52 | 9.97 |
+| eng_obj_ped | 5.49 | 3.60 | 3.46 | 9.41 |
+| eng_obj_cyc | 5.67 | 2.88 | 4.73 | 9.41 |
+
+For comparison, with truth already known: coherent 5.24, eng_objects 6.11.
+
+- **Predicted primary (highest first):** eng_temporal_noise > eng_obj_car > eng_obj_ped > eng_obj_cyc
+- **Predicted pedestrian AP:** eng_obj_cyc ≈ eng_obj_car > eng_temporal_noise > eng_obj_ped
+- **Predicted cyclist AP:** eng_temporal_noise > eng_obj_ped > eng_obj_car > eng_obj_cyc
+- **Predicted car AP:** eng_temporal_noise > eng_obj_ped ≈ eng_obj_cyc > eng_obj_car
+
+**Near-ties** (difference < 0.05) are weak orderings, scored as written but flagged:
+- primary: eng_obj_car vs eng_obj_ped (0.03)
+- pedestrian AP: eng_obj_cyc vs eng_obj_car (0.003)
+- cyclist AP: eng_temporal_noise vs eng_obj_ped (0.02)
+- car AP: eng_obj_ped vs eng_obj_cyc (0.003)
+
+v2's ranking disagrees with Ari's 4d prediction:
+- Ari: eng_obj_ped carries most of the eng_objects drop.
+- v2: eng_obj_ped is middle of the four; it does rank its pedestrian component the worst.

@@ -1,0 +1,73 @@
+{
+ "rule": "lower footprint_v2 predicts higher real-val primary (seed 1); per class, lower v2_class predicts higher class AP",
+ "values": {
+  "eng_obj_ped": {
+   "footprint_v2": 5.4881,
+   "pedestrian": 3.5986,
+   "cyclist": 3.4583,
+   "car": 9.4075,
+   "worst": {
+    "pedestrian": "peak_snr",
+    "cyclist": "peak_snr",
+    "car": "range_extent"
+   }
+  },
+  "eng_obj_cyc": {
+   "footprint_v2": 5.6718,
+   "pedestrian": 2.8768,
+   "cyclist": 4.7281,
+   "car": 9.4106,
+   "worst": {
+    "pedestrian": "peak_snr",
+    "cyclist": "frame_change",
+    "car": "range_extent"
+   }
+  },
+  "eng_obj_car": {
+   "footprint_v2": 5.4583,
+   "pedestrian": 2.8794,
+   "cyclist": 3.5236,
+   "car": 9.9719,
+   "worst": {
+    "pedestrian": "peak_snr",
+    "cyclist": "peak_snr",
+    "car": "range_extent"
+   }
+  },
+  "eng_temporal_noise": {
+   "footprint_v2": 5.2462,
+   "pedestrian": 3.0509,
+   "cyclist": 3.4357,
+   "car": 9.2521,
+   "worst": {
+    "pedestrian": "peak_snr",
+    "cyclist": "frame_change",
+    "car": "range_extent"
+   }
+  }
+ },
+ "predicted_order_primary": [
+  "eng_temporal_noise",
+  "eng_obj_car",
+  "eng_obj_ped",
+  "eng_obj_cyc"
+ ],
+ "predicted_order_pedestrian_ap": [
+  "eng_obj_cyc",
+  "eng_obj_car",
+  "eng_temporal_noise",
+  "eng_obj_ped"
+ ],
+ "predicted_order_cyclist_ap": [
+  "eng_temporal_noise",
+  "eng_obj_ped",
+  "eng_obj_car",
+  "eng_obj_cyc"
+ ],
+ "predicted_order_car_ap": [
+  "eng_temporal_noise",
+  "eng_obj_ped",
+  "eng_obj_cyc",
+  "eng_obj_car"
+ ]
+}
