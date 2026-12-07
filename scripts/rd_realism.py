@@ -38,7 +38,7 @@ from sklearn.metrics import roc_auc_score
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
-from src import rd_reverse, rd_swaps, rd_synth  # noqa: E402
+from src import rd_engine, rd_engine2, rd_reverse, rd_swaps, rd_synth  # noqa: E402
 from src.measures import GROUPS, MEASURES, objects  # noqa: E402
 from src.rd_detector import CenterNetRD  # noqa: E402
 from src.rd_tasks import N_FRAMES, RDSplit  # noqa: E402
@@ -83,7 +83,7 @@ def real_pool():
 
 
 def synthetic_pool(name):
-    mod = rd_reverse if name in rd_reverse.OUT else rd_swaps if name in rd_swaps.OUT else rd_synth
+    mod = next((m for m in (rd_reverse, rd_swaps, rd_engine, rd_engine2) if name in m.OUT), rd_synth)
     s = mod.RDCache(name, "train")
     seq = [str(k).split("/")[1] for k in s.keys]           # "<source>/<seq>/<t>" (blobs: "blobs/<real seq>/<frame>")
     return Pool(s, seq)
@@ -302,9 +302,9 @@ def main():
         torch.cuda.empty_cache()
     rows = {}
     for f in sorted(out.glob("*.json")):
-        if f.name == "summary.json":
-            continue
         r = json.loads(f.read_text())
+        if "fid_inception" not in r:                       # summary.json, vs_truth.json
+            continue
         rows[f.stem] = {"fid_inception": r["fid_inception"], "kid_inception": r["kid_inception"][0],
                         "fid_radar": r["fid_radar"], "kid_radar": r["kid_radar"][0],
                         "domain_auc": r["domain_classifier"]["auc"],
