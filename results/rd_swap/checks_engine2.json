@@ -1,0 +1,36 @@
+{
+ "seeds": 20,
+ "obj_ped": {
+  "swapped_class_equals_eng_objects": true,
+  "rest_equals_coherent": true,
+  "render_noise_rng_equal": true,
+  "sequences_with_swapped_class": 5,
+  "sequences_map_differs": 5,
+  "sequences_boxes_differ": 4
+ },
+ "obj_cyc": {
+  "swapped_class_equals_eng_objects": true,
+  "rest_equals_coherent": true,
+  "render_noise_rng_equal": true,
+  "sequences_with_swapped_class": 7,
+  "sequences_map_differs": 7,
+  "sequences_boxes_differ": 7
+ },
+ "obj_car": {
+  "swapped_class_equals_eng_objects": true,
+  "rest_equals_coherent": true,
+  "render_noise_rng_equal": true,
+  "sequences_with_swapped_class": 8,
+  "sequences_map_differs": 8,
+  "sequences_boxes_differ": 8
+ },
+ "temporal_noise": {
+  "temporal_only_reproduces_eng_temporal": true,
+  "noise_only_reproduces_eng_noise": true,
+  "both_clouds_equal_eng_temporal": true,
+  "both_boxes_equal_eng_temporal": true,
+  "both_noise_kind_power": true,
+  "max_abs_diff_db_vs_eng_temporal": 13.641996383666992,
+  "max_abs_diff_db_vs_eng_noise": 23.524356842041016
+ }
+}

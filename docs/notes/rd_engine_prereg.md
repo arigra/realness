@@ -88,3 +88,72 @@ Only the primary score decides "matters".
 ## Prediction (Ari, 2026-12-05, before any run)
 **`eng_temporal` drops the most:** its real-val primary is the lowest of the three.
 - Reported alongside: whether its drop from 0.1650 exceeds 0.042, and whether its gap to the next-lowest piece exceeds 0.03 (caveat 5).
+
+## Step 4c results (real val, seed 1; jobs 24135–24137)
+| set | primary | Δ vs coherent mean | ped | cyc | car | agn@4 | matters |
+|---|---|---|---|---|---|---|---|
+| coherent mean [range, seeds 1–3] | 0.1650 [0.141–0.179] | | .368 [.297–.408] | .068 [.058–.077] | .059 [.050–.070] | .432 [.415–.453] | |
+| eng_temporal | 0.1935 | +0.029 | .381 | .153 | .047 | .475 | no |
+| eng_noise | 0.1669 | +0.002 | .317 | .145 | .038 | .383 | no |
+| eng_objects | 0.0771 | **−0.088** | **.116** | .075 | .040 | .275 | **yes** |
+
+- **The prediction "eng_temporal drops the most" is not confirmed.** eng_temporal scores the *highest* of the three.
+- **eng_objects matters** (|−0.088| > 0.042). Its drop is mostly pedestrian (.368 → .116).
+- **eng_temporal and eng_noise** each roughly double the cyclist score (.068 → .15), within one seed.
+
+# Step 4d: engine follow-ups (added 2026-12-07, before any step-4d build or run; Ari's instruction)
+
+## Runs (one GPU at a time, chained in this order)
+1. **Class split of `eng_objects`** (`src/rd_engine2.py`):
+   - `eng_obj_ped`: the old pedestrian model only
+   - `eng_obj_cyc`: the old cyclist model only
+   - `eng_obj_car`: the old car model only
+   - The other classes keep coherent's models.
+   - Every old object is still set up and stepped as in `eng_objects`, with the same second-generator draws. So the swapped class's scatterers are exactly `eng_objects`', and everything else is exactly coherent's.
+2. **Seed 2** of `eng_objects`, `eng_temporal` and `eng_noise`, on the step-4c sets unchanged. `src/rd_engine.py` is not edited, so the sets are not rebuilt.
+3. **`eng_temporal_noise`:** coherent + old temporal + old noise.
+   - The temporal draws are `eng_temporal`'s (its second generator).
+   - The noise realisations are `eng_noise`'s (a separate generator with the same seed).
+   - So clouds and boxes equal `eng_temporal`'s, and only the noise is added.
+
+Seed 1 for the new sets, giving 7 runs in total.
+
+## Rule (unchanged)
+- **Score:** real-val primary of the final checkpoint.
+- **Matters:** |score − 0.1650| > 0.042.
+- **Reported for every run:** primary, per-class primary and agnostic centre AP@4.
+- **Seed-2 runs:** also reported are the 2-seed mean per piece, and the difference to coherent seed 2 (0.1413, the same training seed and the lowest coherent seed).
+- **Test:** never evaluated.
+
+## Predictions (Ari, 2026-12-07, before any run)
+1. **`eng_obj_ped` alone gives most of the `eng_objects` drop** (pedestrian AP < 0.20).
+   - Scored as confirmed if both hold:
+     - `eng_obj_ped` pedestrian primary < 0.20
+     - its primary drop from 0.1650 is more than half of `eng_objects`' drop, i.e. > 0.044
+   - The "> half" criterion is my operationalisation of "most", fixed now.
+2. **`eng_temporal` seed 2:** cyclist primary > 0.11 again.
+3. **`eng_temporal_noise`:** primary > 0.165 + 0.042 = 0.207.
+
+## Checks (`scripts/rd_engine2_check.py --n 20` → `results/rd_swap/checks_engine2.json`)
+Maps are compared up to GPU float order (< 1e-3 dB).
+
+- **Class swaps:** in every frame of the first 20 training seeds:
+  - the swapped class's scatterers equal `eng_objects`'
+  - every other scatterer, static or object, equals coherent's
+  - the render-noise generator state equals coherent's
+
+  | set | sequences with the class | map differs | boxes differ |
+  |---|---|---|---|
+  | eng_obj_ped | 5 | 5 | 4 |
+  | eng_obj_cyc | 7 | 7 | 7 |
+  | eng_obj_car | 8 | 8 | 8 |
+
+- **`eng_temporal_noise`:**
+  - Temporal piece only: reproduces `eng_temporal` (maps and boxes).
+  - Noise piece only: reproduces `eng_noise`.
+  - Both pieces: clouds and boxes equal `eng_temporal`'s, and the noise is the power-domain kind.
+
+## Caveats
+1. **Combination is not additive.** `eng_temporal_noise` tests whether the two cyclist gains, and eng_temporal's +0.029, add up. Each was one seed and under the threshold.
+2. **The class swaps keep coherent's per-object total RCS.** As in `eng_objects`, only the point model changes.
+3. **One seed for the new sets.** Seed 2 is for the three step-4c pieces only.
