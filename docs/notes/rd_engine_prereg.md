@@ -157,3 +157,16 @@ Maps are compared up to GPU float order (< 1e-3 dB).
 1. **Combination is not additive.** `eng_temporal_noise` tests whether the two cyclist gains, and eng_temporal's +0.029, add up. Each was one seed and under the threshold.
 2. **The class swaps keep coherent's per-object total RCS.** As in `eng_objects`, only the point model changes.
 3. **One seed for the new sets.** Seed 2 is for the three step-4c pieces only.
+
+## Where the step-4d runs train (added 2026-12-07 12:45, Ari's instruction, before any step-4d result)
+- **On the VS Code session's GPU (RTX A5000), sequentially, `nohup`:**
+  - `eng_objects` seed 2 (started 12:38)
+  - then `eng_temporal` seed 2, only if it can finish by 18:45; otherwise it moves to the batch chain
+- **The scripts, paths and lock files are the batch jobs'.** The only difference is no W&B logging. Logs: `results/rd_swap/session_*.log`.
+- **Batch chain on shared_a6000 (RTX A6000), one GPU at a time:**
+  1. eng_obj_ped
+  2. eng_obj_cyc
+  3. eng_obj_car
+  4. eng_temporal_noise
+  5. eng_noise seed 2
+- **The GPU of every run is recorded with its results.** A5000 and A6000 differ in float summation order and in speed, not in recipe.
