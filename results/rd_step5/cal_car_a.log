@@ -1,0 +1,5 @@
+car_fixed {'rim': 1e-06, 'body': 1e-06} n=418 L1=0.1425 half-height 3 x 3
+car_fixed {'rim': 1e-06, 'body': 0.25} n=416 L1=0.1210 half-height 3 x 3
+car_fixed {'rim': 1e-06, 'body': 0.5} n=417 L1=0.1137 half-height 3 x 3
+car_fixed {'rim': 1e-06, 'body': 1.0} n=417 L1=0.1067 half-height 3 x 3
+car_fixed {'rim': 0.1, 'body': 1e-06} n=417 L1=0.1251 half-height 3 x 3

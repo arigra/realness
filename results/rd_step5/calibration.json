@@ -1,0 +1,176 @@
+{
+ "car_fixed": {
+  "status": "stopped early (Ari, 2026-12-09 23:05: about 14 min left, over his 10-min limit); best of the points done",
+  "n_seeds": 150,
+  "points_done": 10,
+  "points_planned": 16,
+  "rows": [
+   {
+    "params": {
+     "rim": 0.25,
+     "body": 1.0
+    },
+    "n": 416,
+    "L1": 0.1013,
+    "half_height_range": 3,
+    "half_height_doppler": 3
+   },
+   {
+    "params": {
+     "rim": 1e-06,
+     "body": 1.0
+    },
+    "n": 417,
+    "L1": 0.1067,
+    "half_height_range": 3,
+    "half_height_doppler": 3
+   },
+   {
+    "params": {
+     "rim": 1e-06,
+     "body": 0.5
+    },
+    "n": 417,
+    "L1": 0.1137,
+    "half_height_range": 3,
+    "half_height_doppler": 3
+   },
+   {
+    "params": {
+     "rim": 0.25,
+     "body": 0.5
+    },
+    "n": 413,
+    "L1": 0.1151,
+    "half_height_range": 3,
+    "half_height_doppler": 3
+   },
+   {
+    "params": {
+     "rim": 0.25,
+     "body": 1e-06
+    },
+    "n": 416,
+    "L1": 0.1176,
+    "half_height_range": 3,
+    "half_height_doppler": 3
+   },
+   {
+    "params": {
+     "rim": 0.25,
+     "body": 0.25
+    },
+    "n": 411,
+    "L1": 0.1193,
+    "half_height_range": 3,
+    "half_height_doppler": 3
+   },
+   {
+    "params": {
+     "rim": 1e-06,
+     "body": 0.25
+    },
+    "n": 416,
+    "L1": 0.121,
+    "half_height_range": 3,
+    "half_height_doppler": 3
+   },
+   {
+    "params": {
+     "rim": 0.1,
+     "body": 1e-06
+    },
+    "n": 417,
+    "L1": 0.1251,
+    "half_height_range": 3,
+    "half_height_doppler": 3
+   },
+   {
+    "params": {
+     "rim": 1e-06,
+     "body": 1e-06
+    },
+    "n": 418,
+    "L1": 0.1425,
+    "half_height_range": 3,
+    "half_height_doppler": 3
+   },
+   {
+    "params": {
+     "rim": 0.5,
+     "body": 1e-06
+    },
+    "n": 411,
+    "L1": 0.6989,
+    "half_height_range": 2,
+    "half_height_doppler": 2
+   }
+  ],
+  "chosen": {
+   "rim": 0.25,
+   "body": 1.0
+  }
+ },
+ "cyc_fixed": {
+  "status": "stopped early (Ari, 2026-12-09 23:05: about 14 min left, over his 10-min limit); best of the points done",
+  "n_seeds": 150,
+  "points_done": 5,
+  "points_planned": 8,
+  "rows": [
+   {
+    "params": {
+     "rim": 0.3,
+     "feet": 1e-06
+    },
+    "n": 189,
+    "L1": 0.0971,
+    "half_height_range": 3,
+    "half_height_doppler": 3
+   },
+   {
+    "params": {
+     "rim": 0.45,
+     "feet": 0.1
+    },
+    "n": 173,
+    "L1": 0.1067,
+    "half_height_range": 3,
+    "half_height_doppler": 3
+   },
+   {
+    "params": {
+     "rim": 0.3,
+     "feet": 0.1
+    },
+    "n": 185,
+    "L1": 0.109,
+    "half_height_range": 3,
+    "half_height_doppler": 3
+   },
+   {
+    "params": {
+     "rim": 0.45,
+     "feet": 1e-06
+    },
+    "n": 181,
+    "L1": 0.1102,
+    "half_height_range": 3,
+    "half_height_doppler": 2
+   },
+   {
+    "params": {
+     "rim": 0.6,
+     "feet": 1e-06
+    },
+    "n": 173,
+    "L1": 0.1211,
+    "half_height_range": 3,
+    "half_height_doppler": 3
+   }
+  ],
+  "chosen": {
+   "rim": 0.3,
+   "feet": 1e-06
+  }
+ }
+}

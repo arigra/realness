@@ -1,0 +1,5 @@
+cyc_fixed {'rim': 0.3, 'feet': 1e-06} n=189 L1=0.0971 half-height 3 x 3
+cyc_fixed {'rim': 0.3, 'feet': 0.1} n=185 L1=0.1090 half-height 3 x 3
+cyc_fixed {'rim': 0.45, 'feet': 1e-06} n=181 L1=0.1102 half-height 3 x 2
+cyc_fixed {'rim': 0.45, 'feet': 0.1} n=173 L1=0.1067 half-height 3 x 3
+cyc_fixed {'rim': 0.6, 'feet': 1e-06} n=173 L1=0.1211 half-height 3 x 3
