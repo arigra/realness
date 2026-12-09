@@ -2,8 +2,10 @@
 VAL only, from the final checkpoint: primary, per-class primary (centre AP over radii 1/2/4), class-agnostic centre
 AP at radius 4, and the difference to the coherent mean / coherent seed 1. Never loads test.
 
-    python scripts/rd_swap_report.py            -> results/rd_swap/report.json (+ printed table)
+    python scripts/rd_swap_report.py [--device cpu]     -> results/rd_swap/report.json (+ printed table)
+On CPU the model runs in float32 (no autocast): "recorded_primary" (from the GPU run) shows the difference.
 """
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -30,7 +32,9 @@ def agnostic(rows, width):
 
 def main():
     cfg = yaml.safe_load((REPO / "configs/rd_gate.yaml").read_text())
-    dev = torch.device("cuda")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--device", default="cuda")
+    dev = torch.device(ap.parse_args().device)
     val = GPUData(RDSplit("carrada", "val"), dev)
     classes = val.split.classes
     out_p = REPO / "results/rd_swap/report.json"
@@ -49,7 +53,7 @@ def main():
             r = {"step": step, "primary": s["primary"],
                  **{f"{c}_primary": float(np.mean([s[f"centre_ap@{q:g}/{c}"] for q in (1, 2, 4)])) for c in classes},
                  "agnostic_centre_ap@4": a["centre_ap@4"],
-                 "recorded_primary": json.loads(vj.read_text())["primary"]}
+                 "recorded_primary": json.loads(vj.read_text())["primary"], "device": dev.type}
             r["minus_coherent_mean"] = r["primary"] - COHERENT_MEAN
             r["minus_coherent_s1"] = r["primary"] - COHERENT_S1
             r["matters (|minus_coherent_mean| > 0.042)"] = bool(abs(r["minus_coherent_mean"]) > BAR)

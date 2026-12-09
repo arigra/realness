@@ -170,3 +170,33 @@ Maps are compared up to GPU float order (< 1e-3 dB).
   4. eng_temporal_noise
   5. eng_noise seed 2
 - **The GPU of every run is recorded with its results.** A5000 and A6000 differ in float summation order and in speed, not in recipe.
+
+## Step 4d results (real val; recorded 2026-12-09)
+The rule is the same as above: a run matters if |primary − 0.1650| > 0.042. Per class is the primary (centre AP over radii 1/2/4); agn@4 is computed by `scripts/rd_swap_report.py`, in `results/rd_swap/report.json`.
+
+| run | GPU | primary | Δ vs coherent mean | ped | cyc | car | agn@4 | matters |
+|---|---|---|---|---|---|---|---|---|
+| eng_obj_ped s1 | A6000, job 24464 | 0.0727 | **−0.092** | **.100** | .078 | .040 | .260 | **yes** |
+| eng_obj_cyc s1 | A6000, job 24465 | 0.1575 | −0.008 | .366 | .059 | .048 | .434 | no |
+| eng_obj_car s1 | A6000, job 24466 | 0.1443 | −0.021 | .295 | .082 | .055 | .397 | no |
+| eng_temporal_noise s1 | A6000, job 24467 | 0.1452 | −0.020 | .311 | .100 | .024 | .378 | no |
+| eng_noise s2 | A6000, job 24468 | 0.1505 | −0.015 | .267 | .093 | .091 | .425 | no |
+| eng_objects s2 | A5000, session | 0.1006 | **−0.064** | **.122** | .075 | .105 | .352 | **yes** |
+| eng_temporal s2 | A5000, session | 0.1834 | +0.018 | .360 | .130 | .061 | .500 | no |
+
+**Seed-2 pieces:** 2-seed mean, and seed 2 minus coherent seed 2 (0.1413).
+
+| piece | s1 | s2 | mean | s2 − coherent s2 |
+|---|---|---|---|---|
+| eng_objects | 0.0771 | 0.1006 | 0.0889 | −0.041 |
+| eng_temporal | 0.1935 | 0.1834 | 0.1885 | +0.042 |
+| eng_noise | 0.1669 | 0.1505 | 0.1587 | +0.009 |
+
+### Ari's predictions, scored
+1. **Confirmed.** eng_obj_ped pedestrian = 0.100 < 0.20, and its drop of 0.092 is more than half of eng_objects' 0.088. The old pedestrian model alone accounts for the eng_objects drop; the old cyclist and car models do not matter.
+2. **Confirmed.** eng_temporal s2 cyclist = 0.130 > 0.11. The cyclist gain repeats (s1 .153, s2 .130, vs coherent .058–.077). For eng_noise it is weaker on s2 (.093).
+3. **Not confirmed.** eng_temporal_noise = 0.145, short of the 0.207 threshold and below eng_temporal alone (0.194). The gains do not add; cyclist is .100.
+
+### Notes
+- eng_objects matters on both seeds, but less on s2: its drop vs coherent s2 is −0.041.
+- Car AP is very seed-sensitive. eng_objects goes .040 → .105 and eng_noise .038 → .091 between seeds, against a coherent range of .050–.070. Single-seed car differences are therefore not interpretable.

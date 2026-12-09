@@ -92,3 +92,16 @@ For comparison, with truth already known: coherent 5.24, eng_objects 6.11.
 v2's ranking disagrees with Ari's 4d prediction:
 - Ari: eng_obj_ped carries most of the eng_objects drop.
 - v2: eng_obj_ped is middle of the four; it does rank its pedestrian component the worst.
+
+## Predictions scored (2026-12-09, after the 4d runs)
+Real-val, seed 1: eng_obj_cyc 0.1575 > eng_temporal_noise 0.1452 > eng_obj_car 0.1443 > eng_obj_ped 0.0727.
+
+| ranking | pairs correct of 6 | note |
+|---|---|---|
+| primary | 3 | Spearman −0.2 (n = 4); eng_obj_cyc predicted last, actually first |
+| pedestrian AP | 5 | correctly ranks eng_obj_ped worst |
+| cyclist AP | 5 | only miss: eng_obj_ped vs eng_obj_car, .078 vs .082 |
+| car AP | 0 | fully reversed; car AP is seed-sensitive (rd_engine_prereg.md, step 4d) |
+
+- **Per-class components:** they rank their own class's AP well on the pedestrian and cyclist classes.
+- **The class mean:** it does not predict the primary, at chance on 4 sets.
