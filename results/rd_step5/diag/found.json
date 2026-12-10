@@ -1,0 +1,217 @@
+{
+ "radius_cells": 4.0,
+ "found": {
+  "real-trained (gate, seed 1)": {
+   "car @score>=0.1": {
+    "real objects": 595,
+    "found (any class)": 374,
+    "found %": 62.9,
+    "called pedestrian": 0,
+    "called cyclist": 0,
+    "called car": 374
+   },
+   "car @score>=0.3": {
+    "real objects": 595,
+    "found (any class)": 329,
+    "found %": 55.3,
+    "called pedestrian": 0,
+    "called cyclist": 0,
+    "called car": 329
+   },
+   "cyclist @score>=0.1": {
+    "real objects": 371,
+    "found (any class)": 269,
+    "found %": 72.5,
+    "called pedestrian": 34,
+    "called cyclist": 224,
+    "called car": 11
+   },
+   "cyclist @score>=0.3": {
+    "real objects": 371,
+    "found (any class)": 222,
+    "found %": 59.8,
+    "called pedestrian": 28,
+    "called cyclist": 185,
+    "called car": 9
+   }
+  },
+  "coherent (seed 1)": {
+   "car @score>=0.1": {
+    "real objects": 595,
+    "found (any class)": 101,
+    "found %": 17.0,
+    "called pedestrian": 0,
+    "called cyclist": 48,
+    "called car": 53
+   },
+   "car @score>=0.3": {
+    "real objects": 595,
+    "found (any class)": 56,
+    "found %": 9.4,
+    "called pedestrian": 0,
+    "called cyclist": 24,
+    "called car": 32
+   },
+   "cyclist @score>=0.1": {
+    "real objects": 371,
+    "found (any class)": 76,
+    "found %": 20.5,
+    "called pedestrian": 14,
+    "called cyclist": 45,
+    "called car": 17
+   },
+   "cyclist @score>=0.3": {
+    "real objects": 371,
+    "found (any class)": 38,
+    "found %": 10.2,
+    "called pedestrian": 7,
+    "called cyclist": 21,
+    "called car": 10
+   }
+  },
+  "real_car_patch": {
+   "car @score>=0.1": {
+    "real objects": 595,
+    "found (any class)": 79,
+    "found %": 13.3,
+    "called pedestrian": 0,
+    "called cyclist": 5,
+    "called car": 74
+   },
+   "car @score>=0.3": {
+    "real objects": 595,
+    "found (any class)": 41,
+    "found %": 6.9,
+    "called pedestrian": 0,
+    "called cyclist": 2,
+    "called car": 39
+   },
+   "cyclist @score>=0.1": {
+    "real objects": 371,
+    "found (any class)": 69,
+    "found %": 18.6,
+    "called pedestrian": 2,
+    "called cyclist": 13,
+    "called car": 54
+   },
+   "cyclist @score>=0.3": {
+    "real objects": 371,
+    "found (any class)": 41,
+    "found %": 11.1,
+    "called pedestrian": 2,
+    "called cyclist": 5,
+    "called car": 34
+   }
+  },
+  "real_cyc_patch": {
+   "car @score>=0.1": {
+    "real objects": 595,
+    "found (any class)": 27,
+    "found %": 4.5,
+    "called pedestrian": 0,
+    "called cyclist": 10,
+    "called car": 17
+   },
+   "car @score>=0.3": {
+    "real objects": 595,
+    "found (any class)": 15,
+    "found %": 2.5,
+    "called pedestrian": 0,
+    "called cyclist": 6,
+    "called car": 9
+   },
+   "cyclist @score>=0.1": {
+    "real objects": 371,
+    "found (any class)": 80,
+    "found %": 21.6,
+    "called pedestrian": 13,
+    "called cyclist": 65,
+    "called car": 2
+   },
+   "cyclist @score>=0.3": {
+    "real objects": 371,
+    "found (any class)": 43,
+    "found %": 11.6,
+    "called pedestrian": 9,
+    "called cyclist": 33,
+    "called car": 1
+   }
+  },
+  "car_fixed": {
+   "car @score>=0.1": {
+    "real objects": 595,
+    "found (any class)": 107,
+    "found %": 18.0,
+    "called pedestrian": 0,
+    "called cyclist": 31,
+    "called car": 76
+   },
+   "car @score>=0.3": {
+    "real objects": 595,
+    "found (any class)": 69,
+    "found %": 11.6,
+    "called pedestrian": 0,
+    "called cyclist": 23,
+    "called car": 46
+   },
+   "cyclist @score>=0.1": {
+    "real objects": 371,
+    "found (any class)": 60,
+    "found %": 16.2,
+    "called pedestrian": 28,
+    "called cyclist": 29,
+    "called car": 3
+   },
+   "cyclist @score>=0.3": {
+    "real objects": 371,
+    "found (any class)": 33,
+    "found %": 8.9,
+    "called pedestrian": 17,
+    "called cyclist": 16,
+    "called car": 0
+   }
+  }
+ },
+ "where": {
+  "car | real train": {
+   "n": 2632,
+   "range_m_median": 18.9453125,
+   "range_m_iqr": [
+    11.62109375,
+    32.6171875
+   ],
+   "abs_velocity_mps_median": 4.2,
+   "share_approaching": 0.5197568389057751
+  },
+  "car | coherent train": {
+   "n": 2457,
+   "range_m_median": 25.87890625,
+   "range_m_iqr": [
+    16.2109375,
+    33.59375
+   ],
+   "abs_velocity_mps_median": 4.2,
+   "share_approaching": 0.31013431013431014
+  },
+  "cyclist | real train": {
+   "n": 1240,
+   "range_m_median": 14.6484375,
+   "range_m_iqr": [
+    9.1796875,
+    19.3359375
+   ],
+   "abs_velocity_mps_median": 1.68,
+   "share_approaching": 0.4056451612903226
+  },
+  "cyclist | coherent train": {
+   "n": 1145,
+   "range_m_median": 20.3125,
+   "range_m_iqr": [
+    13.96484375,
+    31.0546875
+   ],
+   "abs_velocity_mps_median": 3.78,
+   "share_approaching": 0.359825327510917
+  }
+ }
+}

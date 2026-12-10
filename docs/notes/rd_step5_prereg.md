@@ -88,3 +88,41 @@ The exact definitions are in the `src/rd_step5.py` docstring. Key choices (Ari: 
 3. **The real floor is the median of the 31 × 21 patch,** object included, while the simulator's is taken without the object. The bias is small: the object is a few % of the cells.
 4. **The fixed models are calibrated on mean profiles,** not per-object distributions.
 5. **One seed each.**
+
+## Step 5 results (real val, seed 1, A6000, commit 5d3b61d; recorded 2026-12-10)
+| run | primary | Δ vs coherent mean | ped | cyc | car | matters |
+|---|---|---|---|---|---|---|
+| coherent mean [3 seeds] | 0.1650 | | .368 [.297–.408] | .068 [.058–.077] | .059 [.050–.070] | |
+| real_car_patch | 0.1075 | **−0.058** | .221 | .034 | .067 | **yes (worse)** |
+| real_cyc_patch | 0.1424 | −0.023 | .275 | **.106** | .046 | no |
+| car_fixed | 0.1523 | −0.013 | .302 | .072 | **.082** | no |
+| cyc_fixed | 0.1448 | −0.020 | .328 | .065 | .042 | no |
+
+### Ari's predictions, scored
+1. **real_car_patch, car AP well above 0.059 (> 0.101): not confirmed.** Car is .067, inside coherent's own range. The primary *drops*: pedestrian and cyclist AP fall.
+2. **real_cyc_patch, cyclist AP well above 0.068 (> 0.110): not confirmed, but close.** Cyclist is .106, above coherent's range (.058–.077) but short of the margin.
+3. **car_fixed, car AP above 0.059: confirmed.** Car is .082, above coherent's range. One seed, and car AP is seed-sensitive (.040–.105 in step 4d).
+4. **cyc_fixed, cyclist AP above 0.068: not confirmed.** Cyclist is .065, as expected for a model equal to coherent's.
+
+## Checks before trusting step 5 (Ari, 2026-12-10; `scripts/rd_step5_diagnose.py`, `results/rd_step5/diag/`)
+1. **Pasting looks right** (`examples_car.png`, `examples_cyclist.png`). The pasted objects look like the real ones, sit on their label, and the static stripe is the simulator's. Two visible differences:
+   - the pasted window's real texture (horizontal streaks) shows faintly against the simulated background
+   - real annotation boxes are often much larger than the visible signal; that is the real labels' convention
+2. **Real val cars found at all.** Found = a detection of any class with score ≥ 0.1 within 4 cells of the box centre.
+
+   | model | cars found (of 595) | called car / cyclist / ped | cyclists found (of 371) | called cyc / car / ped |
+   |---|---|---|---|---|
+   | real-trained (gate s1) | 63% | 374 / 0 / 0 | 73% | 224 / 11 / 34 |
+   | coherent s1 | **17%** | 53 / 48 / 0 | 20% | 45 / 17 / 14 |
+   | real_car_patch | **13%** | 74 / 5 / 0 | 19% | 13 / **54** / 2 |
+   | real_cyc_patch | 5% | 17 / 10 / 0 | 22% | 65 / 2 / 13 |
+   | car_fixed | 18% | 76 / 31 / 0 | 16% | 29 / 3 / 28 |
+
+   At score ≥ 0.3 every rate is lower, with the same pattern (`found.json`).
+   - **The problem is finding cars, not naming them.** Every synthetic model finds under 20% of real cars, against 63% for the real-trained one.
+   - **Real car patches fix the naming and not the finding.** Coherent calls half of the cars it finds "cyclist"; real_car_patch calls them car. It finds no more of them, and it now calls real cyclists "car".
+3. **Where the labels sit** (`where.png`, real train vs coherent train):
+   - **Cars:** coherent's are further away (median 25.9 m vs 18.9 m; real has many cars at 2–6 m, coherent almost none). They recede more often: 31% approaching vs 52% real.
+   - **Car speeds:** real cars cluster at +2.5–3.5 m/s approaching, where coherent has almost none.
+   - **Cyclists:** coherent's are further (median 20.3 vs 14.6 m) and much faster (median |v| 3.8 vs 1.7 m/s). Real cyclists stay within about ±3 m/s; coherent's spread to ±8 m/s, with almost none between +0.5 and +3 m/s.
+   - So even a perfect real patch is placed where and how fast real objects rarely are. The scene distribution (positions and speeds) is a candidate the patches did not test.
