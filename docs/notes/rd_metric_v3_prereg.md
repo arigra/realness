@@ -42,3 +42,27 @@ Written 2026-12-11 on Ari's instructions, **before computing v3 or any of its co
 - **Also reported, not selected on:** each class's worst term and its appearance-worst and scene-worst parts.
 - **Outputs:** `results/rd_metric/footprint_v3.json` and `results/rd_metric/footprint_v3_vs_truth.png`.
 - **No decision rule.** A v4 would be pre-registered separately.
+
+## Results (computed 2026-12-11, after the commit above; `results/rd_metric/footprint_v3.json`, `footprint_v3_vs_truth.png`)
+Spearman rho (p). v3 and the predicted class scores should be **positive**; FID should be **negative**.
+
+| sets | v3 vs primary | ped pred vs ped AP | cyc pred vs cyc AP | car pred vs car AP | FID (Inception) vs primary |
+|---|---|---|---|---|---|
+| all 27 | +0.35 (.08) | **+0.58 (.001)** | **−0.43 (.02)** | −0.26 (.19) | n/a |
+| 23 with FID | **+0.46 (.03)** | **+0.60 (.002)** | −0.35 (.10) | **−0.47 (.02)** | +0.22 (.32) |
+| 23 with FID, without reverse | +0.38 (.14) | +0.50 (.04) | −0.07 | −0.16 | −0.10 |
+
+- **v3 ranks the sets better than FID,** but weakly, and only through the pedestrian class.
+- **For cyclists and cars, v3's predicted scores go the wrong way.** The sets it calls most real for those classes have the lowest cyclist and car AP. The reverse sets (old-simulator pieces) are judged least real for cars and cyclists but have the highest cyclist AP.
+
+**The scene terms are almost never a class's worst term.** In the per-term table they are the worst only for cyclist radial velocity in swap_strength and swap_snr, so v3 ≈ v2 with a class mean of 1 / worst. The reason is the normaliser: real CARRADA's two halves by sequence differ a lot in where objects sit.
+
+| class | term | W1(half A, half B) | W1(coherent, real) | d for coherent |
+|---|---|---|---|---|
+| car | range | 10.8 cells (medians 104 vs 93) | 22.0 | 2.05 |
+| car | radial velocity | **5.0 m/s (medians +3.4 vs −3.6)** | 1.35 | **0.27** |
+| cyclist | range | 18.5 cells | 37.5 | 2.03 |
+| cyclist | radial velocity | 0.70 m/s | 2.08 | 2.98 |
+
+- **Car radial velocity:** coherent's distance is smaller than the gap between real's own halves. One half of real's 18 training sequences has mostly approaching cars, the other mostly receding ones.
+- **So, measured against real's own sequence-to-sequence spread, coherent's car positions and speeds are not unusual,** while its car appearance terms (range extent 9.4, peak SNR 7.7) are far outside it.
