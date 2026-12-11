@@ -30,3 +30,41 @@ Check on 60 sequences: each real car keeps its Doppler bin, and its range comes 
 2. **The pasted classes get real-annotation boxes;** pedestrians keep the simulator's box rule (step 5, caveat 2).
 3. **The real patch pool is small:** 28 car and 11 cyclist instances (step 5).
 4. **One seed.** Car AP is seed-sensitive (.040–.105 within a 2-seed piece in step 4d).
+
+## Result (job 25539, A6000, commit 4cf4edd; `results/rd_step6/val/real_scene_patch_unet_lr0.001_e200_s1.json`)
+Per-class AP = centre AP averaged over radii 1/2/4, on real val, final checkpoint.
+
+| run | primary | pedestrian | cyclist | car |
+|---|---|---|---|---|
+| coherent, seed 1 | 0.1785 | 0.408 | 0.077 | 0.050 |
+| coherent, mean of 3 seeds | 0.1650 | 0.368 | 0.068 | 0.059 |
+| **real_scene_patch, seed 1** | **0.1649** | **0.157** | **0.163** | **0.175** |
+
+- **Prediction (car AP > 0.122): confirmed.** Car AP is 0.175, 3.5× coherent seed 1's.
+- **Cyclist AP doubles** (0.163).
+- **Pedestrian AP falls from 0.408 to 0.157,** so the primary score does not move (0.165).
+- **Ari's reading:** a shortcut. The detector learns "real-looking = car or cyclist, simulated-looking = pedestrian", and real val pedestrians look real.
+
+**Per checkpoint** (from `curve.jsonl`; the final checkpoint is the result, the curve is never used to choose one):
+
+| checkpoint | 10% | 20% | 30% | 40% | 50% | 60% | 70% | 80% | 90% | 100% |
+|---|---|---|---|---|---|---|---|---|---|---|
+| primary | .275 | .204 | .124 | .172 | .177 | .153 | .170 | .164 | .165 | .165 |
+| pedestrian | .289 | .250 | .130 | .172 | .168 | .152 | .165 | .158 | .158 | .157 |
+| cyclist | .287 | .202 | .118 | .164 | .161 | .160 | .168 | .162 | .163 | .163 |
+| car | .249 | .158 | .125 | .179 | .201 | .146 | .177 | .172 | .175 | .175 |
+
+The 10% checkpoint is the best one seen in any synthetic run so far (primary 0.275), and pedestrian AP falls over training. That fits a shortcut learned with training.
+
+## Check: what the model calls the real val objects (`scripts/rd_step6_diagnose.py` → `results/rd_step6/diag/found.json`)
+Definition as in step 5: a real object counts as found if a detection of any class with score ≥ 0.1 has its centre within 4 cells; "called" = the class of the nearest such detection.
+
+| model | real pedestrians found | called ped / cyc / car | real cyclists found | called ped / cyc / car | real cars found | called ped / cyc / car |
+|---|---|---|---|---|---|---|
+| real-trained (gate, seed 1) | 82% | 562 / 121 / 2 | 73% | 34 / 224 / 11 | 63% | 0 / 0 / 374 |
+| coherent (seed 1) | 38% | 257 / 48 / 9 | 21% | 14 / 45 / 17 | 17% | 0 / 48 / 53 |
+| real_scene_patch | 36% | **85 / 214 / 1** | 28% | 5 / 95 / 2 | **9%** | 1 / 1 / 52 |
+
+- **Pedestrians are still found as often as by coherent (36% vs 38%), but 71% of the found ones are called "cyclist"** (coherent: 15%). The pedestrian drop is a naming error, not lost detections, as the shortcut reading predicts. The confusion goes to cyclist, not car.
+- **Car AP rose without finding more cars.** It finds about as many real cars and names them right (52 vs coherent's 53), even fewer at all (9% vs 17%), and no longer calls them cyclist (1 vs 48). With the same number of correct car hits, the higher AP must come from fewer false car detections or better-ranked true ones: precision, not recall (not measured directly).
+- **The simulated pedestrian boxes are a different shape from real ones:** median 6 range × 12 Doppler cells, vs 5 × 5 in real train (the limb micro-Doppler is inside coherent's box). Pasted cyclist and car boxes are real-sized (7 × 7, 16 × 9). This is a second difference between the pasted and the simulated classes besides the look.
