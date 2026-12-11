@@ -35,6 +35,12 @@ RESULTS = REPO / "results" / "rd_truth"
 SOURCES = tuple(OUT)
 
 
+def per_class(s):
+    """Per-class primary (centre AP averaged over radii 1/2/4), for the printout."""
+    return "  ".join(f"{c} {sum(s[f'centre_ap@{q}/{c}'] for q in (1, 2, 4)) / 3:.3f}"
+                     for c in ("pedestrian", "cyclist", "car"))
+
+
 def recipe():
     sel = json.loads((REPO / "results" / "rd_gate" / "selected.json").read_text())
     return sel["backbone"], float(sel["lr"]), int(sel["epochs"])
@@ -136,7 +142,7 @@ def main():
                 with open(res_dir / "curve.jsonl", "a") as f:
                     f.write(json.dumps(rec) + "\n")
                 print(f"checkpoint {k}%: REAL val primary {s_real['primary']:.4f} box@0.3 {s_real['box_ap@0.3']:.4f}"
-                      f" | synthetic val primary {s_sim['primary']:.4f}", flush=True)
+                      f" | {per_class(s_real)} | synthetic val primary {s_sim['primary']:.4f}", flush=True)
                 if wb:
                     wb.log({**{f"real_val/{q}": v for q, v in s_real.items() if isinstance(v, float)},
                             **{f"synthetic_val/{q}": v for q, v in s_sim.items() if isinstance(v, float)}}, step=step)
@@ -153,7 +159,8 @@ def main():
            "synthetic_set_md5": info["code_md5"], **s_real,
            "synthetic_val_monitor_primary": s_sim["primary"]}
     final_json.write_text(json.dumps(out, indent=1))
-    print(f"final (real val): primary {s_real['primary']:.4f} box@0.3 {s_real['box_ap@0.3']:.4f}", flush=True)
+    print(f"final (real val): primary {s_real['primary']:.4f} box@0.3 {s_real['box_ap@0.3']:.4f} | "
+          f"{per_class(s_real)}", flush=True)
     if wb:
         wb.summary.update({f"final_real_val/{q}": v for q, v in s_real.items() if isinstance(v, float)})
         wb.finish()
