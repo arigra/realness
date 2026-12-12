@@ -1,0 +1,155 @@
+{
+ "radius_cells": 4.0,
+ "found": {
+  "real_scene_simobj": {
+   "pedestrian @score>=0.1": {
+    "real objects": 835,
+    "found (any class)": 474,
+    "found %": 56.8,
+    "called pedestrian": 404,
+    "called cyclist": 66,
+    "called car": 4
+   },
+   "pedestrian @score>=0.3": {
+    "real objects": 835,
+    "found (any class)": 370,
+    "found %": 44.3,
+    "called pedestrian": 320,
+    "called cyclist": 50,
+    "called car": 0
+   },
+   "cyclist @score>=0.1": {
+    "real objects": 371,
+    "found (any class)": 180,
+    "found %": 48.5,
+    "called pedestrian": 18,
+    "called cyclist": 157,
+    "called car": 5
+   },
+   "cyclist @score>=0.3": {
+    "real objects": 371,
+    "found (any class)": 133,
+    "found %": 35.8,
+    "called pedestrian": 11,
+    "called cyclist": 119,
+    "called car": 3
+   },
+   "car @score>=0.1": {
+    "real objects": 595,
+    "found (any class)": 120,
+    "found %": 20.2,
+    "called pedestrian": 0,
+    "called cyclist": 27,
+    "called car": 93
+   },
+   "car @score>=0.3": {
+    "real objects": 595,
+    "found (any class)": 83,
+    "found %": 13.9,
+    "called pedestrian": 0,
+    "called cyclist": 21,
+    "called car": 62
+   }
+  },
+  "real_scene_patch_all": {
+   "pedestrian @score>=0.1": {
+    "real objects": 835,
+    "found (any class)": 469,
+    "found %": 56.2,
+    "called pedestrian": 444,
+    "called cyclist": 24,
+    "called car": 1
+   },
+   "pedestrian @score>=0.3": {
+    "real objects": 835,
+    "found (any class)": 328,
+    "found %": 39.3,
+    "called pedestrian": 313,
+    "called cyclist": 15,
+    "called car": 0
+   },
+   "cyclist @score>=0.1": {
+    "real objects": 371,
+    "found (any class)": 112,
+    "found %": 30.2,
+    "called pedestrian": 37,
+    "called cyclist": 73,
+    "called car": 2
+   },
+   "cyclist @score>=0.3": {
+    "real objects": 371,
+    "found (any class)": 64,
+    "found %": 17.3,
+    "called pedestrian": 22,
+    "called cyclist": 41,
+    "called car": 1
+   },
+   "car @score>=0.1": {
+    "real objects": 595,
+    "found (any class)": 72,
+    "found %": 12.1,
+    "called pedestrian": 4,
+    "called cyclist": 0,
+    "called car": 68
+   },
+   "car @score>=0.3": {
+    "real objects": 595,
+    "found (any class)": 48,
+    "found %": 8.1,
+    "called pedestrian": 2,
+    "called cyclist": 0,
+    "called car": 46
+   }
+  },
+  "real_scene_patch_all, 10% checkpoint": {
+   "pedestrian @score>=0.1": {
+    "real objects": 835,
+    "found (any class)": 810,
+    "found %": 97.0,
+    "called pedestrian": 679,
+    "called cyclist": 130,
+    "called car": 1
+   },
+   "pedestrian @score>=0.3": {
+    "real objects": 835,
+    "found (any class)": 763,
+    "found %": 91.4,
+    "called pedestrian": 702,
+    "called cyclist": 61,
+    "called car": 0
+   },
+   "cyclist @score>=0.1": {
+    "real objects": 371,
+    "found (any class)": 357,
+    "found %": 96.2,
+    "called pedestrian": 138,
+    "called cyclist": 200,
+    "called car": 19
+   },
+   "cyclist @score>=0.3": {
+    "real objects": 371,
+    "found (any class)": 313,
+    "found %": 84.4,
+    "called pedestrian": 109,
+    "called cyclist": 197,
+    "called car": 7
+   },
+   "car @score>=0.1": {
+    "real objects": 595,
+    "found (any class)": 501,
+    "found %": 84.2,
+    "called pedestrian": 27,
+    "called cyclist": 74,
+    "called car": 400
+   },
+   "car @score>=0.3": {
+    "real objects": 595,
+    "found (any class)": 261,
+    "found %": 43.9,
+    "called pedestrian": 9,
+    "called cyclist": 14,
+    "called car": 238
+   }
+  }
+ }
+}
