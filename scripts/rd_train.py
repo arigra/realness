@@ -99,8 +99,12 @@ def wandb_run(name, cfg, enabled):
         print(f"W&B not reachable ({type(e).__name__}); logging offline", flush=True)
         os.environ["WANDB_MODE"] = "offline"
     import wandb
-    return wandb.init(project=os.environ.get("WANDB_PROJECT", "realness-rd-gate"), id=name, name=name,
-                      resume="allow", config=cfg)
+    try:
+        return wandb.init(project=os.environ.get("WANDB_PROJECT", "realness-rd-gate"), id=name, name=name,
+                          resume="allow", config=cfg)
+    except Exception as e:  # e.g. CommError: init timed out (killed job 25625); the run's own files hold everything
+        print(f"W&B init failed ({type(e).__name__}); training without it", flush=True)
+        return None
 
 
 def main():

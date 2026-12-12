@@ -1,0 +1,57 @@
+{
+ "same_labels_as_step7": true,
+ "max_change_without_objects_db": 1.52587890625e-05,
+ "object_peak_over_local_floor_db (p10, median, p90)": {
+  "real_bg_simobj": {
+   "pedestrian": [
+    7.9,
+    24.3,
+    45.9
+   ],
+   "cyclist": [
+    11.8,
+    27.0,
+    57.6
+   ],
+   "car": [
+    16.6,
+    28.4,
+    46.8
+   ]
+  },
+  "real_scene_simobj": {
+   "pedestrian": [
+    7.7,
+    29.6,
+    45.2
+   ],
+   "cyclist": [
+    12.3,
+    25.5,
+    57.1
+   ],
+   "car": [
+    16.2,
+    28.1,
+    46.3
+   ]
+  },
+  "real train": {
+   "pedestrian": [
+    13.1,
+    23.5,
+    33.4
+   ],
+   "cyclist": [
+    11.4,
+    22.8,
+    34.2
+   ],
+   "car": [
+    18.1,
+    30.2,
+    40.8
+   ]
+  }
+ }
+}
