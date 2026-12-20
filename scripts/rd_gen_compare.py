@@ -1,13 +1,12 @@
 """Newest real-val checkpoint of the gen_real_scenes run next to the other runs at the same step (overall and per
 class; per-class AP = centre AP averaged over radii 1/2/4; mean over seeds where a run has several).
 
-    python scripts/rd_gen_compare.py
+    python3 scripts/rd_gen_compare.py      (standard library only: runs on the login node too)
 """
 import glob
 import json
 from pathlib import Path
-
-import numpy as np
+from statistics import mean
 
 REPO = Path(__file__).resolve().parents[1]
 C = ("pedestrian", "cyclist", "car")
@@ -27,7 +26,7 @@ def curves(pattern):
             d = json.loads(line)
             r = d.get("real_val", d)
             if "primary" in r:
-                rows[d["step"]] = [r["primary"]] + [np.mean([r[f"centre_ap@{q}/{c}"] for q in (1, 2, 4)]) for c in C]
+                rows[d["step"]] = [r["primary"]] + [mean(r[f"centre_ap@{q}/{c}"] for q in (1, 2, 4)) for c in C]
         out.append(rows)
     return out
 
@@ -43,7 +42,7 @@ def main():
     for name, pattern in RUNS.items():
         v = [c[step] for c in curves(pattern) if step in c]
         if v:
-            m = np.mean(v, 0)
+            m = [mean(col) for col in zip(*v)]
             print(f"{name:24s} {len(v):2d} {m[0]:8.3f} {m[1]:6.3f} {m[2]:6.3f} {m[3]:6.3f}")
     print("gen_real_scenes so far:", "  ".join(f"{s // 500}%: {gen[0][s][0]:.3f}" for s in sorted(gen[0])))
 
