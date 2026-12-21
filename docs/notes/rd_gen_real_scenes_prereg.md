@@ -4,3 +4,11 @@
 3. Reported: primary (class-mean centre AP over radii 1/2/4) and per-class AP, next to real, coherent, tuned, real_scene_simobj and real_scene_patch_all at the same step (`scripts/rd_gen_compare.py`).
 4. Expected (Claude): primary above coherent's (3-seed mean 0.165 at the end) by more than 0.042, and below the real-trained detector's (0.456-0.475).
 5. Deadline note: a checkpoint result may be what is reported for the meeting; the final checkpoint (50,000 steps) remains the run's result.
+
+## Result (job 28995, A6000)
+Real val primary 0.2185 at the final checkpoint (pedestrian 0.295, cyclist 0.171, car 0.189); flat from 10% (0.234). Expectation (Claude) holds: above coherent's 0.165 by > 0.042, below real's 0.467. The job's final write failed on a missing `code_md5` field (fixed); `results/rd_gen/val/` was written from the 100% checkpoint, which is the final weights.
+Caveat (Ari): this generator was fine-tuned on all 1,005 real train sequences, the same data as the real-trained detector, so this is a realism score, not evidence of usefulness -> data-size curve, `rd_gencurve_prereg.md`.
+
+## Memorisation check (`scripts/rd_gen_memorisation.py` -> `results/rd_gen/memorisation.json`, `memorisation.png`)
+300 samples, median correlation on object regions: generated vs its own source real frame 0.58, real frame vs next real frame 0.71 (3 frames later 0.44), generated vs a similar real map from another recording 0.38, two draws of one list 0.72.
+Rule fixed before computing (copying if own > real-next + 0.10): **not copying**; the samples keep their source recording's look and object places, not its exact map.
