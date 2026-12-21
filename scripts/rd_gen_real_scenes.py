@@ -10,6 +10,11 @@ label lists (the detector's real val is scored separately, as always).
 
     python scripts/rd_gen_real_scenes.py --steps 100            # writes the set (GPU of this session)
     python scripts/rd_gen_real_scenes.py --check                # 4 sequences at 250 / 100 / 50 steps vs real -> PNG
+
+gen_n50 (docs/notes/rd_gen_n50_prereg.md): the same, with radSeq's DiT fine-tuned on only 50 real train sequences
+(carrada_ft50_p16, epoch 32, raw weights: the snapshot its realism study chose), drawing those 50 sequences' own object
+lists (radSeq data/carrada_seq_n50), each ~40 times (2,004 draws).
+    python scripts/rd_gen_real_scenes.py --source gen_n50 --steps 100
 """
 import argparse
 import json
@@ -26,10 +31,13 @@ sys.path.insert(0, str(REPO))
 from src.rd_synth import SIMS, RDCache as _RDCache, real_input_stats  # noqa: E402
 from src.rd_tasks import N_FRAMES, carrada_boxes  # noqa: E402
 
+GEN = {"gen_real_scenes": {"ckpt": "checkpoints/carrada_ft_p16/epoch_0032.pt", "weights": "ema", "cache": "data/carrada_seq",
+                           "lists": 1002},
+       "gen_n50": {"ckpt": "checkpoints/carrada_ft50_p16/epoch_0032.pt", "weights": "raw", "cache": "data/carrada_seq_n50",
+                   "lists": 50}}
 SOURCE = "gen_real_scenes"
-OUT = {SOURCE: SIMS / f"current/carrada/dit_gen/{SOURCE}/rd_task"}
-CKPT = RADSEQ / "checkpoints/carrada_ft_p16/epoch_0032.pt"
-N_LISTS, REPEATS, N_VAL, BATCH, L = 1002, 2, 100, 32, 8
+OUT = {s: SIMS / f"current/carrada/dit_gen/{s}/rd_task" for s in (*GEN, "real_n50")}
+N_SEQ, N_VAL, BATCH, L = 2004, 100, 32, 8
 
 
 class RDCache(_RDCache):
@@ -49,7 +57,7 @@ def build(source, force=False):
     return OUT[source]
 
 
-def load():
+def load(source):
     # both repos name their package "src": realness's modules are imported above; hand the name to radSeq's
     sys.modules.pop("src")
     sys.path.insert(0, str(RADSEQ))
@@ -57,8 +65,9 @@ def load():
     os.chdir(RADSEQ)                                    # radSeq resolves its cache paths relative to its repo
     from src.sample import load_trajectory_conditioned, sample_trajectory_conditioned
     from src.scene_data import SceneSequenceDataset
-    model, cfg = load_trajectory_conditioned(str(CKPT), torch.device("cuda"), weights="ema")
-    data = {s: SceneSequenceDataset(RADSEQ / "data/carrada_seq", s, normalise=False) for s in ("train", "val")}
+    g = GEN[source]
+    model, cfg = load_trajectory_conditioned(str(RADSEQ / g["ckpt"]), torch.device("cuda"), weights=g["weights"])
+    data = {s: SceneSequenceDataset(RADSEQ / g["cache"], s, normalise=False) for s in ("train", "val")}
     return model, cfg, data, sample_trajectory_conditioned
 
 
@@ -72,12 +81,12 @@ def boxes(meta, t):
     return np.zeros((0, 5), np.int64) if b is None else b
 
 
-def check(model, cfg, data, sample):
+def check(source, model, cfg, data, sample):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     ds = data["train"]
-    idx = [i for i in range(0, N_LISTS, 37) if len(boxes(ds.meta[i], 6))][:4]
+    idx = [i for i in range(len(ds.meta)) if len(boxes(ds.meta[i], 6))][::7][:4]
     rows = {"real (radSeq dB)": np.stack([np.asarray(ds.x[i][6], np.float32) for i in idx])}
     for steps in (250, 100, 50):
         t = time.time()
@@ -92,7 +101,7 @@ def check(model, cfg, data, sample):
                 q.text(d2 + 1, r2, ("ped", "cyc", "car")[c], color="w", fontsize=8, clip_on=True)
             q.set_title(f"{name}\n{ds.meta[i]['recording']} {ds.meta[i]['samples'][6]}", fontsize=8)
     fig.colorbar(im, ax=ax, label="dB", shrink=0.4)
-    out = REPO / "results/rd_gen/check_steps.png"
+    out = REPO / ("results/rd_gen/check_steps.png" if source == SOURCE else f"results/rd_gen/check_steps_{source}.png")
     out.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out, dpi=70)
     stats = {k: {"median": float(np.median(v)), "p99": float(np.percentile(v, 99)), "max": float(v.max())}
@@ -100,10 +109,11 @@ def check(model, cfg, data, sample):
     print(json.dumps(stats, indent=1))
 
 
-def generate(model, cfg, data, sample, steps):
-    out = OUT[SOURCE]
+def generate(source, model, cfg, data, sample, steps):
+    out, n = OUT[source], GEN[source]["lists"]
     out.mkdir(parents=True, exist_ok=True)
-    plan = {"train": [(r, i) for r in range(REPEATS) for i in range(N_LISTS)], "val": [(0, i) for i in range(N_VAL)]}
+    plan = {"train": [(r, i) for r in range(-(-N_SEQ // n)) for i in range(n)][:N_SEQ],
+            "val": [(0, i) for i in range(min(N_VAL, len(data["val"].meta)))]}
     raw = {}
     for split, items in plan.items():
         ds, rd, keys, sample_idx, objs = data[split], [], [], [], []
@@ -116,14 +126,15 @@ def generate(model, cfg, data, sample, steps):
                 rd.append(seq.astype(np.float32))
                 for t in range(N_FRAMES - 1, L):
                     sample_idx.append(base + t)
-                    keys.append(f"{SOURCE}/{r}/{ds.meta[i]['recording']}/{ds.meta[i]['samples'][t]}")
+                    keys.append(f"{source}/{r}/{ds.meta[i]['recording']}/{ds.meta[i]['samples'][t]}")
                     objs.append(boxes(ds.meta[i], t))
             print(f"{split}: {min(s + BATCH, len(items))}/{len(items)} sequences, {time.time() - t0:.0f} s", flush=True)
         raw[split] = (np.concatenate(rd), sample_idx, keys, objs)
     mu_r, sd_r = real_input_stats()
     mu_s, sd_s = float(raw["train"][0].mean()), float(raw["train"][0].std())
-    info = {"source": SOURCE, "generator": str(CKPT), "weights": "ema", "sampler_steps": steps, "eta": 1.0,
-            "guidance": 1.0, "label_lists": "radSeq data/carrada_seq (train; val for monitoring)",
+    g = GEN[source]
+    info = {"source": source, "generator": g["ckpt"], "weights": g["weights"], "sampler_steps": steps, "eta": 1.0,
+            "guidance": 1.0, "label_lists": f"radSeq {g['cache']} (train, {n} lists; val for monitoring)",
             "source_train_mean": mu_s, "source_train_std": sd_s, "real_train_input_mean": mu_r,
             "real_train_input_std": sd_r}
     for split, (rd, sample_idx, keys, objs) in raw.items():
@@ -144,6 +155,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--steps", type=int, default=100)
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--source", default=SOURCE, choices=tuple(GEN))
     a = ap.parse_args()
-    m, c, d, smp = load()
-    check(m, c, d, smp) if a.check else generate(m, c, d, smp, a.steps)
+    m, c, d, smp = load(a.source)
+    check(a.source, m, c, d, smp) if a.check else generate(a.source, m, c, d, smp, a.steps)
