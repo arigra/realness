@@ -1,0 +1,35 @@
+{
+ "n": 300,
+ "region_pad_cells": 2,
+ "rule": "copying if median own (object region) > median real_next1 (object region) + 0.1",
+ "median_correlation": {
+  "own": {
+   "whole_map": 0.743,
+   "object_region": 0.582,
+   "pairs": 300
+  },
+  "real_next1": {
+   "whole_map": 0.787,
+   "object_region": 0.707,
+   "pairs": 300
+  },
+  "real_next3": {
+   "whole_map": 0.755,
+   "object_region": 0.439,
+   "pairs": 300
+  },
+  "other_similar": {
+   "whole_map": 0.719,
+   "object_region": 0.382,
+   "pairs": 284
+  },
+  "repeat": {
+   "whole_map": 0.788,
+   "object_region": 0.724,
+   "pairs": 300
+  }
+ },
+ "median_other_centre_distance_cells": 2.0,
+ "share_own_above_real_next1_object_region": 0.273,
+ "copying": false
+}
