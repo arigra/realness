@@ -17,6 +17,7 @@ lists (radSeq data/carrada_seq_n50), each ~40 times (2,004 draws).
     python scripts/rd_gen_real_scenes.py --source gen_n50 --steps 100
 """
 import argparse
+import hashlib
 import json
 import sys
 import time
@@ -36,7 +37,19 @@ GEN = {"gen_real_scenes": {"ckpt": "checkpoints/carrada_ft_p16/epoch_0032.pt", "
        "gen_n50": {"ckpt": "checkpoints/carrada_ft50_p16/epoch_0032.pt", "weights": "raw", "cache": "data/carrada_seq_n50",
                    "lists": 50}}
 SOURCE = "gen_real_scenes"
-OUT = {s: SIMS / f"current/carrada/dit_gen/{s}/rd_task" for s in (*GEN, "real_n50")}
+CURVE_N = (25, 50, 100, 250)                         # docs/notes/rd_gencurve_prereg.md
+OUT = {s: SIMS / f"current/carrada/dit_gen/{s}/rd_task"
+       for s in (*GEN, *(f"{k}_n{n}" for k in ("gen", "real") for n in CURVE_N))}
+
+
+def spec(source):
+    """gen_n<N> of the data-size curve: the DiT fine-tuned on N sequences, snapshot chosen by radSeq's realism sweep
+    (results/rd_gencurve/realism_n<N>.json), drawing those N sequences' object lists."""
+    if source in GEN:
+        return GEN[source]
+    n = int(source.removeprefix("gen_n"))
+    c = json.loads((REPO / f"results/rd_gencurve/realism_n{n}.json").read_text())["chosen"]
+    return {"ckpt": c["ckpt"], "weights": c["weights"], "cache": f"data/carrada_seq_n{n}", "lists": n}
 N_SEQ, N_VAL, BATCH, L = 2004, 100, 32, 8
 
 
@@ -65,7 +78,7 @@ def load(source):
     os.chdir(RADSEQ)                                    # radSeq resolves its cache paths relative to its repo
     from src.sample import load_trajectory_conditioned, sample_trajectory_conditioned
     from src.scene_data import SceneSequenceDataset
-    g = GEN[source]
+    g = spec(source)
     model, cfg = load_trajectory_conditioned(str(RADSEQ / g["ckpt"]), torch.device("cuda"), weights=g["weights"])
     data = {s: SceneSequenceDataset(RADSEQ / g["cache"], s, normalise=False) for s in ("train", "val")}
     return model, cfg, data, sample_trajectory_conditioned
@@ -110,7 +123,7 @@ def check(source, model, cfg, data, sample):
 
 
 def generate(source, model, cfg, data, sample, steps):
-    out, n = OUT[source], GEN[source]["lists"]
+    out, n = OUT[source], spec(source)["lists"]
     out.mkdir(parents=True, exist_ok=True)
     plan = {"train": [(r, i) for r in range(-(-N_SEQ // n)) for i in range(n)][:N_SEQ],
             "val": [(0, i) for i in range(min(N_VAL, len(data["val"].meta)))]}
@@ -132,8 +145,8 @@ def generate(source, model, cfg, data, sample, steps):
         raw[split] = (np.concatenate(rd), sample_idx, keys, objs)
     mu_r, sd_r = real_input_stats()
     mu_s, sd_s = float(raw["train"][0].mean()), float(raw["train"][0].std())
-    g = GEN[source]
-    info = {"source": source, "generator": g["ckpt"], "weights": g["weights"], "sampler_steps": steps, "eta": 1.0,
+    g = spec(source)
+    info = {"source": source, "code_md5": hashlib.md5(Path(__file__).read_bytes()).hexdigest(), "generator": g["ckpt"], "weights": g["weights"], "sampler_steps": steps, "eta": 1.0,
             "guidance": 1.0, "label_lists": f"radSeq {g['cache']} (train, {n} lists; val for monitoring)",
             "source_train_mean": mu_s, "source_train_std": sd_s, "real_train_input_mean": mu_r,
             "real_train_input_std": sd_r}
@@ -155,7 +168,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--steps", type=int, default=100)
     ap.add_argument("--check", action="store_true")
-    ap.add_argument("--source", default=SOURCE, choices=tuple(GEN))
+    ap.add_argument("--source", default=SOURCE, choices=tuple(s for s in OUT if not s.startswith("real")))
     a = ap.parse_args()
     m, c, d, smp = load(a.source)
     check(a.source, m, c, d, smp) if a.check else generate(a.source, m, c, d, smp, a.steps)

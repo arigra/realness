@@ -1,0 +1,585 @@
+{
+  "candidates": {
+    "n50_ep32_ema": {
+      "ckpt": "checkpoints/carrada_ft50_p16/epoch_0032.pt",
+      "weights": "ema",
+      "stats": {
+        "speckle_db": 1.1222414076328278,
+        "frame_change_db": 1.064699325710535,
+        "brightest_db": 58.253697633743286,
+        "off_label_peaks": 46.55078125,
+        "_median": 40.68254852294922
+      },
+      "relative_error": {
+        "speckle_db": 0.09632926720868945,
+        "frame_change_db": 0.09693424695083262,
+        "brightest_db": 0.03808529572836802,
+        "off_label_peaks": 0.057199367088607594
+      },
+      "score": 0.07213704424412443
+    },
+    "n50_ep32_raw": {
+      "ckpt": "checkpoints/carrada_ft50_p16/epoch_0032.pt",
+      "weights": "raw",
+      "stats": {
+        "speckle_db": 1.0706336721777916,
+        "frame_change_db": 0.9303917437791824,
+        "brightest_db": 56.96318185329437,
+        "off_label_peaks": 48.78125,
+        "_median": 40.985225677490234
+      },
+      "relative_error": {
+        "speckle_db": 0.04591313534178269,
+        "frame_change_db": 0.04143964198474647,
+        "brightest_db": 0.05603889322722991,
+        "off_label_peaks": 0.012025316455696202
+      },
+      "score": 0.03885424675236382
+    },
+    "n50_ep64_ema": {
+      "ckpt": "checkpoints/carrada_ft50_p16/epoch_0064.pt",
+      "weights": "ema",
+      "stats": {
+        "speckle_db": 1.0898865349590778,
+        "frame_change_db": 1.0296145379543304,
+        "brightest_db": 56.779337644577026,
+        "off_label_peaks": 50.671875,
+        "_median": 40.66402053833008
+      },
+      "relative_error": {
+        "speckle_db": 0.06472145661839601,
+        "frame_change_db": 0.0607872293774925,
+        "brightest_db": 0.04792375168462853,
+        "off_label_peaks": 0.026265822784810128
+      },
+      "score": 0.049924565116331796
+    },
+    "n50_ep64_raw": {
+      "ckpt": "checkpoints/carrada_ft50_p16/epoch_0064.pt",
+      "weights": "raw",
+      "stats": {
+        "speckle_db": 1.1493228189647198,
+        "frame_change_db": 0.9559123087674379,
+        "brightest_db": 58.44452428817749,
+        "off_label_peaks": 77.55859375,
+        "_median": 40.69827651977539
+      },
+      "relative_error": {
+        "speckle_db": 0.12278537873561701,
+        "frame_change_db": 0.015146414346540193,
+        "brightest_db": 0.048429943117024775,
+        "off_label_peaks": 0.5708069620253164
+      },
+      "score": 0.1892921745561246
+    },
+    "n50_ep96_ema": {
+      "ckpt": "checkpoints/carrada_ft50_p16/epoch_0096.pt",
+      "weights": "ema",
+      "stats": {
+        "speckle_db": 1.0676601640880108,
+        "frame_change_db": 0.9952343069016933,
+        "brightest_db": 55.025827527046204,
+        "off_label_peaks": 55.5546875,
+        "_median": 40.65387725830078
+      },
+      "relative_error": {
+        "speckle_db": 0.04300828445770706,
+        "frame_change_db": 0.025366099722364605,
+        "brightest_db": 0.15092005930568514,
+        "off_label_peaks": 0.12515822784810127
+      },
+      "score": 0.08611316783346451
+    },
+    "n50_ep96_raw": {
+      "ckpt": "checkpoints/carrada_ft50_p16/epoch_0096.pt",
+      "weights": "raw",
+      "stats": {
+        "speckle_db": 1.040611943230033,
+        "frame_change_db": 0.8551273476332426,
+        "brightest_db": 59.403902530670166,
+        "off_label_peaks": 39.4609375,
+        "_median": 40.812904357910156
+      },
+      "relative_error": {
+        "speckle_db": 0.016584597048885565,
+        "frame_change_db": 0.11898274895859429,
+        "brightest_db": 0.09833692232453946,
+        "off_label_peaks": 0.20079113924050632
+      },
+      "score": 0.10867385189313142
+    },
+    "n50_ep128_ema": {
+      "ckpt": "checkpoints/carrada_ft50_p16/epoch_0128.pt",
+      "weights": "ema",
+      "stats": {
+        "speckle_db": 1.0497691966593266,
+        "frame_change_db": 0.9662655722349882,
+        "brightest_db": 54.42669856548309,
+        "off_label_peaks": 58.89453125,
+        "_median": 40.64665603637695
+      },
+      "relative_error": {
+        "speckle_db": 0.02553041287202297,
+        "frame_change_db": 0.00447969465299502,
+        "brightest_db": 0.18588935568311404,
+        "off_label_peaks": 0.1928006329113924
+      },
+      "score": 0.1021750240298811
+    },
+    "n50_ep128_raw": {
+      "ckpt": "checkpoints/carrada_ft50_p16/epoch_0128.pt",
+      "weights": "raw",
+      "stats": {
+        "speckle_db": 1.0535294972360134,
+        "frame_change_db": 0.8542174994945526,
+        "brightest_db": 58.17380154132843,
+        "off_label_peaks": 56.4609375,
+        "_median": 41.0014533996582
+      },
+      "relative_error": {
+        "speckle_db": 0.02920388949450767,
+        "frame_change_db": 0.1199201437317031,
+        "brightest_db": 0.014524547403981809,
+        "off_label_peaks": 0.1435126582278481
+      },
+      "score": 0.07679030971451017
+    },
+    "n50_ep160_ema": {
+      "ckpt": "checkpoints/carrada_ft50_p16/epoch_0160.pt",
+      "weights": "ema",
+      "stats": {
+        "speckle_db": 1.038207609206438,
+        "frame_change_db": 0.9404449295252562,
+        "brightest_db": 54.29000544548035,
+        "off_label_peaks": 61.33984375,
+        "_median": 40.64042282104492
+      },
+      "relative_error": {
+        "speckle_db": 0.014235778211615313,
+        "frame_change_db": 0.03108208518957633,
+        "brightest_db": 0.19359679176864586,
+        "off_label_peaks": 0.2423259493670886
+      },
+      "score": 0.12031015113423152
+    },
+    "n50_ep160_raw": {
+      "ckpt": "checkpoints/carrada_ft50_p16/epoch_0160.pt",
+      "weights": "raw",
+      "stats": {
+        "speckle_db": 1.0330583732575178,
+        "frame_change_db": 0.8488090895116329,
+        "brightest_db": 56.43079447746277,
+        "off_label_peaks": 55.98046875,
+        "_median": 40.46623992919922
+      },
+      "relative_error": {
+        "speckle_db": 0.009205436222655856,
+        "frame_change_db": 0.12549229916427668,
+        "brightest_db": 0.056830647505848306,
+        "off_label_peaks": 0.13378164556962024
+      },
+      "score": 0.08132750711560027
+    },
+    "n50_ep192_ema": {
+      "ckpt": "checkpoints/carrada_ft50_p16/epoch_0192.pt",
+      "weights": "ema",
+      "stats": {
+        "speckle_db": 1.0320780128240585,
+        "frame_change_db": 0.918561190366745,
+        "brightest_db": 54.59878444671631,
+        "off_label_peaks": 63.65625,
+        "_median": 40.63742446899414
+      },
+      "relative_error": {
+        "speckle_db": 0.008247711950226892,
+        "frame_change_db": 0.0536283781707332,
+        "brightest_db": 0.1751773085608427,
+        "off_label_peaks": 0.2892405063291139
+      },
+      "score": 0.1315734762527292
+    },
+    "n50_ep192_raw": {
+      "ckpt": "checkpoints/carrada_ft50_p16/epoch_0192.pt",
+      "weights": "raw",
+      "stats": {
+        "speckle_db": 0.9426044579595327,
+        "frame_change_db": 0.8358912002295256,
+        "brightest_db": 56.90501642227173,
+        "off_label_peaks": 40.3125,
+        "_median": 41.18482208251953
+      },
+      "relative_error": {
+        "speckle_db": 0.07915993151401757,
+        "frame_change_db": 0.13880129148697412,
+        "brightest_db": 0.07126719560621836,
+        "off_label_peaks": 0.18354430379746836
+      },
+      "score": 0.1181931806011696
+    },
+    "n50_ep224_ema": {
+      "ckpt": "checkpoints/carrada_ft50_p16/epoch_0224.pt",
+      "weights": "ema",
+      "stats": {
+        "speckle_db": 1.0306503288447857,
+        "frame_change_db": 0.8997899498790503,
+        "brightest_db": 55.233094692230225,
+        "off_label_peaks": 65.1640625,
+        "_median": 40.64189910888672
+      },
+      "relative_error": {
+        "speckle_db": 0.0068529926677658014,
+        "frame_change_db": 0.07296793822442345,
+        "brightest_db": 0.13796727313293577,
+        "off_label_peaks": 0.3197784810126582
+      },
+      "score": 0.13439167125944582
+    },
+    "n50_ep224_raw": {
+      "ckpt": "checkpoints/carrada_ft50_p16/epoch_0224.pt",
+      "weights": "raw",
+      "stats": {
+        "speckle_db": 1.069272205233574,
+        "frame_change_db": 0.9317912217229605,
+        "brightest_db": 58.114511132240295,
+        "off_label_peaks": 74.44140625,
+        "_median": 40.564849853515625
+      },
+      "relative_error": {
+        "speckle_db": 0.04458310416744612,
+        "frame_change_db": 0.039997793335731904,
+        "brightest_db": 0.036815816858905885,
+        "off_label_peaks": 0.5076740506329114
+      },
+      "score": 0.15726769124874881
+    },
+    "n50_ep256_ema": {
+      "ckpt": "checkpoints/carrada_ft50_p16/epoch_0256.pt",
+      "weights": "ema",
+      "stats": {
+        "speckle_db": 1.0311951376497746,
+        "frame_change_db": 0.8850437179207802,
+        "brightest_db": 55.91431152820587,
+        "off_label_peaks": 65.69921875,
+        "_median": 40.655845642089844
+      },
+      "relative_error": {
+        "speckle_db": 0.007385222038273667,
+        "frame_change_db": 0.08816062827117664,
+        "brightest_db": 0.09854563455843576,
+        "off_label_peaks": 0.3306170886075949
+      },
+      "score": 0.13117714336887026
+    },
+    "n50_ep256_raw": {
+      "ckpt": "checkpoints/carrada_ft50_p16/epoch_0256.pt",
+      "weights": "raw",
+      "stats": {
+        "speckle_db": 1.0328585114330053,
+        "frame_change_db": 0.8421001117676497,
+        "brightest_db": 57.816981077194214,
+        "off_label_peaks": 50.59375,
+        "_median": 40.89411544799805
+      },
+      "relative_error": {
+        "speckle_db": 0.009010189133998751,
+        "frame_change_db": 0.13240439845061264,
+        "brightest_db": 0.00021462111070544805,
+        "off_label_peaks": 0.024683544303797468
+      },
+      "score": 0.041578188249778575
+    },
+    "n50_ep288_ema": {
+      "ckpt": "checkpoints/carrada_ft50_p16/epoch_0288.pt",
+      "weights": "ema",
+      "stats": {
+        "speckle_db": 1.0306905433535576,
+        "frame_change_db": 0.8724173810333014,
+        "brightest_db": 56.45904779434204,
+        "off_label_peaks": 64.5625,
+        "_median": 40.675987243652344
+      },
+      "relative_error": {
+        "speckle_db": 0.0068922786383539365,
+        "frame_change_db": 0.101169241135819,
+        "brightest_db": 0.06755312495774343,
+        "off_label_peaks": 0.30759493670886073
+      },
+      "score": 0.12080239536019427
+    },
+    "n50_ep288_raw": {
+      "ckpt": "checkpoints/carrada_ft50_p16/epoch_0288.pt",
+      "weights": "raw",
+      "stats": {
+        "speckle_db": 0.9632301572710276,
+        "frame_change_db": 0.8334119953215122,
+        "brightest_db": 56.83076190948486,
+        "off_label_peaks": 45.20703125,
+        "_median": 40.64603042602539
+      },
+      "relative_error": {
+        "speckle_db": 0.05901047199662626,
+        "frame_change_db": 0.1413555569994403,
+        "brightest_db": 0.04382282215280876,
+        "off_label_peaks": 0.08441455696202532
+      },
+      "score": 0.08215085202772517
+    },
+    "n50_ep320_ema": {
+      "ckpt": "checkpoints/carrada_ft50_p16/epoch_0320.pt",
+      "weights": "ema",
+      "stats": {
+        "speckle_db": 1.0273241195827723,
+        "frame_change_db": 0.8632607012987137,
+        "brightest_db": 56.88998758792877,
+        "off_label_peaks": 63.23046875,
+        "_median": 40.70650100708008
+      },
+      "relative_error": {
+        "speckle_db": 0.0036035843515124792,
+        "frame_change_db": 0.11060314923238584,
+        "brightest_db": 0.043896369710041065,
+        "off_label_peaks": 0.28061708860759493
+      },
+      "score": 0.10968004797538358
+    },
+    "n50_ep320_raw": {
+      "ckpt": "checkpoints/carrada_ft50_p16/epoch_0320.pt",
+      "weights": "raw",
+      "stats": {
+        "speckle_db": 0.9429553765803576,
+        "frame_change_db": 0.8620937634259462,
+        "brightest_db": 57.54107332229614,
+        "off_label_peaks": 47.6015625,
+        "_median": 40.98429489135742
+      },
+      "relative_error": {
+        "speckle_db": 0.07881711547479277,
+        "frame_change_db": 0.11180541740875415,
+        "brightest_db": 0.021842673725203845,
+        "off_label_peaks": 0.03591772151898734
+      },
+      "score": 0.062095732031934525
+    },
+    "n50_ep352_ema": {
+      "ckpt": "checkpoints/carrada_ft50_p16/epoch_0352.pt",
+      "weights": "ema",
+      "stats": {
+        "speckle_db": 1.0214719120413065,
+        "frame_change_db": 0.855883926153183,
+        "brightest_db": 57.17868971824646,
+        "off_label_peaks": 61.95703125,
+        "_median": 40.737491607666016
+      },
+      "relative_error": {
+        "speckle_db": 0.0021134978750484176,
+        "frame_change_db": 0.11820326420737017,
+        "brightest_db": 0.02867103937636066,
+        "off_label_peaks": 0.25482594936708863
+      },
+      "score": 0.10095343770646698
+    },
+    "n50_ep352_raw": {
+      "ckpt": "checkpoints/carrada_ft50_p16/epoch_0352.pt",
+      "weights": "raw",
+      "stats": {
+        "speckle_db": 0.9211894739419222,
+        "frame_change_db": 0.8350480105727911,
+        "brightest_db": 57.02460062503815,
+        "off_label_peaks": 34.4765625,
+        "_median": 41.119140625
+      },
+      "relative_error": {
+        "speckle_db": 0.10008045144460473,
+        "frame_change_db": 0.13967000962064016,
+        "brightest_db": 0.06032189222659437,
+        "off_label_peaks": 0.3017405063291139
+      },
+      "score": 0.15045321490523828
+    },
+    "n50_ep384_ema": {
+      "ckpt": "checkpoints/carrada_ft50_p16/epoch_0384.pt",
+      "weights": "ema",
+      "stats": {
+        "speckle_db": 1.015857396647334,
+        "frame_change_db": 0.8502050172537565,
+        "brightest_db": 57.364909052848816,
+        "off_label_peaks": 60.51171875,
+        "_median": 40.76564407348633
+      },
+      "relative_error": {
+        "speckle_db": 0.007598376178184029,
+        "frame_change_db": 0.12405410820310343,
+        "brightest_db": 0.019332612436277093,
+        "off_label_peaks": 0.22555379746835444
+      },
+      "score": 0.09413472357147976
+    },
+    "n50_ep384_raw": {
+      "ckpt": "checkpoints/carrada_ft50_p16/epoch_0384.pt",
+      "weights": "raw",
+      "stats": {
+        "speckle_db": 0.9597377702593803,
+        "frame_change_db": 0.8700025323778391,
+        "brightest_db": 57.18106555938721,
+        "off_label_peaks": 45.796875,
+        "_median": 40.93013000488281
+      },
+      "relative_error": {
+        "speckle_db": 0.062422221079530396,
+        "frame_change_db": 0.10365720194072695,
+        "brightest_db": 0.039911554185315896,
+        "off_label_peaks": 0.07246835443037974
+      },
+      "score": 0.06961483290898825
+    }
+  },
+  "references": {
+    "p16_pre_ema": {
+      "ckpt": "checkpoints/carrada_pre_p16/epoch_0040.pt",
+      "weights": "ema",
+      "stats": {
+        "speckle_db": 1.7781742066144943,
+        "frame_change_db": 1.6981879137456417,
+        "brightest_db": 36.55432116985321,
+        "off_label_peaks": 68.390625,
+        "_median": 8.805072784423828
+      },
+      "relative_error": {
+        "speckle_db": 0.7371168196503425,
+        "frame_change_db": 0.7496023857274702,
+        "brightest_db": 0.6393968621399176,
+        "off_label_peaks": 0.385126582278481
+      },
+      "score": 0.6278106624490528
+    },
+    "p16_pre_raw": {
+      "ckpt": "checkpoints/carrada_pre_p16/epoch_0040.pt",
+      "weights": "raw",
+      "stats": {
+        "speckle_db": 1.7504764087498188,
+        "frame_change_db": 1.6548603028059006,
+        "brightest_db": 36.947455406188965,
+        "off_label_peaks": 62.8046875,
+        "_median": 8.850172996520996
+      },
+      "relative_error": {
+        "speckle_db": 0.7100585537284624,
+        "frame_change_db": 0.7049629846020438,
+        "brightest_db": 0.6599583519262234,
+        "off_label_peaks": 0.27199367088607596
+      },
+      "score": 0.5867433902857013
+    }
+  },
+  "real_select": {
+    "speckle_db": 1.0236353632062674,
+    "frame_change_db": 0.9706136249005795,
+    "brightest_db": 57.70774841308594,
+    "off_label_peaks": 49.375,
+    "_median": 40.78125
+  },
+  "real_gate": {
+    "speckle_db": 1.0282193273305893,
+    "frame_change_db": 0.9489988647401333,
+    "brightest_db": 57.63805389404297,
+    "off_label_peaks": 48.44921875,
+    "_median": 40.78125
+  },
+  "steps": 250,
+  "eta": 1.0,
+  "select_val_idx": [
+    0,
+    9,
+    19,
+    28,
+    38,
+    48,
+    57,
+    67,
+    76,
+    86,
+    96,
+    105,
+    115,
+    125,
+    134,
+    144,
+    153,
+    163,
+    173,
+    182,
+    192,
+    202,
+    211,
+    221,
+    230,
+    240,
+    250,
+    259,
+    269,
+    278,
+    288,
+    298
+  ],
+  "gate_val_idx": [
+    4,
+    14,
+    24,
+    33,
+    43,
+    52,
+    62,
+    72,
+    81,
+    91,
+    101,
+    110,
+    120,
+    129,
+    139,
+    149,
+    158,
+    168,
+    177,
+    187,
+    197,
+    206,
+    216,
+    226,
+    235,
+    245,
+    254,
+    264,
+    274,
+    283,
+    293,
+    303
+  ],
+  "peaks": {
+    "ddma_slot": null,
+    "peak_db": 5.0
+  },
+  "chosen": {
+    "key": "n50_ep32_raw",
+    "ckpt": "checkpoints/carrada_ft50_p16/epoch_0032.pt",
+    "weights": "raw",
+    "steps": 250,
+    "eta": 1.0,
+    "select_score": 0.03885424675236382,
+    "gate_stats": {
+      "speckle_db": 1.0678520202636719,
+      "frame_change_db": 0.9331428073346615,
+      "brightest_db": 56.851587653160095,
+      "off_label_peaks": 49.484375,
+      "_median": 40.999794006347656
+    },
+    "gate_relative_error": {
+      "speckle_db": 0.03854497953853383,
+      "frame_change_db": 0.016708194281996012,
+      "brightest_db": 0.05962045080121568,
+      "off_label_peaks": 0.0213657985971136
+    },
+    "gate_score": 0.03405985580471478,
+    "accepted": true
+  }
+}
