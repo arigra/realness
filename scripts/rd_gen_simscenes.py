@@ -76,7 +76,7 @@ def scenes():
 def windows(rows, split):
     """[(seq, w0)], traj (n, M, L, 2) box centres, present (n, M, L), labels[n][t] (k, 5) for t in 0..L-1."""
     items, traj, present, labels = [], [], [], []
-    for i in range(int(rows[:, 0].max()) + 1 if len(rows) else 0):
+    for i in range(S.N_TRAIN_SEQ if split == "train" else S.N_VAL_SEQ):     # sequences without objects included
         seq = rows[rows[:, 0] == i]
         for w0 in WINDOWS[split]:
             win = seq[(seq[:, 1] >= w0) & (seq[:, 1] < w0 + L)]
