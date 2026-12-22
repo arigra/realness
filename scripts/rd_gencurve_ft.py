@@ -3,6 +3,8 @@ sequences (real_n<N>, scripts/rd_real_n50.py), for FT_STEPS steps, from one of t
   a  random init (real-N only)
   b  the coherent-simulator truth-test detector (data/rd_truth/runs/coherent_unet_lr0.001_e200_s1/final.pt, shared)
   c  the truth-test detector trained on this N's generated set (data/rd_gen/runs/gen_n<N>_unet_lr0.001_e200_s1/final.pt)
+  d  the truth-test detector trained on this N's DiT drawing the coherent simulator's scenes (gen_simscenes_n<N>,
+     scripts/rd_gen_simscenes.py; docs/notes/rd_gen_simscenes_prereg.md)
 Everything else is scripts/rd_truth_train.py's main() as is (recipe from the gate: lr 1e-3, cosine, 5% warmup, batch
 32, Doppler flip), only its length is FT_STEPS (20 epochs of the 8,016-sample repeated set = 5,000 steps) for all
 arms. Real val at every 10% (500 steps); the final checkpoint is the result. Never loads test.
@@ -23,7 +25,8 @@ import scripts.rd_truth_train as T  # noqa: E402
 
 FT_EPOCHS = 20                                          # x 250 steps = 5,000 steps
 INIT = {"a": None, "b": REPO / "data/rd_truth/runs/coherent_unet_lr0.001_e200_s1/final.pt",
-        "c": REPO / "data/rd_gen/runs/gen_n{n}_unet_lr0.001_e200_s1/final.pt"}
+        "c": REPO / "data/rd_gen/runs/gen_n{n}_unet_lr0.001_e200_s1/final.pt",
+        "d": REPO / "data/rd_gen/runs/gen_simscenes_n{n}_unet_lr0.001_e200_s1/final.pt"}
 
 
 def main():
