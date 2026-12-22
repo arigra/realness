@@ -21,11 +21,12 @@ REPO = Path(__file__).resolve().parents[1]
 RADSEQ = Path("/truenas/home/arigra/permuter/ariGranevich/radSeq")
 sys.path.insert(0, str(REPO))
 from src import rd_synth as S  # noqa: E402
-from src.rd_step5 import HD, HR, NEAREST, ZERO, taper  # noqa: E402
+from src.rd_step5 import HD, HR, ZERO, taper  # noqa: E402
 from src.rd_tasks import N_FRAMES, carrada_boxes  # noqa: E402
 
 R_M, V_MS, R, D = 0.195, 0.42, 256, 64
 SIG_R, SIG_V, TRIES = 0.5, 0.2, 50
+NEAR, VISIBLE_DB = 5, 3.0           # amendment: 5 nearest tracks by range; label kept if peak >= floor + 3 dB
 N_VAL = 800
 SOURCES = tuple(f"transplant_n{n}" for n in (25, 100))
 OUT = {s: S.SIMS / f"current/carrada/transplant/{s}/rd_task" for s in SOURCES}
@@ -142,7 +143,9 @@ def situations(boxes):
 
 
 def place(stack, tr, dr, dd, x_real, w_taper):
-    """Paste the moved track into the 5-frame dB stack in place."""
+    """The moved track's 5 frames: [(rows, cols, new values)] (nothing written) and the visibility of its last frame:
+    peak inside the moved box minus the local noise floor (median of the background window), dB."""
+    out = []
     for k, q in enumerate(tr["frames"]):
         src = x_real[q["w"], q["f"]][q["r"] - HR:q["r"] + HR + 1][:, np.arange(q["d"] - HD, q["d"] + HD + 1) % D]
         rows = np.arange(q["r"] + dr - HR, q["r"] + dr + HR + 1)
@@ -156,7 +159,12 @@ def place(stack, tr, dr, dd, x_real, w_taper):
         s = np.maximum(10 ** ((src - q["floor"]) / 10) - 1, 0)
         bg = stack[k][np.ix_(rows, cols)]
         floor_bg = float(np.median(bg))
-        stack[k][np.ix_(rows, cols)] = 10 * np.log10(10 ** (bg / 10) + wk * s * gain * 10 ** (floor_bg / 10))
+        new = 10 * np.log10(10 ** (bg / 10) + wk * s * gain * 10 ** (floor_bg / 10))
+        out.append((rows, cols, new))
+    br1, bd1, br2, bd2 = q["box"]                       # last frame: box relative to the peak, centred in the window
+    win = new[max(HR + br1, 0):min(HR + br2, 2 * HR) + 1, max(HD + bd1, 0):min(HD + bd2, 2 * HD) + 1]   # box in window
+    vis = float(win.max() - floor_bg)
+    return out, vis
 
 
 def compose(n_samples, bg, tracks, comps, rv, x_real, seed):
@@ -167,7 +175,7 @@ def compose(n_samples, bg, tracks, comps, rv, x_real, seed):
     rc_all = {c: np.array([t["rc"] for t in by_cls[c]]) for c in range(3)}
     vlim = {c: (rv[c][:, 1].min(), rv[c][:, 1].max()) if len(rv[c]) else (0, 0) for c in range(3)}
     rd = np.zeros((n_samples * N_FRAMES, R, D), np.float32)
-    objs, stats = [], {"placed": 0, "skipped": 0}
+    objs, stats = [], {"placed": 0, "skipped": 0, "dropped_invisible": 0}
     for i in range(n_samples):
         seq, t = divmod(i, S.SEQ_LEN - N_FRAMES + 1)
         t += N_FRAMES - 1
@@ -180,7 +188,7 @@ def compose(n_samples, bg, tracks, comps, rv, x_real, seed):
             for _ in range(TRIES):
                 r_m, v = rv[c][rng.integers(len(rv[c]))]
                 r_m, v = r_m + rng.normal(0, SIG_R), float(np.clip(v + rng.normal(0, SIG_V), *vlim[c]))
-                near = np.argsort(np.abs(rc_all[c] - r_m / R_M), kind="stable")[:NEAREST]
+                near = np.argsort(np.abs(rc_all[c] - r_m / R_M), kind="stable")[:NEAR]
                 tr = by_cls[c][int(rng.choice(near))]
                 dr = int(round(r_m / R_M - tr["rc"]))
                 dd = int(round(v / V_MS + ZERO - tr["dc"]))
@@ -193,7 +201,12 @@ def compose(n_samples, bg, tracks, comps, rv, x_real, seed):
                 win = (ql["r"] + dr - HR, ql["r"] + dr + HR, ql["d"] + dd - HD, ql["d"] + dd + HD)
                 if any(a[0] <= win[1] and win[0] <= a[1] and a[2] <= win[3] and win[2] <= a[3] for a in taken):
                     continue
-                place(stack, tr, dr, dd % D, x_real, w_taper)
+                frames, vis = place(stack, tr, dr, dd % D, x_real, w_taper)
+                if vis < VISIBLE_DB:                    # CARRADA-style visibility: drop the label and the paste
+                    stats["dropped_invisible"] += 1
+                    break
+                for k, (rows, cols, new) in enumerate(frames):
+                    stack[k][np.ix_(rows, cols)] = new
                 taken.append(win)
                 labels.append([c, *box])
                 stats["placed"] += 1

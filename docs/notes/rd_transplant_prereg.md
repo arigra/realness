@@ -37,3 +37,7 @@ Written and committed before any number. Real val only for truth scores, never t
 ## Reading
 - e vs a (real-N only) and e vs b (coherent): does physics-consistent reuse of N's own real signatures help beyond N alone and beyond the simulator?
 - A difference counts if it is above 0.042 (primary score, final checkpoint).
+
+**Amendment, 2026-12-23, before any number:**
+1. **Tracks:** the bank track is drawn at random among the 5 tracks of the class whose original last-frame range is nearest the target range, instead of 20, so power shifts stay small; only then is the −40 log10(R1/R0) rule applied.
+2. **Visibility:** after the move, an object whose last-frame peak inside its box is less than 3 dB above the local noise floor (the background window's median) is dropped, label and paste both, as in CARRADA's visibility rule. The dropped share is recorded in info.json (train_compose/val_compose); estimated before any training at 0.3% for N = 25 and 0.0% for N = 100.
