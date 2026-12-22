@@ -8,3 +8,6 @@
    - d vs b: the two arms share the same scenes and labels, so any difference comes from the generator's maps versus the simulator's maps.
    - d vs c: the two arms share the same generator, so any difference comes from the simulator's scenes versus the N real lists.
    - A difference counts if it is above 0.042 (the "matters" threshold), primary score at the final checkpoint, reported in scripts/rd_gencurve_report.py as columns "gen-sim only" and "d".
+
+**Check before the jobs** ([results/rd_gen/check_simscenes.png](../../results/rd_gen/check_simscenes.png), 20 windows, frame t = 6, 100 steps). Coherent's boxes sit on the DiT's objects at N = 100: the brightest moving cell is in a box in 18 of 20 frames, with a median peak 12.6 dB above the frame median; gen_n100 on its real lists gives 12 of 20 and 10.9 dB. At N = 50 the match is weaker: 13 of 20 and 6.0 dB, against 17 of 20 and 8.4 dB for gen_n50.
+The weaker N = 50 adherence was accepted as part of what the test measures. Box sizes are coherent's, while the DiT draws compact blobs at the box centres; this mainly matters for box AP, not for the primary centre AP.
