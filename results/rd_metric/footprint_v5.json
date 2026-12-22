@@ -1,0 +1,974 @@
+{
+ "judge": "data/rd_gate/runs/unet_lr0.001_e200_s1/final.pt",
+ "n_subset": 2000,
+ "leak_flagged": [
+  "real_car_patch",
+  "real_cyc_patch",
+  "real_scene_patch",
+  "real_scene_patch_all",
+  "real_bg_simobj",
+  "gen_real_scenes",
+  "gen_n25",
+  "gen_n50",
+  "gen_n100",
+  "gen_n250"
+ ],
+ "sets": {
+  "blobs": {
+   "family": "reference",
+   "leak": false,
+   "truth_primary": 0.11218766807219864,
+   "v5": 0.31056303135023716,
+   "detectability": 0.31056303135023716,
+   "coverage": 1.0,
+   "det_pedestrian": 0.27328732133577466,
+   "det_cyclist": 0.2443536056275013,
+   "det_car": 0.41404816708743536,
+   "cov_pedestrian": 1.0,
+   "cov_cyclist": 1.0,
+   "cov_car": 1.0
+  },
+  "coherent": {
+   "family": "reference",
+   "leak": false,
+   "truth_primary": 0.16503043442671264,
+   "v5": 0.05400344642029011,
+   "detectability": 0.06101397795820096,
+   "coverage": 0.8230115932681455,
+   "det_pedestrian": 0.09149505627344302,
+   "det_cyclist": 0.014575932175752954,
+   "det_car": 0.0769709454254069,
+   "cov_pedestrian": 0.9384508990318119,
+   "cov_cyclist": 0.667741935483871,
+   "cov_car": 0.8628419452887538
+  },
+  "spec": {
+   "family": "reference",
+   "leak": false,
+   "truth_primary": 0.09333555775174228,
+   "v5": 0.10329801881059725,
+   "detectability": 0.11313860089707424,
+   "coverage": 0.9111293737789948,
+   "det_pedestrian": 0.14465972855642997,
+   "det_cyclist": 0.030755806464540552,
+   "det_car": 0.16400026767025225,
+   "cov_pedestrian": 0.8990318118948825,
+   "cov_cyclist": 0.9080645161290323,
+   "cov_car": 0.9262917933130699
+  },
+  "tuned": {
+   "family": "reference",
+   "leak": false,
+   "truth_primary": 0.12015043656596176,
+   "v5": 0.10540190783483834,
+   "detectability": 0.19352593522391429,
+   "coverage": 0.5467299653447795,
+   "det_pedestrian": 0.26527721552034217,
+   "det_cyclist": 0.11484428133951186,
+   "det_car": 0.20045630881188883,
+   "cov_pedestrian": 0.49930843706777317,
+   "cov_cyclist": 0.525,
+   "cov_car": 0.6158814589665653
+  },
+  "eng_noise": {
+   "family": "engine",
+   "leak": false,
+   "truth_primary": 0.15868555920677815,
+   "v5": 0.05543167886010477,
+   "detectability": 0.062363222600201385,
+   "coverage": 0.8230115932681455,
+   "det_pedestrian": 0.10188003699524346,
+   "det_cyclist": 0.014540334137026338,
+   "det_car": 0.07066929666833435,
+   "cov_pedestrian": 0.9384508990318119,
+   "cov_cyclist": 0.667741935483871,
+   "cov_car": 0.8628419452887538
+  },
+  "eng_obj_car": {
+   "family": "engine",
+   "leak": false,
+   "truth_primary": 0.14426721176525056,
+   "v5": 0.06763777254756526,
+   "detectability": 0.0749411709740473,
+   "coverage": 0.8354229407858761,
+   "det_pedestrian": 0.08187714225277733,
+   "det_cyclist": 0.011134639442524867,
+   "det_car": 0.1318117312268397,
+   "cov_pedestrian": 0.9384508990318119,
+   "cov_cyclist": 0.667741935483871,
+   "cov_car": 0.9000759878419453
+  },
+  "eng_obj_cyc": {
+   "family": "engine",
+   "leak": false,
+   "truth_primary": 0.1574947187708564,
+   "v5": 0.051620377872702274,
+   "detectability": 0.05862516360469459,
+   "coverage": 0.8308072921928767,
+   "det_pedestrian": 0.0892859735962514,
+   "det_cyclist": 0.021212359558674898,
+   "det_car": 0.06537715765915747,
+   "cov_pedestrian": 0.9384508990318119,
+   "cov_cyclist": 0.6911290322580645,
+   "cov_car": 0.8628419452887538
+  },
+  "eng_obj_ped": {
+   "family": "engine",
+   "leak": false,
+   "truth_primary": 0.07267772208964886,
+   "v5": 0.05344277193563721,
+   "detectability": 0.06176963469895833,
+   "coverage": 0.8117160653751073,
+   "det_pedestrian": 0.09063179628157712,
+   "det_cyclist": 0.01714686140061537,
+   "det_car": 0.07753024641468252,
+   "cov_pedestrian": 0.9045643153526971,
+   "cov_cyclist": 0.667741935483871,
+   "cov_car": 0.8628419452887538
+  },
+  "eng_objects": {
+   "family": "engine",
+   "leak": false,
+   "truth_primary": 0.08884975140378118,
+   "v5": 0.06331730555210473,
+   "detectability": 0.07153911594259127,
+   "coverage": 0.8319231118175691,
+   "det_pedestrian": 0.07728748711154299,
+   "det_cyclist": 0.017070821838298736,
+   "det_car": 0.1202590388779321,
+   "cov_pedestrian": 0.9045643153526971,
+   "cov_cyclist": 0.6911290322580645,
+   "cov_car": 0.9000759878419453
+  },
+  "eng_temporal_noise": {
+   "family": "engine",
+   "leak": false,
+   "truth_primary": 0.1452488076954115,
+   "v5": 0.05573234400665095,
+   "detectability": 0.06254975791692519,
+   "coverage": 0.8412543541658389,
+   "det_pedestrian": 0.0961676059911886,
+   "det_cyclist": 0.019790708387202562,
+   "det_car": 0.07169095937238439,
+   "cov_pedestrian": 0.9488243430152143,
+   "cov_cyclist": 0.7120967741935483,
+   "cov_car": 0.8628419452887538
+  },
+  "eng_temporal": {
+   "family": "engine",
+   "leak": false,
+   "truth_primary": 0.18841714846036245,
+   "v5": 0.0545615186859165,
+   "detectability": 0.06170076461165247,
+   "coverage": 0.8412543541658389,
+   "det_pedestrian": 0.08695714363616656,
+   "det_cyclist": 0.02325945777250153,
+   "det_car": 0.0748856924262893,
+   "cov_pedestrian": 0.9488243430152143,
+   "cov_cyclist": 0.7120967741935483,
+   "cov_car": 0.8628419452887538
+  },
+  "rev_background": {
+   "family": "reverse",
+   "leak": false,
+   "truth_primary": 0.10665154621838346,
+   "v5": 0.1044833142506838,
+   "detectability": 0.19229799532438252,
+   "coverage": 0.5467299653447795,
+   "det_pedestrian": 0.2582231890817471,
+   "det_cyclist": 0.12925089073280616,
+   "det_car": 0.1894199061585943,
+   "cov_pedestrian": 0.49930843706777317,
+   "cov_cyclist": 0.525,
+   "cov_car": 0.6158814589665653
+  },
+  "rev_labels": {
+   "family": "reverse",
+   "leak": false,
+   "truth_primary": 0.14937052124869754,
+   "v5": 0.10016327053840342,
+   "detectability": 0.18419079043112888,
+   "coverage": 0.5595849261747472,
+   "det_pedestrian": 0.26622718851434285,
+   "det_cyclist": 0.129737244146683,
+   "det_car": 0.1566079386323608,
+   "cov_pedestrian": 0.4723374827109267,
+   "cov_cyclist": 0.5282258064516129,
+   "cov_car": 0.6781914893617021
+  },
+  "rev_scenes": {
+   "family": "reverse",
+   "leak": false,
+   "truth_primary": 0.10584501669293321,
+   "v5": 0.13387686062099832,
+   "detectability": 0.1556628188732849,
+   "coverage": 0.8649008463706859,
+   "det_pedestrian": 0.20054648097578012,
+   "det_cyclist": 0.029651962609435246,
+   "det_car": 0.23679001303463934,
+   "cov_pedestrian": 0.892807745504841,
+   "cov_cyclist": 0.8709677419354839,
+   "cov_car": 0.8309270516717325
+  },
+  "rev_snr": {
+   "family": "reverse",
+   "leak": false,
+   "truth_primary": 0.1190050074078937,
+   "v5": 0.09930676664583822,
+   "detectability": 0.17615699642390545,
+   "coverage": 0.559341880126289,
+   "det_pedestrian": 0.18158732787964715,
+   "det_cyclist": 0.1500262358347474,
+   "det_car": 0.1968574255573218,
+   "cov_pedestrian": 0.5124481327800829,
+   "cov_cyclist": 0.525,
+   "cov_car": 0.6405775075987842
+  },
+  "rev_strength": {
+   "family": "reverse",
+   "leak": false,
+   "truth_primary": 0.11083570603204197,
+   "v5": 0.10370157211824416,
+   "detectability": 0.18595922432285994,
+   "coverage": 0.5569828497274907,
+   "det_pedestrian": 0.2569433258849885,
+   "det_cyclist": 0.10145482902109677,
+   "det_car": 0.19947951806249456,
+   "cov_pedestrian": 0.5062240663900415,
+   "cov_cyclist": 0.5233870967741936,
+   "cov_car": 0.6413373860182371
+  },
+  "rev_windows": {
+   "family": "reverse",
+   "leak": false,
+   "truth_primary": 0.13122145717147035,
+   "v5": 0.09870644724500459,
+   "detectability": 0.17065884763909459,
+   "coverage": 0.566478919434105,
+   "det_pedestrian": 0.21413149534954745,
+   "det_cyclist": 0.08927110959315199,
+   "det_car": 0.20857393797458434,
+   "cov_pedestrian": 0.495850622406639,
+   "cov_cyclist": 0.5120967741935484,
+   "cov_car": 0.6914893617021277
+  },
+  "swap_background": {
+   "family": "one-way",
+   "leak": false,
+   "truth_primary": 0.1766595901696293,
+   "v5": 0.07087629453947193,
+   "detectability": 0.07918691651956677,
+   "coverage": 0.8230115932681455,
+   "det_pedestrian": 0.1297960267200031,
+   "det_cyclist": 0.01108271310460482,
+   "det_car": 0.09668200973409243,
+   "cov_pedestrian": 0.9384508990318119,
+   "cov_cyclist": 0.667741935483871,
+   "cov_car": 0.8628419452887538
+  },
+  "swap_labels": {
+   "family": "one-way",
+   "leak": false,
+   "truth_primary": 0.1468383418679491,
+   "v5": 0.043257019090962134,
+   "detectability": 0.049254698147668675,
+   "coverage": 0.8250838308441182,
+   "det_pedestrian": 0.06463408663342644,
+   "det_cyclist": 0.01360271003269359,
+   "det_car": 0.069527297776886,
+   "cov_pedestrian": 0.9446749654218534,
+   "cov_cyclist": 0.6741935483870968,
+   "cov_car": 0.8563829787234043
+  },
+  "swap_scenes": {
+   "family": "one-way",
+   "leak": false,
+   "truth_primary": 0.1717094836348095,
+   "v5": 0.06624652155983073,
+   "detectability": 0.11317392165159361,
+   "coverage": 0.5899542454622808,
+   "det_pedestrian": 0.057307284203111875,
+   "det_cyclist": 0.14812138030866998,
+   "det_car": 0.13409310044299894,
+   "cov_pedestrian": 0.5968188105117566,
+   "cov_cyclist": 0.5161290322580645,
+   "cov_car": 0.6569148936170213
+  },
+  "swap_snr": {
+   "family": "one-way",
+   "leak": false,
+   "truth_primary": 0.1672618654906323,
+   "v5": 0.0808554069953634,
+   "detectability": 0.09148859035278262,
+   "coverage": 0.8300188161984982,
+   "det_pedestrian": 0.10672023743283421,
+   "det_cyclist": 0.017680733682251,
+   "det_car": 0.15006479994326266,
+   "cov_pedestrian": 0.9384508990318119,
+   "cov_cyclist": 0.6830645161290323,
+   "cov_car": 0.8685410334346505
+  },
+  "swap_strength": {
+   "family": "one-way",
+   "leak": false,
+   "truth_primary": 0.17737349966963253,
+   "v5": 0.03638867819798502,
+   "detectability": 0.04270448262855534,
+   "coverage": 0.8260872209196509,
+   "det_pedestrian": 0.08102834888314475,
+   "det_cyclist": 0.02816320128993301,
+   "det_car": 0.018921897712588266,
+   "cov_pedestrian": 0.896957123098202,
+   "cov_cyclist": 0.7104838709677419,
+   "cov_car": 0.8708206686930091
+  },
+  "swap_windows": {
+   "family": "one-way",
+   "leak": false,
+   "truth_primary": 0.16331374315037803,
+   "v5": 0.10864402503993914,
+   "detectability": 0.12178362194125814,
+   "coverage": 0.8534018603781973,
+   "det_pedestrian": 0.17147884705377034,
+   "det_cyclist": 0.04042035244483296,
+   "det_car": 0.15345166632517113,
+   "cov_pedestrian": 0.9439834024896265,
+   "cov_cyclist": 0.742741935483871,
+   "cov_car": 0.8734802431610942
+  },
+  "car_fixed": {
+   "family": "step5",
+   "leak": false,
+   "truth_primary": 0.1522686307326373,
+   "v5": 0.05059071882755267,
+   "detectability": 0.057827630494802475,
+   "coverage": 0.8132598202185002,
+   "det_pedestrian": 0.09017928388830469,
+   "det_cyclist": 0.01385300155579442,
+   "det_car": 0.06945060604030832,
+   "cov_pedestrian": 0.9384508990318119,
+   "cov_cyclist": 0.667741935483871,
+   "cov_car": 0.8335866261398176
+  },
+  "cyc_fixed": {
+   "family": "step5",
+   "leak": false,
+   "truth_primary": 0.1448497072391948,
+   "v5": 0.0531859354724069,
+   "detectability": 0.059817445536245496,
+   "coverage": 0.8305384749885757,
+   "det_pedestrian": 0.09082511917778803,
+   "det_cyclist": 0.012453031159332334,
+   "det_car": 0.07617418627161614,
+   "cov_pedestrian": 0.9384508990318119,
+   "cov_cyclist": 0.6903225806451613,
+   "cov_car": 0.8628419452887538
+  },
+  "real_car_patch": {
+   "family": "step5",
+   "leak": true,
+   "truth_primary": 0.1074903077593723,
+   "v5": 0.03920212998916331,
+   "detectability": 0.04391830193276113,
+   "coverage": 0.8193388475741233,
+   "det_pedestrian": 0.08531280245651342,
+   "det_cyclist": 0.010951496459612473,
+   "det_car": 0.03549060688215749,
+   "cov_pedestrian": 0.9384508990318119,
+   "cov_cyclist": 0.667741935483871,
+   "cov_car": 0.851823708206687
+  },
+  "real_cyc_patch": {
+   "family": "step5",
+   "leak": true,
+   "truth_primary": 0.1424163375274776,
+   "v5": 0.07187771299932799,
+   "detectability": 0.08063551938396378,
+   "coverage": 0.8794632061713714,
+   "det_pedestrian": 0.11245363899155536,
+   "det_cyclist": 0.06201117090067961,
+   "det_car": 0.06744174825965633,
+   "cov_pedestrian": 0.9384508990318119,
+   "cov_cyclist": 0.8370967741935483,
+   "cov_car": 0.8628419452887538
+  },
+  "real_scene_patch": {
+   "family": "real-scene",
+   "leak": true,
+   "truth_primary": 0.16489633116002944,
+   "v5": 0.14139125701511954,
+   "detectability": 0.1463485912073663,
+   "coverage": 0.9473547893010239,
+   "det_pedestrian": 0.22067198229679144,
+   "det_cyclist": 0.1683401269925947,
+   "det_car": 0.050033664332712745,
+   "cov_pedestrian": 0.9764868603042877,
+   "cov_cyclist": 0.975,
+   "cov_car": 0.8905775075987842
+  },
+  "real_scene_patch_all": {
+   "family": "real-scene",
+   "leak": true,
+   "truth_primary": 0.32614929546434474,
+   "v5": 0.14070119880892798,
+   "detectability": 0.14530336029268678,
+   "coverage": 0.9487379151654776,
+   "det_pedestrian": 0.24604782952736437,
+   "det_cyclist": 0.1389810654420052,
+   "det_car": 0.050881185908690785,
+   "cov_pedestrian": 0.9806362378976486,
+   "cov_cyclist": 0.975,
+   "cov_car": 0.8905775075987842
+  },
+  "real_scene_simobj": {
+   "family": "real-scene",
+   "leak": false,
+   "truth_primary": 0.22760613857228848,
+   "v5": 0.15936430490533016,
+   "detectability": 0.16574858457547934,
+   "coverage": 0.9588845144374751,
+   "det_pedestrian": 0.18731846662885168,
+   "det_cyclist": 0.18501920011907683,
+   "det_car": 0.12490808697850948,
+   "cov_pedestrian": 0.9764868603042877,
+   "cov_cyclist": 0.9620967741935483,
+   "cov_car": 0.9380699088145896
+  },
+  "real_bg_simobj": {
+   "family": "real-scene",
+   "leak": true,
+   "truth_primary": 0.17217144442620191,
+   "v5": 0.29190741166312567,
+   "detectability": 0.3050758846742963,
+   "coverage": 0.9588845144374751,
+   "det_pedestrian": 0.2704365189611858,
+   "det_cyclist": 0.28240747590412657,
+   "det_car": 0.36238365915757664,
+   "cov_pedestrian": 0.9764868603042877,
+   "cov_cyclist": 0.9620967741935483,
+   "cov_car": 0.9380699088145896
+  },
+  "gen_n100": {
+   "family": "generative",
+   "leak": true,
+   "truth_primary": 0.1933999214004928,
+   "v5": 0.14374736906719063,
+   "detectability": 0.24915259110338728,
+   "coverage": 0.5815839788214531,
+   "det_pedestrian": 0.2807422844635416,
+   "det_cyclist": 0.24180265227428135,
+   "det_car": 0.22491283657233888,
+   "cov_pedestrian": 0.5,
+   "cov_cyclist": 0.6459677419354839,
+   "cov_car": 0.5987841945288754
+  },
+  "gen_n250": {
+   "family": "generative",
+   "leak": true,
+   "truth_primary": 0.2348083940869676,
+   "v5": 0.3252279940382872,
+   "detectability": 0.3771470152576055,
+   "coverage": 0.8609400816784261,
+   "det_pedestrian": 0.43373178031492426,
+   "det_cyclist": 0.41587693196261083,
+   "det_car": 0.2818323334952814,
+   "cov_pedestrian": 0.8582295988934993,
+   "cov_cyclist": 0.8758064516129033,
+   "cov_car": 0.8487841945288754
+  },
+  "gen_n25": {
+   "family": "generative",
+   "leak": true,
+   "truth_primary": 0.02784828490212411,
+   "v5": 0.03645415611301565,
+   "detectability": 0.16411294940747637,
+   "coverage": 0.20746564527724018,
+   "det_pedestrian": 0.2317112302398042,
+   "det_cyclist": 0.051043358565766084,
+   "det_car": 0.20958425941685888,
+   "cov_pedestrian": 0.1970954356846473,
+   "cov_cyclist": 0.16048387096774194,
+   "cov_car": 0.2648176291793313
+  },
+  "gen_n50": {
+   "family": "generative",
+   "leak": true,
+   "truth_primary": 0.13714148901184497,
+   "v5": 0.04703276968239547,
+   "detectability": 0.12699768085133362,
+   "coverage": 0.373732046475235,
+   "det_pedestrian": 0.16139624144668366,
+   "det_cyclist": 0.11642650176438037,
+   "det_car": 0.10317029934293681,
+   "cov_pedestrian": 0.35200553250345784,
+   "cov_cyclist": 0.3717741935483871,
+   "cov_car": 0.3974164133738602
+  },
+  "gen_real_scenes": {
+   "family": "generative",
+   "leak": true,
+   "truth_primary": 0.21711480977591113,
+   "v5": 0.23049210281294885,
+   "detectability": 0.23073320632717212,
+   "coverage": 0.9988674298020791,
+   "det_pedestrian": 0.31763785138258455,
+   "det_cyclist": 0.19017661951904086,
+   "det_car": 0.18438514807989095,
+   "cov_pedestrian": 0.9993084370677732,
+   "cov_cyclist": 0.9991935483870967,
+   "cov_car": 0.9981003039513677
+  }
+ },
+ "detectability": {
+  "real half B": {
+   "pedestrian": 1.0,
+   "cyclist": 1.0,
+   "car": 0.9991217858884509
+  },
+  "blobs": {
+   "pedestrian": 0.27328732133577466,
+   "cyclist": 0.2443536056275013,
+   "car": 0.41404816708743536
+  },
+  "coherent": {
+   "pedestrian": 0.09149505627344302,
+   "cyclist": 0.014575932175752954,
+   "car": 0.0769709454254069
+  },
+  "spec": {
+   "pedestrian": 0.14465972855642997,
+   "cyclist": 0.030755806464540552,
+   "car": 0.16400026767025225
+  },
+  "tuned": {
+   "pedestrian": 0.26527721552034217,
+   "cyclist": 0.11484428133951186,
+   "car": 0.20045630881188883
+  },
+  "eng_noise": {
+   "pedestrian": 0.10188003699524346,
+   "cyclist": 0.014540334137026338,
+   "car": 0.07066929666833435
+  },
+  "eng_obj_car": {
+   "pedestrian": 0.08187714225277733,
+   "cyclist": 0.011134639442524867,
+   "car": 0.1318117312268397
+  },
+  "eng_obj_cyc": {
+   "pedestrian": 0.0892859735962514,
+   "cyclist": 0.021212359558674898,
+   "car": 0.06537715765915747
+  },
+  "eng_obj_ped": {
+   "pedestrian": 0.09063179628157712,
+   "cyclist": 0.01714686140061537,
+   "car": 0.07753024641468252
+  },
+  "eng_objects": {
+   "pedestrian": 0.07728748711154299,
+   "cyclist": 0.017070821838298736,
+   "car": 0.1202590388779321
+  },
+  "eng_temporal_noise": {
+   "pedestrian": 0.0961676059911886,
+   "cyclist": 0.019790708387202562,
+   "car": 0.07169095937238439
+  },
+  "eng_temporal": {
+   "pedestrian": 0.08695714363616656,
+   "cyclist": 0.02325945777250153,
+   "car": 0.0748856924262893
+  },
+  "rev_background": {
+   "pedestrian": 0.2582231890817471,
+   "cyclist": 0.12925089073280616,
+   "car": 0.1894199061585943
+  },
+  "rev_labels": {
+   "pedestrian": 0.26622718851434285,
+   "cyclist": 0.129737244146683,
+   "car": 0.1566079386323608
+  },
+  "rev_scenes": {
+   "pedestrian": 0.20054648097578012,
+   "cyclist": 0.029651962609435246,
+   "car": 0.23679001303463934
+  },
+  "rev_snr": {
+   "pedestrian": 0.18158732787964715,
+   "cyclist": 0.1500262358347474,
+   "car": 0.1968574255573218
+  },
+  "rev_strength": {
+   "pedestrian": 0.2569433258849885,
+   "cyclist": 0.10145482902109677,
+   "car": 0.19947951806249456
+  },
+  "rev_windows": {
+   "pedestrian": 0.21413149534954745,
+   "cyclist": 0.08927110959315199,
+   "car": 0.20857393797458434
+  },
+  "swap_background": {
+   "pedestrian": 0.1297960267200031,
+   "cyclist": 0.01108271310460482,
+   "car": 0.09668200973409243
+  },
+  "swap_labels": {
+   "pedestrian": 0.06463408663342644,
+   "cyclist": 0.01360271003269359,
+   "car": 0.069527297776886
+  },
+  "swap_scenes": {
+   "pedestrian": 0.057307284203111875,
+   "cyclist": 0.14812138030866998,
+   "car": 0.13409310044299894
+  },
+  "swap_snr": {
+   "pedestrian": 0.10672023743283421,
+   "cyclist": 0.017680733682251,
+   "car": 0.15006479994326266
+  },
+  "swap_strength": {
+   "pedestrian": 0.08102834888314475,
+   "cyclist": 0.02816320128993301,
+   "car": 0.018921897712588266
+  },
+  "swap_windows": {
+   "pedestrian": 0.17147884705377034,
+   "cyclist": 0.04042035244483296,
+   "car": 0.15345166632517113
+  },
+  "car_fixed": {
+   "pedestrian": 0.09017928388830469,
+   "cyclist": 0.01385300155579442,
+   "car": 0.06945060604030832
+  },
+  "cyc_fixed": {
+   "pedestrian": 0.09082511917778803,
+   "cyclist": 0.012453031159332334,
+   "car": 0.07617418627161614
+  },
+  "real_car_patch": {
+   "pedestrian": 0.08531280245651342,
+   "cyclist": 0.010951496459612473,
+   "car": 0.03549060688215749
+  },
+  "real_cyc_patch": {
+   "pedestrian": 0.11245363899155536,
+   "cyclist": 0.06201117090067961,
+   "car": 0.06744174825965633
+  },
+  "real_scene_patch": {
+   "pedestrian": 0.22067198229679144,
+   "cyclist": 0.1683401269925947,
+   "car": 0.050033664332712745
+  },
+  "real_scene_patch_all": {
+   "pedestrian": 0.24604782952736437,
+   "cyclist": 0.1389810654420052,
+   "car": 0.050881185908690785
+  },
+  "real_scene_simobj": {
+   "pedestrian": 0.18731846662885168,
+   "cyclist": 0.18501920011907683,
+   "car": 0.12490808697850948
+  },
+  "real_bg_simobj": {
+   "pedestrian": 0.2704365189611858,
+   "cyclist": 0.28240747590412657,
+   "car": 0.36238365915757664
+  },
+  "gen_n100": {
+   "pedestrian": 0.2807422844635416,
+   "cyclist": 0.24180265227428135,
+   "car": 0.22491283657233888
+  },
+  "gen_n250": {
+   "pedestrian": 0.43373178031492426,
+   "cyclist": 0.41587693196261083,
+   "car": 0.2818323334952814
+  },
+  "gen_n25": {
+   "pedestrian": 0.2317112302398042,
+   "cyclist": 0.051043358565766084,
+   "car": 0.20958425941685888
+  },
+  "gen_n50": {
+   "pedestrian": 0.16139624144668366,
+   "cyclist": 0.11642650176438037,
+   "car": 0.10317029934293681
+  },
+  "gen_real_scenes": {
+   "pedestrian": 0.31763785138258455,
+   "cyclist": 0.19017661951904086,
+   "car": 0.18438514807989095
+  }
+ },
+ "n_objects_in_subset": {
+  "real half B": {
+   "pedestrian": 247,
+   "cyclist": 392,
+   "car": 656
+  },
+  "blobs": {
+   "pedestrian": 365,
+   "cyclist": 313,
+   "car": 626
+  },
+  "coherent": {
+   "pedestrian": 423,
+   "cyclist": 312,
+   "car": 609
+  },
+  "spec": {
+   "pedestrian": 487,
+   "cyclist": 575,
+   "car": 581
+  },
+  "tuned": {
+   "pedestrian": 356,
+   "cyclist": 236,
+   "car": 615
+  },
+  "eng_noise": {
+   "pedestrian": 423,
+   "cyclist": 312,
+   "car": 609
+  },
+  "eng_obj_car": {
+   "pedestrian": 423,
+   "cyclist": 312,
+   "car": 629
+  },
+  "eng_obj_cyc": {
+   "pedestrian": 423,
+   "cyclist": 340,
+   "car": 609
+  },
+  "eng_obj_ped": {
+   "pedestrian": 478,
+   "cyclist": 312,
+   "car": 609
+  },
+  "eng_objects": {
+   "pedestrian": 478,
+   "cyclist": 340,
+   "car": 629
+  },
+  "eng_temporal_noise": {
+   "pedestrian": 441,
+   "cyclist": 311,
+   "car": 609
+  },
+  "eng_temporal": {
+   "pedestrian": 441,
+   "cyclist": 311,
+   "car": 609
+  },
+  "rev_background": {
+   "pedestrian": 356,
+   "cyclist": 236,
+   "car": 615
+  },
+  "rev_labels": {
+   "pedestrian": 356,
+   "cyclist": 243,
+   "car": 722
+  },
+  "rev_scenes": {
+   "pedestrian": 645,
+   "cyclist": 313,
+   "car": 699
+  },
+  "rev_snr": {
+   "pedestrian": 356,
+   "cyclist": 236,
+   "car": 615
+  },
+  "rev_strength": {
+   "pedestrian": 356,
+   "cyclist": 236,
+   "car": 615
+  },
+  "rev_windows": {
+   "pedestrian": 356,
+   "cyclist": 236,
+   "car": 615
+  },
+  "swap_background": {
+   "pedestrian": 423,
+   "cyclist": 312,
+   "car": 609
+  },
+  "swap_labels": {
+   "pedestrian": 585,
+   "cyclist": 337,
+   "car": 621
+  },
+  "swap_scenes": {
+   "pedestrian": 375,
+   "cyclist": 249,
+   "car": 621
+  },
+  "swap_snr": {
+   "pedestrian": 502,
+   "cyclist": 335,
+   "car": 627
+  },
+  "swap_strength": {
+   "pedestrian": 585,
+   "cyclist": 342,
+   "car": 631
+  },
+  "swap_windows": {
+   "pedestrian": 423,
+   "cyclist": 312,
+   "car": 609
+  },
+  "car_fixed": {
+   "pedestrian": 423,
+   "cyclist": 312,
+   "car": 592
+  },
+  "cyc_fixed": {
+   "pedestrian": 423,
+   "cyclist": 312,
+   "car": 609
+  },
+  "real_car_patch": {
+   "pedestrian": 423,
+   "cyclist": 312,
+   "car": 609
+  },
+  "real_cyc_patch": {
+   "pedestrian": 423,
+   "cyclist": 312,
+   "car": 609
+  },
+  "real_scene_patch": {
+   "pedestrian": 334,
+   "cyclist": 265,
+   "car": 561
+  },
+  "real_scene_patch_all": {
+   "pedestrian": 334,
+   "cyclist": 265,
+   "car": 561
+  },
+  "real_scene_simobj": {
+   "pedestrian": 334,
+   "cyclist": 265,
+   "car": 561
+  },
+  "real_bg_simobj": {
+   "pedestrian": 334,
+   "cyclist": 265,
+   "car": 561
+  },
+  "gen_n100": {
+   "pedestrian": 291,
+   "cyclist": 267,
+   "car": 691
+  },
+  "gen_n250": {
+   "pedestrian": 298,
+   "cyclist": 337,
+   "car": 658
+  },
+  "gen_n25": {
+   "pedestrian": 161,
+   "cyclist": 151,
+   "car": 809
+  },
+  "gen_n50": {
+   "pedestrian": 351,
+   "cyclist": 244,
+   "car": 765
+  },
+  "gen_real_scenes": {
+   "pedestrian": 353,
+   "cyclist": 329,
+   "car": 664
+  }
+ },
+ "spearman": {
+  "all 36": {
+   "v5": {
+    "rho": 0.281,
+    "p": 0.0965,
+    "n": 36
+   },
+   "detectability": {
+    "rho": 0.051,
+    "p": 0.7667,
+    "n": 36
+   },
+   "coverage": {
+    "rho": 0.385,
+    "p": 0.0205,
+    "n": 36
+   }
+  },
+  "without leakage-flagged (26)": {
+   "v5": {
+    "rho": -0.27,
+    "p": 0.1815,
+    "n": 26
+   },
+   "detectability": {
+    "rho": -0.355,
+    "p": 0.075,
+    "n": 26
+   },
+   "coverage": {
+    "rho": 0.134,
+    "p": 0.5124,
+    "n": 26
+   }
+  }
+ },
+ "leave_one_family_out_v5": {
+  "reference": {
+   "rho": 0.418,
+   "p": 0.0173,
+   "n": 32
+  },
+  "one-way": {
+   "rho": 0.367,
+   "p": 0.0461,
+   "n": 30
+  },
+  "reverse": {
+   "rho": 0.433,
+   "p": 0.0168,
+   "n": 30
+  },
+  "engine": {
+   "rho": 0.3,
+   "p": 0.1138,
+   "n": 29
+  },
+  "step5": {
+   "rho": 0.287,
+   "p": 0.1117,
+   "n": 32
+  },
+  "real-scene": {
+   "rho": 0.089,
+   "p": 0.6278,
+   "n": 32
+  },
+  "generative": {
+   "rho": 0.007,
+   "p": 0.9708,
+   "n": 31
+  }
+ },
+ "verdict": {
+  "rho_all": 0.281,
+  "min_leave_one_out": 0.007,
+  "pass": false
+ }
+}
