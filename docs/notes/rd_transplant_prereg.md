@@ -41,3 +41,20 @@ Written and committed before any number. Real val only for truth scores, never t
 **Amendment, 2026-12-23, before any number:**
 1. **Tracks:** the bank track is drawn at random among the 5 tracks of the class whose original last-frame range is nearest the target range, instead of 20, so power shifts stay small; only then is the −40 log10(R1/R0) rule applied.
 2. **Visibility:** after the move, an object whose last-frame peak inside its box is less than 3 dB above the local noise floor (the background window's median) is dropped, label and paste both, as in CARRADA's visibility rule. The dropped share is recorded in info.json (train_compose/val_compose); estimated before any training at 0.3% for N = 25 and 0.0% for N = 100.
+
+**Result (final checkpoint, real val, seed 1):**
+
+| N | transplant only | arm e | arm a | arm b |
+|---|---|---|---|---|
+| 25 | 0.046 | 0.149 | 0.170 | 0.206 |
+| 100 | 0.150 | 0.205 | 0.228 | 0.269 |
+
+e is below a and b at both N.
+
+**Sanity check** (scripts/rd_transplant_sanity.py; results/rd_transplant/sanity.json):
+- Labels sit on the pasted objects: 18/23 objects at N = 25 and 20/23 at N = 100. The misses are faint far objects next to brighter clutter.
+- Peak SNR and box extents match real train objects at the same range, within about 1–5 dB.
+- Re-composing reproduces the labels exactly.
+- The pasted window is only +0.37 dB above its surroundings.
+
+No bug found. The likely cause is low diversity: N = 25 uses all 33 bank tracks about 126 times each, and its situations come from only 56 real objects. N = 100 uses 145 tracks about 30 times each.

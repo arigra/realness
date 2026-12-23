@@ -1,0 +1,709 @@
+{
+ "sets": {
+  "blobs": {
+   "family": "reference",
+   "leak": false,
+   "truth_primary": 0.11218766807219864,
+   "coverage": 1.0,
+   "run": "data/rd_truth/runs/blobs_unet_lr0.001_e200_s1",
+   "proxy10": 0.09611257714114296,
+   "proxy10_pedestrian": 0.11746587370001316,
+   "proxy10_cyclist": 0.11940527025874863,
+   "proxy10_car": 0.051466587464667146,
+   "proxy20": 0.05391045634766271,
+   "proxy20_pedestrian": 0.037125399327352475,
+   "proxy20_cyclist": 0.08813678748414412,
+   "proxy20_car": 0.03646918223149152
+  },
+  "coherent": {
+   "family": "reference",
+   "leak": false,
+   "truth_primary": 0.16503043442671264,
+   "coverage": 0.8230115932681455,
+   "run": "data/rd_truth/runs/coherent_unet_lr0.001_e200_s1",
+   "proxy10": 0.13582364969407634,
+   "proxy10_pedestrian": 0.2183568898514602,
+   "proxy10_cyclist": 0.057275046424611946,
+   "proxy10_car": 0.13183901280615684,
+   "proxy20": 0.08835183699074478,
+   "proxy20_pedestrian": 0.1525723469097319,
+   "proxy20_cyclist": 0.035001455064959934,
+   "proxy20_car": 0.07748170899754253
+  },
+  "spec": {
+   "family": "reference",
+   "leak": false,
+   "truth_primary": 0.09333555775174228,
+   "coverage": 0.9111293737789948,
+   "run": "data/rd_truth/runs/spec_unet_lr0.001_e200_s1",
+   "proxy10": 0.05894437438236538,
+   "proxy10_pedestrian": 0.04569862432185623,
+   "proxy10_cyclist": 0.09131219602390399,
+   "proxy10_car": 0.03982230280133594,
+   "proxy20": 0.09469314022501651,
+   "proxy20_pedestrian": 0.08926575748496039,
+   "proxy20_cyclist": 0.12041903795766984,
+   "proxy20_car": 0.07439462523241931
+  },
+  "tuned": {
+   "family": "reference",
+   "leak": false,
+   "truth_primary": 0.12015043656596176,
+   "coverage": 0.5467299653447795,
+   "run": "data/rd_truth/runs/tuned_unet_lr0.001_e200_s1",
+   "proxy10": 0.14979115529541545,
+   "proxy10_pedestrian": 0.14244497672178877,
+   "proxy10_cyclist": 0.17418833075788362,
+   "proxy10_car": 0.13274015840657397,
+   "proxy20": 0.1116658022171735,
+   "proxy20_pedestrian": 0.08111581800403367,
+   "proxy20_cyclist": 0.1341225758669969,
+   "proxy20_car": 0.1197590127804899
+  },
+  "eng_noise": {
+   "family": "engine",
+   "leak": false,
+   "truth_primary": 0.15868555920677815,
+   "coverage": 0.8230115932681455,
+   "run": "data/rd_swap/runs/eng_noise_unet_lr0.001_e200_s1",
+   "proxy10": 0.09607202908715808,
+   "proxy10_pedestrian": 0.1922075087419776,
+   "proxy10_cyclist": 0.05231973204657317,
+   "proxy10_car": 0.0436888464729235,
+   "proxy20": 0.06472115906123165,
+   "proxy20_pedestrian": 0.09109092693500526,
+   "proxy20_cyclist": 0.04395273328472673,
+   "proxy20_car": 0.05911981696396296
+  },
+  "eng_obj_car": {
+   "family": "engine",
+   "leak": false,
+   "truth_primary": 0.14426721176525056,
+   "coverage": 0.8354229407858761,
+   "run": "data/rd_swap/runs/eng_obj_car_unet_lr0.001_e200_s1",
+   "proxy10": 0.12938493057114953,
+   "proxy10_pedestrian": 0.2172836451766027,
+   "proxy10_cyclist": 0.07061433422544044,
+   "proxy10_car": 0.10025681231140544,
+   "proxy20": 0.10781233456222744,
+   "proxy20_pedestrian": 0.18940373657156914,
+   "proxy20_cyclist": 0.07918680847952124,
+   "proxy20_car": 0.054846458635591934
+  },
+  "eng_obj_cyc": {
+   "family": "engine",
+   "leak": false,
+   "truth_primary": 0.1574947187708564,
+   "coverage": 0.8308072921928767,
+   "run": "data/rd_swap/runs/eng_obj_cyc_unet_lr0.001_e200_s1",
+   "proxy10": 0.10516391981316113,
+   "proxy10_pedestrian": 0.19685486282504736,
+   "proxy10_cyclist": 0.03635415835728603,
+   "proxy10_car": 0.08228273825714995,
+   "proxy20": 0.09379256375363047,
+   "proxy20_pedestrian": 0.18362108077667064,
+   "proxy20_cyclist": 0.027582064339427708,
+   "proxy20_car": 0.07017454614479304
+  },
+  "eng_obj_ped": {
+   "family": "engine",
+   "leak": false,
+   "truth_primary": 0.07267772208964886,
+   "coverage": 0.8117160653751073,
+   "run": "data/rd_swap/runs/eng_obj_ped_unet_lr0.001_e200_s1",
+   "proxy10": 0.07511535281064306,
+   "proxy10_pedestrian": 0.11393994421970062,
+   "proxy10_cyclist": 0.0473027361584839,
+   "proxy10_car": 0.0641033780537447,
+   "proxy20": 0.053097248189263285,
+   "proxy20_pedestrian": 0.048303422908478666,
+   "proxy20_cyclist": 0.05039393326424818,
+   "proxy20_car": 0.06059438839506301
+  },
+  "eng_objects": {
+   "family": "engine",
+   "leak": false,
+   "truth_primary": 0.08884975140378118,
+   "coverage": 0.8319231118175691,
+   "run": "data/rd_swap/runs/eng_objects_unet_lr0.001_e200_s1",
+   "proxy10": 0.07743286867360433,
+   "proxy10_pedestrian": 0.08161691950072962,
+   "proxy10_cyclist": 0.06078242401309803,
+   "proxy10_car": 0.08989926250698532,
+   "proxy20": 0.04834709538320847,
+   "proxy20_pedestrian": 0.046018683484083577,
+   "proxy20_cyclist": 0.047728952997575035,
+   "proxy20_car": 0.051293649667966824
+  },
+  "eng_temporal_noise": {
+   "family": "engine",
+   "leak": false,
+   "truth_primary": 0.1452488076954115,
+   "coverage": 0.8412543541658389,
+   "run": "data/rd_swap/runs/eng_temporal_noise_unet_lr0.001_e200_s1",
+   "proxy10": 0.11136477832022544,
+   "proxy10_pedestrian": 0.24553628426532814,
+   "proxy10_cyclist": 0.043964403338738085,
+   "proxy10_car": 0.04459364735661009,
+   "proxy20": 0.08868128156380994,
+   "proxy20_pedestrian": 0.17509064496866966,
+   "proxy20_cyclist": 0.04926871037244069,
+   "proxy20_car": 0.041684489350319466
+  },
+  "eng_temporal": {
+   "family": "engine",
+   "leak": false,
+   "truth_primary": 0.18841714846036245,
+   "coverage": 0.8412543541658389,
+   "run": "data/rd_swap/runs/eng_temporal_unet_lr0.001_e200_s1",
+   "proxy10": 0.13936339262433414,
+   "proxy10_pedestrian": 0.24178347643665743,
+   "proxy10_cyclist": 0.09901419982661076,
+   "proxy10_car": 0.07729250160973418,
+   "proxy20": 0.14292051892104696,
+   "proxy20_pedestrian": 0.24500796059209118,
+   "proxy20_cyclist": 0.09277665652407012,
+   "proxy20_car": 0.09097693964697955
+  },
+  "rev_background": {
+   "family": "reverse",
+   "leak": false,
+   "truth_primary": 0.10665154621838346,
+   "coverage": 0.5467299653447795,
+   "run": "data/rd_swap/runs/rev_background_unet_lr0.001_e200_s1",
+   "proxy10": 0.12958575011779216,
+   "proxy10_pedestrian": 0.12172773041944168,
+   "proxy10_cyclist": 0.17448890818499355,
+   "proxy10_car": 0.09254061174894124,
+   "proxy20": 0.1442139473739784,
+   "proxy20_pedestrian": 0.13115186943830434,
+   "proxy20_cyclist": 0.19132605261925809,
+   "proxy20_car": 0.11016392006437276
+  },
+  "rev_labels": {
+   "family": "reverse",
+   "leak": false,
+   "truth_primary": 0.14937052124869754,
+   "coverage": 0.5595849261747472,
+   "run": "data/rd_swap/runs/rev_labels_unet_lr0.001_e200_s1",
+   "proxy10": 0.17212198364514608,
+   "proxy10_pedestrian": 0.18499183048519785,
+   "proxy10_cyclist": 0.20634685774176095,
+   "proxy10_car": 0.12502726270847941,
+   "proxy20": 0.1657598033542237,
+   "proxy20_pedestrian": 0.18663082134288644,
+   "proxy20_cyclist": 0.208930107694985,
+   "proxy20_car": 0.10171848102479963
+  },
+  "rev_scenes": {
+   "family": "reverse",
+   "leak": false,
+   "truth_primary": 0.10584501669293321,
+   "coverage": 0.8649008463706859,
+   "run": "data/rd_swap/runs/rev_scenes_unet_lr0.001_e200_s1",
+   "proxy10": 0.11756748629286091,
+   "proxy10_pedestrian": 0.12723850162460437,
+   "proxy10_cyclist": 0.09001834262625684,
+   "proxy10_car": 0.1354456146277215,
+   "proxy20": 0.10296315928582257,
+   "proxy20_pedestrian": 0.0722952340236486,
+   "proxy20_cyclist": 0.0915509055598226,
+   "proxy20_car": 0.1450433382739965
+  },
+  "rev_snr": {
+   "family": "reverse",
+   "leak": false,
+   "truth_primary": 0.1190050074078937,
+   "coverage": 0.559341880126289,
+   "run": "data/rd_swap/runs/rev_snr_unet_lr0.001_e200_s1",
+   "proxy10": 0.14459106752141776,
+   "proxy10_pedestrian": 0.12196314614316106,
+   "proxy10_cyclist": 0.25180332302957137,
+   "proxy10_car": 0.06000673339152085,
+   "proxy20": 0.13844565881228735,
+   "proxy20_pedestrian": 0.10036755121415752,
+   "proxy20_cyclist": 0.2202205010905985,
+   "proxy20_car": 0.09474892413210605
+  },
+  "rev_strength": {
+   "family": "reverse",
+   "leak": false,
+   "truth_primary": 0.11083570603204197,
+   "coverage": 0.5569828497274907,
+   "run": "data/rd_swap/runs/rev_strength_unet_lr0.001_e200_s1",
+   "proxy10": 0.13225451216487955,
+   "proxy10_pedestrian": 0.11205208077053597,
+   "proxy10_cyclist": 0.19733793679467393,
+   "proxy10_car": 0.08737351892942873,
+   "proxy20": 0.14519866801506678,
+   "proxy20_pedestrian": 0.18677440248156574,
+   "proxy20_cyclist": 0.1481446977439227,
+   "proxy20_car": 0.10067690381971191
+  },
+  "rev_windows": {
+   "family": "reverse",
+   "leak": false,
+   "truth_primary": 0.13122145717147035,
+   "coverage": 0.566478919434105,
+   "run": "data/rd_swap/runs/rev_windows_unet_lr0.001_e200_s1",
+   "proxy10": 0.12696037812108676,
+   "proxy10_pedestrian": 0.12231003223607895,
+   "proxy10_cyclist": 0.14386602123121142,
+   "proxy10_car": 0.11470508089596994,
+   "proxy20": 0.10834691043564881,
+   "proxy20_pedestrian": 0.12089186131277387,
+   "proxy20_cyclist": 0.13580883472964445,
+   "proxy20_car": 0.06834003526452814
+  },
+  "swap_background": {
+   "family": "one-way",
+   "leak": false,
+   "truth_primary": 0.1766595901696293,
+   "coverage": 0.8230115932681455,
+   "run": "data/rd_swap/runs/swap_background_unet_lr0.001_e200_s1",
+   "proxy10": 0.11483762706816658,
+   "proxy10_pedestrian": 0.21369907255120713,
+   "proxy10_cyclist": 0.04335695120501565,
+   "proxy10_car": 0.08745685744827697,
+   "proxy20": 0.08765399218121928,
+   "proxy20_pedestrian": 0.16564915154961626,
+   "proxy20_cyclist": 0.04775571048883583,
+   "proxy20_car": 0.04955711450520572
+  },
+  "swap_labels": {
+   "family": "one-way",
+   "leak": false,
+   "truth_primary": 0.1468383418679491,
+   "coverage": 0.8250838308441182,
+   "run": "data/rd_swap/runs/swap_labels_unet_lr0.001_e200_s1",
+   "proxy10": 0.10880090016529469,
+   "proxy10_pedestrian": 0.2110497436121921,
+   "proxy10_cyclist": 0.05801837992444925,
+   "proxy10_car": 0.05733457695924271,
+   "proxy20": 0.09531070938704561,
+   "proxy20_pedestrian": 0.17782458418926617,
+   "proxy20_cyclist": 0.04903654558353782,
+   "proxy20_car": 0.059070998388332886
+  },
+  "swap_scenes": {
+   "family": "one-way",
+   "leak": false,
+   "truth_primary": 0.1717094836348095,
+   "coverage": 0.5899542454622808,
+   "run": "data/rd_swap/runs/swap_scenes_unet_lr0.001_e200_s1",
+   "proxy10": 0.13065915529818142,
+   "proxy10_pedestrian": 0.2139416860175891,
+   "proxy10_cyclist": 0.07413783053803363,
+   "proxy10_car": 0.10389794933892156,
+   "proxy20": 0.1412057380340157,
+   "proxy20_pedestrian": 0.2353257894550875,
+   "proxy20_cyclist": 0.07468743690515439,
+   "proxy20_car": 0.11360398774180525
+  },
+  "swap_snr": {
+   "family": "one-way",
+   "leak": false,
+   "truth_primary": 0.1672618654906323,
+   "coverage": 0.8300188161984982,
+   "run": "data/rd_swap/runs/swap_snr_unet_lr0.001_e200_s1",
+   "proxy10": 0.1207807957431652,
+   "proxy10_pedestrian": 0.2132330023435919,
+   "proxy10_cyclist": 0.0457195061334496,
+   "proxy10_car": 0.10338987875245413,
+   "proxy20": 0.11437855067379386,
+   "proxy20_pedestrian": 0.18576132918445776,
+   "proxy20_cyclist": 0.056939554247939235,
+   "proxy20_car": 0.10043476858898458
+  },
+  "swap_strength": {
+   "family": "one-way",
+   "leak": false,
+   "truth_primary": 0.17737349966963253,
+   "coverage": 0.8260872209196509,
+   "run": "data/rd_swap/runs/swap_strength_unet_lr0.001_e200_s1",
+   "proxy10": 0.12214045580625242,
+   "proxy10_pedestrian": 0.20094725389445714,
+   "proxy10_cyclist": 0.08388546888715231,
+   "proxy10_car": 0.08158864463714777,
+   "proxy20": 0.12669226282639748,
+   "proxy20_pedestrian": 0.204956896799337,
+   "proxy20_cyclist": 0.0847129965060701,
+   "proxy20_car": 0.0904068951737853
+  },
+  "swap_windows": {
+   "family": "one-way",
+   "leak": false,
+   "truth_primary": 0.16331374315037803,
+   "coverage": 0.8534018603781973,
+   "run": "data/rd_swap/runs/swap_windows_unet_lr0.001_e200_s1",
+   "proxy10": 0.07693408526560695,
+   "proxy10_pedestrian": 0.0978028070632498,
+   "proxy10_cyclist": 0.07823327562553871,
+   "proxy10_car": 0.05476617310803238,
+   "proxy20": 0.09404635900400987,
+   "proxy20_pedestrian": 0.14113308540850134,
+   "proxy20_cyclist": 0.0768038743182078,
+   "proxy20_car": 0.06420211728532049
+  },
+  "car_fixed": {
+   "family": "step5",
+   "leak": false,
+   "truth_primary": 0.1522686307326373,
+   "coverage": 0.8132598202185002,
+   "run": "data/rd_step5/runs/car_fixed_unet_lr0.001_e200_s1",
+   "proxy10": 0.11988480202636431,
+   "proxy10_pedestrian": 0.16777432409912127,
+   "proxy10_cyclist": 0.044031734954883,
+   "proxy10_car": 0.14784834702508864,
+   "proxy20": 0.1374361488584601,
+   "proxy20_pedestrian": 0.2360246700398697,
+   "proxy20_cyclist": 0.05654325002329467,
+   "proxy20_car": 0.11974052651221585
+  },
+  "cyc_fixed": {
+   "family": "step5",
+   "leak": false,
+   "truth_primary": 0.1448497072391948,
+   "coverage": 0.8305384749885757,
+   "run": "data/rd_step5/runs/cyc_fixed_unet_lr0.001_e200_s1",
+   "proxy10": 0.09911105339290954,
+   "proxy10_pedestrian": 0.15922094515086704,
+   "proxy10_cyclist": 0.06132021061728319,
+   "proxy10_car": 0.07679200441057836,
+   "proxy20": 0.0932146394676972,
+   "proxy20_pedestrian": 0.20708542410975803,
+   "proxy20_cyclist": 0.03457089290807076,
+   "proxy20_car": 0.03798760138526278
+  },
+  "real_car_patch": {
+   "family": "step5",
+   "leak": true,
+   "truth_primary": 0.1074903077593723,
+   "coverage": 0.8193388475741233,
+   "run": "data/rd_step5/runs/real_car_patch_unet_lr0.001_e200_s1",
+   "proxy10": 0.0996824356659638,
+   "proxy10_pedestrian": 0.10988114871586369,
+   "proxy10_cyclist": 0.03209822240914633,
+   "proxy10_car": 0.15706793587288137,
+   "proxy20": 0.08682592306865398,
+   "proxy20_pedestrian": 0.16610910105383908,
+   "proxy20_cyclist": 0.04496930755522566,
+   "proxy20_car": 0.0493993605968972
+  },
+  "real_cyc_patch": {
+   "family": "step5",
+   "leak": true,
+   "truth_primary": 0.1424163375274776,
+   "coverage": 0.8794632061713714,
+   "run": "data/rd_step5/runs/real_cyc_patch_unet_lr0.001_e200_s1",
+   "proxy10": 0.16423694664844057,
+   "proxy10_pedestrian": 0.2379148121329651,
+   "proxy10_cyclist": 0.1876644478691585,
+   "proxy10_car": 0.06713157994319816,
+   "proxy20": 0.11623727700998117,
+   "proxy20_pedestrian": 0.1853636550153027,
+   "proxy20_cyclist": 0.12089809587989575,
+   "proxy20_car": 0.04245008013474513
+  },
+  "real_scene_patch": {
+   "family": "real-scene",
+   "leak": true,
+   "truth_primary": 0.16489633116002944,
+   "coverage": 0.9473547893010239,
+   "run": "data/rd_step6/runs/real_scene_patch_unet_lr0.001_e200_s1",
+   "proxy10": 0.271120800262462,
+   "proxy10_pedestrian": 0.23359248150151277,
+   "proxy10_cyclist": 0.2837792461814446,
+   "proxy10_car": 0.2959906731044286,
+   "proxy20": 0.2310721093758079,
+   "proxy20_pedestrian": 0.2534606031812349,
+   "proxy20_cyclist": 0.22691740863474594,
+   "proxy20_car": 0.21283831631144282
+  },
+  "real_scene_patch_all": {
+   "family": "real-scene",
+   "leak": true,
+   "truth_primary": 0.32614929546434474,
+   "coverage": 0.9487379151654776,
+   "run": "data/rd_step7/runs/real_scene_patch_all_unet_lr0.001_e200_s1",
+   "proxy10": 0.3487338107756493,
+   "proxy10_pedestrian": 0.41665444142199054,
+   "proxy10_cyclist": 0.3295766630888027,
+   "proxy10_car": 0.29997032781615457,
+   "proxy20": 0.2702106572737815,
+   "proxy20_pedestrian": 0.3620304953892131,
+   "proxy20_cyclist": 0.23787651682958622,
+   "proxy20_car": 0.21072495960254534
+  },
+  "real_scene_simobj": {
+   "family": "real-scene",
+   "leak": false,
+   "truth_primary": 0.22760613857228848,
+   "coverage": 0.9588845144374751,
+   "run": "data/rd_step7/runs/real_scene_simobj_unet_lr0.001_e200_s1",
+   "proxy10": 0.16755926341154423,
+   "proxy10_pedestrian": 0.3002910375165736,
+   "proxy10_cyclist": 0.10608011844475407,
+   "proxy10_car": 0.09630663427330495,
+   "proxy20": 0.13364026655840114,
+   "proxy20_pedestrian": 0.20772710642307482,
+   "proxy20_cyclist": 0.1314679950709302,
+   "proxy20_car": 0.061725698181198406
+  },
+  "real_bg_simobj": {
+   "family": "real-scene",
+   "leak": true,
+   "truth_primary": 0.17217144442620191,
+   "coverage": 0.9588845144374751,
+   "run": "data/rd_step8/runs/real_bg_simobj_unet_lr0.001_e200_s1",
+   "proxy10": 0.1475756215128146,
+   "proxy10_pedestrian": 0.16469534046700426,
+   "proxy10_cyclist": 0.11418479966800825,
+   "proxy10_car": 0.16384672440343126,
+   "proxy20": 0.13308451595092832,
+   "proxy20_pedestrian": 0.11987992670175485,
+   "proxy20_cyclist": 0.12987366424590088,
+   "proxy20_car": 0.1494999569051292
+  },
+  "gen_n100": {
+   "family": "generative",
+   "leak": true,
+   "truth_primary": 0.1933999214004928,
+   "coverage": 0.5815839788214531,
+   "run": "data/rd_gen/runs/gen_n100_unet_lr0.001_e200_s1",
+   "proxy10": 0.20683754020747114,
+   "proxy10_pedestrian": 0.28093359158220266,
+   "proxy10_cyclist": 0.17018015411649912,
+   "proxy10_car": 0.16939887492371167,
+   "proxy20": 0.20622233497658712,
+   "proxy20_pedestrian": 0.25993562374982865,
+   "proxy20_cyclist": 0.18047490354720605,
+   "proxy20_car": 0.1782564776327266
+  },
+  "gen_n250": {
+   "family": "generative",
+   "leak": true,
+   "truth_primary": 0.2348083940869676,
+   "coverage": 0.8609400816784261,
+   "run": "data/rd_gen/runs/gen_n250_unet_lr0.001_e200_s1",
+   "proxy10": 0.32903443627372536,
+   "proxy10_pedestrian": 0.3809216152125683,
+   "proxy10_cyclist": 0.33002634108664575,
+   "proxy10_car": 0.27615535252196194,
+   "proxy20": 0.3190987125630756,
+   "proxy20_pedestrian": 0.343118687460882,
+   "proxy20_cyclist": 0.345752518921141,
+   "proxy20_car": 0.26842493130720396
+  },
+  "gen_n25": {
+   "family": "generative",
+   "leak": true,
+   "truth_primary": 0.02784828490212411,
+   "coverage": 0.20746564527724018,
+   "run": "data/rd_gen/runs/gen_n25_unet_lr0.001_e200_s1",
+   "proxy10": 0.0573441331089527,
+   "proxy10_pedestrian": 0.07944402083867437,
+   "proxy10_cyclist": 0.013321779303425032,
+   "proxy10_car": 0.07926659918475869,
+   "proxy20": 0.049908915446452116,
+   "proxy20_pedestrian": 0.10146979235461662,
+   "proxy20_cyclist": 0.006893968375340257,
+   "proxy20_car": 0.041362985609399494
+  },
+  "gen_n50": {
+   "family": "generative",
+   "leak": true,
+   "truth_primary": 0.13714148901184497,
+   "coverage": 0.373732046475235,
+   "run": "data/rd_gen/runs/gen_n50_unet_lr0.001_e200_s1",
+   "proxy10": 0.10575456059321275,
+   "proxy10_pedestrian": 0.10023461705929015,
+   "proxy10_cyclist": 0.131958034000165,
+   "proxy10_car": 0.08507103072018307,
+   "proxy20": 0.1261418960608486,
+   "proxy20_pedestrian": 0.1399122647687073,
+   "proxy20_cyclist": 0.12394040845889663,
+   "proxy20_car": 0.11457301495494193
+  },
+  "gen_real_scenes": {
+   "family": "generative",
+   "leak": true,
+   "truth_primary": 0.21711480977591113,
+   "coverage": 0.9988674298020791,
+   "run": "data/rd_gen/runs/gen_real_scenes_unet_lr0.001_e200_s1",
+   "proxy10": 0.26407559494697574,
+   "proxy10_pedestrian": 0.3019123396853573,
+   "proxy10_cyclist": 0.27504072464953516,
+   "proxy10_car": 0.21527372050603485,
+   "proxy20": 0.2822559111976249,
+   "proxy20_pedestrian": 0.32328696556290665,
+   "proxy20_cyclist": 0.30820609469031857,
+   "proxy20_car": 0.21527467333964956
+  }
+ },
+ "spearman": {
+  "all 36": {
+   "proxy10": {
+    "rho": 0.606,
+    "p": 0.0001,
+    "n": 36
+   },
+   "proxy20": {
+    "rho": 0.542,
+    "p": 0.0006,
+    "n": 36
+   },
+   "coverage": {
+    "rho": 0.385,
+    "p": 0.0205,
+    "n": 36
+   }
+  },
+  "without leakage-flagged (26)": {
+   "proxy10": {
+    "rho": 0.333,
+    "p": 0.0961,
+    "n": 26
+   },
+   "proxy20": {
+    "rho": 0.215,
+    "p": 0.2914,
+    "n": 26
+   },
+   "coverage": {
+    "rho": 0.134,
+    "p": 0.5124,
+    "n": 26
+   }
+  },
+  "without reference": {
+   "proxy10": {
+    "rho": 0.589,
+    "p": 0.0004,
+    "n": 32
+   },
+   "proxy20": {
+    "rho": 0.552,
+    "p": 0.001,
+    "n": 32
+   },
+   "coverage": {
+    "rho": 0.523,
+    "p": 0.0021,
+    "n": 32
+   }
+  },
+  "without one-way": {
+   "proxy10": {
+    "rho": 0.719,
+    "p": 0.0,
+    "n": 30
+   },
+   "proxy20": {
+    "rho": 0.601,
+    "p": 0.0004,
+    "n": 30
+   },
+   "coverage": {
+    "rho": 0.442,
+    "p": 0.0146,
+    "n": 30
+   }
+  },
+  "without reverse": {
+   "proxy10": {
+    "rho": 0.741,
+    "p": 0.0,
+    "n": 30
+   },
+   "proxy20": {
+    "rho": 0.735,
+    "p": 0.0,
+    "n": 30
+   },
+   "coverage": {
+    "rho": 0.33,
+    "p": 0.075,
+    "n": 30
+   }
+  },
+  "without engine": {
+   "proxy10": {
+    "rho": 0.604,
+    "p": 0.0005,
+    "n": 29
+   },
+   "proxy20": {
+    "rho": 0.504,
+    "p": 0.0053,
+    "n": 29
+   },
+   "coverage": {
+    "rho": 0.421,
+    "p": 0.0228,
+    "n": 29
+   }
+  },
+  "without step5": {
+   "proxy10": {
+    "rho": 0.638,
+    "p": 0.0001,
+    "n": 32
+   },
+   "proxy20": {
+    "rho": 0.556,
+    "p": 0.001,
+    "n": 32
+   },
+   "coverage": {
+    "rho": 0.406,
+    "p": 0.0211,
+    "n": 32
+   }
+  },
+  "without real-scene": {
+   "proxy10": {
+    "rho": 0.507,
+    "p": 0.003,
+    "n": 32
+   },
+   "proxy20": {
+    "rho": 0.469,
+    "p": 0.0068,
+    "n": 32
+   },
+   "coverage": {
+    "rho": 0.236,
+    "p": 0.1942,
+    "n": 32
+   }
+  },
+  "without generative": {
+   "proxy10": {
+    "rho": 0.446,
+    "p": 0.0119,
+    "n": 31
+   },
+   "proxy20": {
+    "rho": 0.368,
+    "p": 0.0416,
+    "n": 31
+   },
+   "coverage": {
+    "rho": 0.287,
+    "p": 0.1179,
+    "n": 31
+   }
+  }
+ },
+ "verdict": {
+  "proxy10": {
+   "rho": 0.606,
+   "pass": false
+  },
+  "proxy20": {
+   "rho": 0.542,
+   "pass": false
+  }
+ }
+}

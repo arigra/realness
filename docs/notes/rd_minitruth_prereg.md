@@ -20,3 +20,10 @@ Written and committed before any proxy number is computed. Inference only, on th
 
 ## Pass rule
 A proxy passes if ρ ≥ 0.7 over the 36 sets. proxy10 and proxy20 are judged separately.
+
+**Result:**
+- proxy10: ρ = +0.606 (p 0.0001) over 36 sets; +0.333 (p 0.096) without the 10 leakage-flagged sets.
+- proxy20: ρ = +0.542 over 36 sets; +0.215 without them.
+- Coverage alone: ρ = +0.385.
+
+Both proxies fail the ρ ≥ 0.7 rule (results/rd_metric/minitruth.json, minitruth_vs_truth.png).

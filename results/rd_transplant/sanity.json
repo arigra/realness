@@ -1,0 +1,228 @@
+{
+ "real_train_all": {
+  "pedestrian 0-10 m": {
+   "n": 50,
+   "snr_med": 16.6,
+   "range_ext_med": 8.0,
+   "dopp_ext_med": 8.0
+  },
+  "pedestrian 10-20 m": {
+   "n": 81,
+   "snr_med": 11.3,
+   "range_ext_med": 5.0,
+   "dopp_ext_med": 5.0
+  },
+  "pedestrian 20-30 m": {
+   "n": 39,
+   "snr_med": 9.2,
+   "range_ext_med": 4.0,
+   "dopp_ext_med": 3.0
+  },
+  "pedestrian 30-50 m": {
+   "n": 11,
+   "snr_med": 7.3,
+   "range_ext_med": 3.0,
+   "dopp_ext_med": 3.0
+  },
+  "cyclist 0-10 m": {
+   "n": 42,
+   "snr_med": 16.8,
+   "range_ext_med": 11.0,
+   "dopp_ext_med": 12.0
+  },
+  "cyclist 10-20 m": {
+   "n": 78,
+   "snr_med": 10.4,
+   "range_ext_med": 6.0,
+   "dopp_ext_med": 5.0
+  },
+  "cyclist 20-30 m": {
+   "n": 27,
+   "snr_med": 6.8,
+   "range_ext_med": 3.0,
+   "dopp_ext_med": 3.0
+  },
+  "cyclist 30-50 m": {
+   "n": 7,
+   "snr_med": 6.5,
+   "range_ext_med": 3.0,
+   "dopp_ext_med": 3.0
+  },
+  "car 0-10 m": {
+   "n": 70,
+   "snr_med": 21.0,
+   "range_ext_med": 24.0,
+   "dopp_ext_med": 21.5
+  },
+  "car 10-20 m": {
+   "n": 104,
+   "snr_med": 16.9,
+   "range_ext_med": 19.0,
+   "dopp_ext_med": 13.0
+  },
+  "car 20-30 m": {
+   "n": 58,
+   "snr_med": 14.3,
+   "range_ext_med": 11.0,
+   "dopp_ext_med": 6.5
+  },
+  "car 30-50 m": {
+   "n": 99,
+   "snr_med": 10.5,
+   "range_ext_med": 8.0,
+   "dopp_ext_med": 4.0
+  }
+ },
+ "transplant_n25": {
+  "labels_on_object_20_samples": "18/23",
+  "objects_by_range_class": {
+   "pedestrian 10-20 m": {
+    "n": 206,
+    "snr_med": 12.3,
+    "range_ext_med": 3.0,
+    "dopp_ext_med": 3.0
+   },
+   "cyclist 0-10 m": {
+    "n": 123,
+    "snr_med": 14.5,
+    "range_ext_med": 7.0,
+    "dopp_ext_med": 4.0
+   },
+   "cyclist 10-20 m": {
+    "n": 129,
+    "snr_med": 12.7,
+    "range_ext_med": 6.0,
+    "dopp_ext_med": 4.0
+   },
+   "car 0-10 m": {
+    "n": 136,
+    "snr_med": 26.4,
+    "range_ext_med": 28.0,
+    "dopp_ext_med": 23.0
+   },
+   "car 10-20 m": {
+    "n": 492,
+    "snr_med": 18.2,
+    "range_ext_med": 20.0,
+    "dopp_ext_med": 12.0
+   },
+   "car 20-30 m": {
+    "n": 152,
+    "snr_med": 14.4,
+    "range_ext_med": 8.0,
+    "dopp_ext_med": 3.0
+   },
+   "car 30-50 m": {
+    "n": 442,
+    "snr_med": 8.9,
+    "range_ext_med": 8.0,
+    "dopp_ext_med": 3.0
+   }
+  },
+  "window_minus_outside_db": {
+   "median": 0.38,
+   "q25": 0.17,
+   "q75": 0.61
+  },
+  "tracks_in_bank": 33,
+  "tracks_used": 33,
+  "tracks_used_by_class": [
+   5,
+   4,
+   24
+  ],
+  "placements": 4447,
+  "uses_per_track": {
+   "max": 262,
+   "median": 126.0,
+   "min": 68
+  },
+  "top5_share": 0.235,
+  "recompose_identical_labels": true
+ },
+ "transplant_n100": {
+  "labels_on_object_20_samples": "20/23",
+  "objects_by_range_class": {
+   "pedestrian 10-20 m": {
+    "n": 200,
+    "snr_med": 12.8,
+    "range_ext_med": 5.0,
+    "dopp_ext_med": 4.0
+   },
+   "pedestrian 20-30 m": {
+    "n": 154,
+    "snr_med": 8.0,
+    "range_ext_med": 4.0,
+    "dopp_ext_med": 4.0
+   },
+   "pedestrian 30-50 m": {
+    "n": 70,
+    "snr_med": 8.4,
+    "range_ext_med": 3.0,
+    "dopp_ext_med": 3.0
+   },
+   "cyclist 0-10 m": {
+    "n": 145,
+    "snr_med": 24.0,
+    "range_ext_med": 11.0,
+    "dopp_ext_med": 12.0
+   },
+   "cyclist 10-20 m": {
+    "n": 164,
+    "snr_med": 11.4,
+    "range_ext_med": 7.0,
+    "dopp_ext_med": 4.0
+   },
+   "cyclist 20-30 m": {
+    "n": 23,
+    "snr_med": 5.9,
+    "range_ext_med": 3.0,
+    "dopp_ext_med": 3.0
+   },
+   "car 0-10 m": {
+    "n": 109,
+    "snr_med": 26.5,
+    "range_ext_med": 28.0,
+    "dopp_ext_med": 23.0
+   },
+   "car 10-20 m": {
+    "n": 373,
+    "snr_med": 16.0,
+    "range_ext_med": 19.0,
+    "dopp_ext_med": 12.0
+   },
+   "car 20-30 m": {
+    "n": 107,
+    "snr_med": 10.5,
+    "range_ext_med": 14.0,
+    "dopp_ext_med": 4.0
+   },
+   "car 30-50 m": {
+    "n": 490,
+    "snr_med": 10.2,
+    "range_ext_med": 7.0,
+    "dopp_ext_med": 3.0
+   }
+  },
+  "window_minus_outside_db": {
+   "median": 0.36,
+   "q25": 0.17,
+   "q75": 0.56
+  },
+  "tracks_in_bank": 145,
+  "tracks_used": 145,
+  "tracks_used_by_class": [
+   46,
+   35,
+   64
+  ],
+  "placements": 4796,
+  "uses_per_track": {
+   "max": 89,
+   "median": 30.0,
+   "min": 4
+  },
+  "top5_share": 0.086,
+  "recompose_identical_labels": true
+ }
+}
