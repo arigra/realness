@@ -1,0 +1,316 @@
+{
+ "sets": {
+  "blobs": {
+   "truth_s1": 0.11218766807219864,
+   "truth_mean": 0.11218766807219864,
+   "fid_inception": 290.8440493931195,
+   "fid_radar": 3.444879045519582,
+   "kid_inception": 0.44519405729440775,
+   "kid_radar": 0.03895691080291087,
+   "earlier_score": 5.0999408715785295
+  },
+  "coherent": {
+   "truth_s1": 0.1784815324108735,
+   "truth_mean": 0.16503043442671264,
+   "fid_inception": 189.02493845694187,
+   "fid_radar": 0.5382375122290387,
+   "kid_inception": 0.29696293891006476,
+   "kid_radar": 0.004936743641756309,
+   "earlier_score": 4.644576343468437
+  },
+  "rev_background": {
+   "truth_s1": 0.10665154621838346,
+   "truth_mean": 0.10665154621838346,
+   "fid_inception": 81.26171083931628,
+   "fid_radar": 0.4677725111972795,
+   "kid_inception": 0.09924516526628649,
+   "kid_radar": 0.0032005825973963732,
+   "earlier_score": 3.602277542675438
+  },
+  "rev_labels": {
+   "truth_s1": 0.14937052124869754,
+   "truth_mean": 0.14937052124869754,
+   "fid_inception": 35.2830463618775,
+   "fid_radar": 0.34740577596305866,
+   "kid_inception": 0.03218824000748132,
+   "kid_radar": 0.0012570075408878446,
+   "earlier_score": 4.068270540518805
+  },
+  "rev_scenes": {
+   "truth_s1": 0.10584501669293321,
+   "truth_mean": 0.10584501669293321,
+   "fid_inception": 37.776495977908695,
+   "fid_radar": 0.25002718005366986,
+   "kid_inception": 0.037373574493012256,
+   "kid_radar": 0.001124172267524055,
+   "earlier_score": 3.4308854712669747
+  },
+  "rev_snr": {
+   "truth_s1": 0.1190050074078937,
+   "truth_mean": 0.1190050074078937,
+   "fid_inception": 37.98731720032345,
+   "fid_radar": 0.452067147525425,
+   "kid_inception": 0.038067518430057096,
+   "kid_radar": 0.0028247515556076496,
+   "earlier_score": 3.242880930658485
+  },
+  "rev_strength": {
+   "truth_s1": 0.11083570603204197,
+   "truth_mean": 0.11083570603204197,
+   "fid_inception": 35.190346432993515,
+   "fid_radar": 0.3606562696389072,
+   "kid_inception": 0.03216903458099025,
+   "kid_radar": 0.0012810414155406402,
+   "earlier_score": 3.0895703826757615
+  },
+  "rev_windows": {
+   "truth_s1": 0.13122145717147035,
+   "truth_mean": 0.13122145717147035,
+   "fid_inception": 78.68234388069112,
+   "fid_radar": 0.89237686914375,
+   "kid_inception": 0.10273375897267034,
+   "kid_radar": 0.007698550498680525,
+   "earlier_score": 4.7556258159695215
+  },
+  "spec": {
+   "truth_s1": 0.09333555775174228,
+   "truth_mean": 0.09333555775174228,
+   "fid_inception": 108.9234091093054,
+   "fid_radar": 1.1403873773914648,
+   "kid_inception": 0.1475424827568832,
+   "kid_radar": 0.011441254336949003,
+   "earlier_score": 4.563540925875619
+  },
+  "swap_background": {
+   "truth_s1": 0.1766595901696293,
+   "truth_mean": 0.1766595901696293,
+   "fid_inception": 111.14884658126245,
+   "fid_radar": 0.5609118907965871,
+   "kid_inception": 0.1620046727655795,
+   "kid_radar": 0.005183278906806481,
+   "earlier_score": 4.239773082474023
+  },
+  "swap_labels": {
+   "truth_s1": 0.1468383418679491,
+   "truth_mean": 0.1468383418679491,
+   "fid_inception": 189.02568820071917,
+   "fid_radar": 0.5382404590048646,
+   "kid_inception": 0.29696341149534505,
+   "kid_radar": 0.004936759686587573,
+   "earlier_score": 4.848614264122594
+  },
+  "swap_scenes": {
+   "truth_s1": 0.1717094836348095,
+   "truth_mean": 0.1717094836348095,
+   "fid_inception": 188.3124788651651,
+   "fid_radar": 0.5417303681318788,
+   "kid_inception": 0.2933460539122839,
+   "kid_radar": 0.005017746588260725,
+   "earlier_score": 4.402055545674255
+  },
+  "swap_snr": {
+   "truth_s1": 0.1672618654906323,
+   "truth_mean": 0.1672618654906323,
+   "fid_inception": 166.78210408204228,
+   "fid_radar": 0.3532446379571944,
+   "kid_inception": 0.2533954921892506,
+   "kid_radar": 0.0027816849722367243,
+   "earlier_score": 4.7037982432091505
+  },
+  "swap_strength": {
+   "truth_s1": 0.17737349966963253,
+   "truth_mean": 0.17737349966963253,
+   "fid_inception": 161.36943345049394,
+   "fid_radar": 0.5143904569322569,
+   "kid_inception": 0.24537423394945954,
+   "kid_radar": 0.004579193719058745,
+   "earlier_score": 4.810213561074607
+  },
+  "swap_windows": {
+   "truth_s1": 0.16331374315037803,
+   "truth_mean": 0.16331374315037803,
+   "fid_inception": 105.84096002349006,
+   "fid_radar": 0.579130828424643,
+   "kid_inception": 0.14566199360956128,
+   "kid_radar": 0.005568933840292068,
+   "earlier_score": 2.2935598204124195
+  },
+  "tuned": {
+   "truth_s1": 0.12491012366589815,
+   "truth_mean": 0.12015043656596176,
+   "fid_inception": 35.2832863997361,
+   "fid_radar": 0.3474081315993285,
+   "kid_inception": 0.0321885611983787,
+   "kid_radar": 0.0012570117125520852,
+   "earlier_score": 3.0942921398894825
+  }
+ },
+ "spearman": {
+  "truth_s1": {
+   "all": {
+    "fid_inception": {
+     "rho": 0.441,
+     "p": 0.0872,
+     "n": 16
+    },
+    "fid_radar": {
+     "rho": 0.079,
+     "p": 0.77,
+     "n": 16
+    },
+    "kid_inception": {
+     "rho": 0.456,
+     "p": 0.0759,
+     "n": 16
+    },
+    "kid_radar": {
+     "rho": 0.103,
+     "p": 0.7044,
+     "n": 16
+    },
+    "earlier_score": {
+     "rho": 0.276,
+     "p": 0.2999,
+     "n": 16
+    }
+   },
+   "one-way + coherent": {
+    "fid_inception": {
+     "rho": -0.036,
+     "p": 0.9394,
+     "n": 7
+    },
+    "fid_radar": {
+     "rho": -0.286,
+     "p": 0.5345,
+     "n": 7
+    },
+    "kid_inception": {
+     "rho": -0.036,
+     "p": 0.9394,
+     "n": 7
+    },
+    "kid_radar": {
+     "rho": -0.286,
+     "p": 0.5345,
+     "n": 7
+    },
+    "earlier_score": {
+     "rho": -0.071,
+     "p": 0.879,
+     "n": 7
+    }
+   },
+   "reverse + tuned": {
+    "fid_inception": {
+     "rho": -0.214,
+     "p": 0.6445,
+     "n": 7
+    },
+    "fid_radar": {
+     "rho": 0.143,
+     "p": 0.7599,
+     "n": 7
+    },
+    "kid_inception": {
+     "rho": -0.071,
+     "p": 0.879,
+     "n": 7
+    },
+    "kid_radar": {
+     "rho": 0.143,
+     "p": 0.7599,
+     "n": 7
+    },
+    "earlier_score": {
+     "rho": 0.393,
+     "p": 0.3833,
+     "n": 7
+    }
+   }
+  },
+  "truth_coherent_tuned_3seed_mean": {
+   "all": {
+    "fid_inception": {
+     "rho": 0.412,
+     "p": 0.113,
+     "n": 16
+    },
+    "fid_radar": {
+     "rho": 0.076,
+     "p": 0.7783,
+     "n": 16
+    },
+    "kid_inception": {
+     "rho": 0.426,
+     "p": 0.0995,
+     "n": 16
+    },
+    "kid_radar": {
+     "rho": 0.103,
+     "p": 0.7044,
+     "n": 16
+    },
+    "earlier_score": {
+     "rho": 0.274,
+     "p": 0.3053,
+     "n": 16
+    }
+   },
+   "one-way + coherent": {
+    "fid_inception": {
+     "rho": -0.393,
+     "p": 0.3833,
+     "n": 7
+    },
+    "fid_radar": {
+     "rho": -0.214,
+     "p": 0.6445,
+     "n": 7
+    },
+    "kid_inception": {
+     "rho": -0.393,
+     "p": 0.3833,
+     "n": 7
+    },
+    "kid_radar": {
+     "rho": -0.214,
+     "p": 0.6445,
+     "n": 7
+    },
+    "earlier_score": {
+     "rho": -0.071,
+     "p": 0.879,
+     "n": 7
+    }
+   },
+   "reverse + tuned": {
+    "fid_inception": {
+     "rho": -0.214,
+     "p": 0.6445,
+     "n": 7
+    },
+    "fid_radar": {
+     "rho": 0.143,
+     "p": 0.7599,
+     "n": 7
+    },
+    "kid_inception": {
+     "rho": -0.071,
+     "p": 0.879,
+     "n": 7
+    },
+    "kid_radar": {
+     "rho": 0.143,
+     "p": 0.7599,
+     "n": 7
+    },
+    "earlier_score": {
+     "rho": 0.393,
+     "p": 0.3833,
+     "n": 7
+    }
+   }
+  }
+ }
+}

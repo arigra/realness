@@ -1,0 +1,218 @@
+{
+ "blobs": {
+  "fid_inception": 290.8440493931195,
+  "kid_inception": 0.44519405729440775,
+  "fid_radar": 3.444879045519582,
+  "kid_radar": 0.03895691080291087,
+  "domain_auc": 1.0,
+  "domain_balanced_accuracy": 1.0,
+  "earlier_realism_sum": 5.0999408715785295
+ },
+ "coherent": {
+  "fid_inception": 189.02493845694187,
+  "kid_inception": 0.29696293891006476,
+  "fid_radar": 0.5382375122290387,
+  "kid_radar": 0.004936743641756309,
+  "domain_auc": 1.0,
+  "domain_balanced_accuracy": 1.0,
+  "earlier_realism_sum": 4.644576343468437
+ },
+ "eng_noise": {
+  "fid_inception": 140.7450514277897,
+  "kid_inception": 0.20095587537449813,
+  "fid_radar": 1.8784632739020086,
+  "kid_radar": 0.01983471688376072,
+  "domain_auc": 1.0,
+  "domain_balanced_accuracy": 1.0,
+  "earlier_realism_sum": 4.267911961963568
+ },
+ "eng_obj_car": {
+  "fid_inception": 189.06032817380876,
+  "kid_inception": 0.2974077335956668,
+  "fid_radar": 0.5597379627447405,
+  "kid_radar": 0.005164694779774317,
+  "domain_auc": 1.0,
+  "domain_balanced_accuracy": 1.0,
+  "earlier_realism_sum": 4.874074722388574
+ },
+ "eng_obj_cyc": {
+  "fid_inception": 189.0673195306654,
+  "kid_inception": 0.2971817218733293,
+  "fid_radar": 0.5391168073638085,
+  "kid_radar": 0.004948083769177671,
+  "domain_auc": 1.0,
+  "domain_balanced_accuracy": 1.0,
+  "earlier_realism_sum": 4.674460984839436
+ },
+ "eng_obj_ped": {
+  "fid_inception": 188.87881445487108,
+  "kid_inception": 0.29697343694781453,
+  "fid_radar": 0.5378094591404937,
+  "kid_radar": 0.004931245343789668,
+  "domain_auc": 1.0,
+  "domain_balanced_accuracy": 1.0,
+  "earlier_realism_sum": 4.71137678588536
+ },
+ "eng_objects": {
+  "fid_inception": 188.97483709933135,
+  "kid_inception": 0.2976636042512033,
+  "fid_radar": 0.5602040744721756,
+  "kid_radar": 0.005170335391223597,
+  "domain_auc": 1.0,
+  "domain_balanced_accuracy": 1.0,
+  "earlier_realism_sum": 4.98459757501748
+ },
+ "eng_temporal": {
+  "fid_inception": 188.6661089903125,
+  "kid_inception": 0.29636655114701776,
+  "fid_radar": 0.5372759687556133,
+  "kid_radar": 0.004921905868190537,
+  "domain_auc": 1.0,
+  "domain_balanced_accuracy": 1.0,
+  "earlier_realism_sum": 4.640323866599601
+ },
+ "eng_temporal_noise": {
+  "fid_inception": 140.41643238125965,
+  "kid_inception": 0.20023150069822848,
+  "fid_radar": 1.8674152338817982,
+  "kid_radar": 0.019697809663189365,
+  "domain_auc": 1.0,
+  "domain_balanced_accuracy": 1.0,
+  "earlier_realism_sum": 4.263454865676113
+ },
+ "real_halves": {
+  "fid_inception": 3.9347079235766103,
+  "kid_inception": 0.0013270431901749459,
+  "fid_radar": 0.018690040935188335,
+  "kid_radar": 0.00011287182951497332,
+  "domain_auc": 0.3803432687477958,
+  "domain_balanced_accuracy": 0.42459202103215743,
+  "earlier_realism_sum": 0.450506667120361
+ },
+ "rev_background": {
+  "fid_inception": 81.26171083931628,
+  "kid_inception": 0.09924516526628649,
+  "fid_radar": 0.4677725111972795,
+  "kid_radar": 0.0032005825973963732,
+  "domain_auc": 1.0,
+  "domain_balanced_accuracy": 1.0,
+  "earlier_realism_sum": 3.602277542675438
+ },
+ "rev_labels": {
+  "fid_inception": 35.2830463618775,
+  "kid_inception": 0.03218824000748132,
+  "fid_radar": 0.34740577596305866,
+  "kid_radar": 0.0012570075408878446,
+  "domain_auc": 1.0,
+  "domain_balanced_accuracy": 1.0,
+  "earlier_realism_sum": 4.068270540518805
+ },
+ "rev_scenes": {
+  "fid_inception": 37.776495977908695,
+  "kid_inception": 0.037373574493012256,
+  "fid_radar": 0.25002718005366986,
+  "kid_radar": 0.001124172267524055,
+  "domain_auc": 0.9999999999999999,
+  "domain_balanced_accuracy": 1.0,
+  "earlier_realism_sum": 3.4308854712669747
+ },
+ "rev_snr": {
+  "fid_inception": 37.98731720032345,
+  "kid_inception": 0.038067518430057096,
+  "fid_radar": 0.452067147525425,
+  "kid_radar": 0.0028247515556076496,
+  "domain_auc": 0.9999999999999999,
+  "domain_balanced_accuracy": 0.998172514619883,
+  "earlier_realism_sum": 3.242880930658485
+ },
+ "rev_strength": {
+  "fid_inception": 35.190346432993515,
+  "kid_inception": 0.03216903458099025,
+  "fid_radar": 0.3606562696389072,
+  "kid_radar": 0.0012810414155406402,
+  "domain_auc": 1.0,
+  "domain_balanced_accuracy": 1.0,
+  "earlier_realism_sum": 3.0895703826757615
+ },
+ "rev_windows": {
+  "fid_inception": 78.68234388069112,
+  "kid_inception": 0.10273375897267034,
+  "fid_radar": 0.89237686914375,
+  "kid_radar": 0.007698550498680525,
+  "domain_auc": 0.9999999999999998,
+  "domain_balanced_accuracy": 1.0,
+  "earlier_realism_sum": 4.7556258159695215
+ },
+ "spec": {
+  "fid_inception": 108.9234091093054,
+  "kid_inception": 0.1475424827568832,
+  "fid_radar": 1.1403873773914648,
+  "kid_radar": 0.011441254336949003,
+  "domain_auc": 1.0,
+  "domain_balanced_accuracy": 1.0,
+  "earlier_realism_sum": 4.563540925875619
+ },
+ "swap_background": {
+  "fid_inception": 111.14884658126245,
+  "kid_inception": 0.1620046727655795,
+  "fid_radar": 0.5609118907965871,
+  "kid_radar": 0.005183278906806481,
+  "domain_auc": 0.9999999999999999,
+  "domain_balanced_accuracy": 1.0,
+  "earlier_realism_sum": 4.239773082474023
+ },
+ "swap_labels": {
+  "fid_inception": 189.02568820071917,
+  "kid_inception": 0.29696341149534505,
+  "fid_radar": 0.5382404590048646,
+  "kid_radar": 0.004936759686587573,
+  "domain_auc": 1.0,
+  "domain_balanced_accuracy": 1.0,
+  "earlier_realism_sum": 4.848614264122594
+ },
+ "swap_scenes": {
+  "fid_inception": 188.3124788651651,
+  "kid_inception": 0.2933460539122839,
+  "fid_radar": 0.5417303681318788,
+  "kid_radar": 0.005017746588260725,
+  "domain_auc": 1.0,
+  "domain_balanced_accuracy": 1.0,
+  "earlier_realism_sum": 4.402055545674255
+ },
+ "swap_snr": {
+  "fid_inception": 166.78210408204228,
+  "kid_inception": 0.2533954921892506,
+  "fid_radar": 0.3532446379571944,
+  "kid_radar": 0.0027816849722367243,
+  "domain_auc": 1.0,
+  "domain_balanced_accuracy": 1.0,
+  "earlier_realism_sum": 4.7037982432091505
+ },
+ "swap_strength": {
+  "fid_inception": 161.36943345049394,
+  "kid_inception": 0.24537423394945954,
+  "fid_radar": 0.5143904569322569,
+  "kid_radar": 0.004579193719058745,
+  "domain_auc": 1.0,
+  "domain_balanced_accuracy": 1.0,
+  "earlier_realism_sum": 4.810213561074607
+ },
+ "swap_windows": {
+  "fid_inception": 105.84096002349006,
+  "kid_inception": 0.14566199360956128,
+  "fid_radar": 0.579130828424643,
+  "kid_radar": 0.005568933840292068,
+  "domain_auc": 0.9999999999999999,
+  "domain_balanced_accuracy": 1.0,
+  "earlier_realism_sum": 2.2935598204124195
+ },
+ "tuned": {
+  "fid_inception": 35.2832863997361,
+  "kid_inception": 0.0321885611983787,
+  "fid_radar": 0.3474081315993285,
+  "kid_radar": 0.0012570117125520852,
+  "domain_auc": 1.0,
+  "domain_balanced_accuracy": 1.0,
+  "earlier_realism_sum": 3.0942921398894825
+ }
+}

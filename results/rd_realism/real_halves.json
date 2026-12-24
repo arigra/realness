@@ -1,0 +1,46 @@
+{
+ "set": "real half B vs real half A",
+ "n": 3916,
+ "reference": "real CARRADA train, half A (9 sequences)",
+ "image_scale": [
+  0.13898131124675273,
+  0.8061223309040069
+ ],
+ "fid_inception": 3.9347079235766103,
+ "fid_radar": 0.018690040935188335,
+ "kid_inception": [
+  0.0013270431901749459,
+  0.0002668951161819969
+ ],
+ "kid_radar": [
+  0.00011287182951497332,
+  3.3854202474838306e-05
+ ],
+ "domain_classifier": {
+  "auc": 0.3803432687477958,
+  "balanced_accuracy": 0.42459202103215743,
+  "held_out_real": 683,
+  "held_out_synthetic": 685,
+  "final_train_loss": 0.00018808312597684562
+ },
+ "earlier_realism": {
+  "measures": {
+   "spread1": 0.17600503942704526,
+   "spread2": 0.1685694601075703,
+   "spread4": 0.148116483727731,
+   "spread8": 0.19396603712113272,
+   "corr_range": 0.20060803041287775,
+   "corr_doppler": 0.19727588753163722,
+   "over_floor": 0.06352811930445536,
+   "over_clutter": 0.19197743967396774,
+   "displacement": 0.10271510234292486,
+   "prominence": 0.18127902681004265
+  },
+  "groups": {
+   "texture": 0.1807568230546657,
+   "contrast": 0.12775277948921154,
+   "label": 0.14199706457648376
+  },
+  "score_sum": 0.450506667120361
+ }
+}

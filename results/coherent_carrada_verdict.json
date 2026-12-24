@@ -1,0 +1,22 @@
+{
+  "ap2": {
+    "only": {
+      "metric": "ap2",
+      "test_mean": {
+        "coherent": 0.4075397437487185,
+        "coherent_known": 0.3203093934168139
+      },
+      "seed_range": {
+        "coherent": 0.03198853235001753,
+        "coherent_known": 0.05428466604624199
+      },
+      "noise": 0.04313659919812976,
+      "gap": 0.08723035033190457,
+      "gap_over_noise": 2.022188859424193,
+      "families": {},
+      "counted": [],
+      "n_ordered": 0,
+      "pass": false
+    }
+  }
+}

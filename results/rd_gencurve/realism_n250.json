@@ -1,0 +1,585 @@
+{
+  "candidates": {
+    "n250_ep25_ema": {
+      "ckpt": "/truenas/datasets/permuter_group/ariGranevich/realness/data/rd_gencurve/dit/n250/ckpt/epoch_0025.pt",
+      "weights": "ema",
+      "stats": {
+        "speckle_db": 1.0502870418131351,
+        "frame_change_db": 0.9591980222612619,
+        "brightest_db": 54.59168803691864,
+        "off_label_peaks": 59.45703125,
+        "_median": 40.61893844604492
+      },
+      "relative_error": {
+        "speckle_db": 0.02603630117211704,
+        "frame_change_db": 0.011761222330344703,
+        "brightest_db": 0.17450442200902375,
+        "off_label_peaks": 0.20419303797468355
+      },
+      "score": 0.10412374587154226
+    },
+    "n250_ep25_raw": {
+      "ckpt": "/truenas/datasets/permuter_group/ariGranevich/realness/data/rd_gencurve/dit/n250/ckpt/epoch_0025.pt",
+      "weights": "raw",
+      "stats": {
+        "speckle_db": 1.0135366879403591,
+        "frame_change_db": 0.8680641558021307,
+        "brightest_db": 58.568549394607544,
+        "off_label_peaks": 45.6171875,
+        "_median": 41.13054275512695
+      },
+      "relative_error": {
+        "speckle_db": 0.009865500576569384,
+        "frame_change_db": 0.10565426495939922,
+        "brightest_db": 0.030219376383198337,
+        "off_label_peaks": 0.07610759493670886
+      },
+      "score": 0.05546168421396895
+    },
+    "n250_ep50_ema": {
+      "ckpt": "/truenas/datasets/permuter_group/ariGranevich/realness/data/rd_gencurve/dit/n250/ckpt/epoch_0050.pt",
+      "weights": "ema",
+      "stats": {
+        "speckle_db": 1.0391021594405174,
+        "frame_change_db": 0.8811243250966072,
+        "brightest_db": 55.990825176239014,
+        "off_label_peaks": 66.0,
+        "_median": 40.65393829345703
+      },
+      "relative_error": {
+        "speckle_db": 0.015109673610536877,
+        "frame_change_db": 0.09219868494339206,
+        "brightest_db": 0.09391260327505307,
+        "off_label_peaks": 0.3367088607594937
+      },
+      "score": 0.13448245564711891
+    },
+    "n250_ep50_raw": {
+      "ckpt": "/truenas/datasets/permuter_group/ariGranevich/realness/data/rd_gencurve/dit/n250/ckpt/epoch_0050.pt",
+      "weights": "raw",
+      "stats": {
+        "speckle_db": 1.053396513685584,
+        "frame_change_db": 0.8342968337237835,
+        "brightest_db": 57.37597072124481,
+        "off_label_peaks": 49.59765625,
+        "_median": 40.427825927734375
+      },
+      "relative_error": {
+        "speckle_db": 0.029073976485237643,
+        "frame_change_db": 0.14044392915951387,
+        "brightest_db": 0.0012788457421154878,
+        "off_label_peaks": 0.004509493670886076
+      },
+      "score": 0.04382656126443826
+    },
+    "n250_ep75_ema": {
+      "ckpt": "/truenas/datasets/permuter_group/ariGranevich/realness/data/rd_gencurve/dit/n250/ckpt/epoch_0075.pt",
+      "weights": "ema",
+      "stats": {
+        "speckle_db": 1.025030955672264,
+        "frame_change_db": 0.8535442780703306,
+        "brightest_db": 57.36138582229614,
+        "off_label_peaks": 59.70703125,
+        "_median": 40.762413024902344
+      },
+      "relative_error": {
+        "speckle_db": 0.0013633687503970336,
+        "frame_change_db": 0.12061374766116674,
+        "brightest_db": 0.01934987424445256,
+        "off_label_peaks": 0.20925632911392406
+      },
+      "score": 0.0876458299424851
+    },
+    "n250_ep75_raw": {
+      "ckpt": "/truenas/datasets/permuter_group/ariGranevich/realness/data/rd_gencurve/dit/n250/ckpt/epoch_0075.pt",
+      "weights": "raw",
+      "stats": {
+        "speckle_db": 0.9378308895975351,
+        "frame_change_db": 0.8685450032353401,
+        "brightest_db": 57.497687339782715,
+        "off_label_peaks": 40.4609375,
+        "_median": 41.163429260253906
+      },
+      "relative_error": {
+        "speckle_db": 0.08382327994215867,
+        "frame_change_db": 0.10515885935115972,
+        "brightest_db": 0.03498894568171677,
+        "off_label_peaks": 0.1805379746835443
+      },
+      "score": 0.10112726491464485
+    },
+    "n250_ep100_ema": {
+      "ckpt": "/truenas/datasets/permuter_group/ariGranevich/realness/data/rd_gencurve/dit/n250/ckpt/epoch_0100.pt",
+      "weights": "ema",
+      "stats": {
+        "speckle_db": 1.0055789165198803,
+        "frame_change_db": 0.8436184152960777,
+        "brightest_db": 57.683242082595825,
+        "off_label_peaks": 53.875,
+        "_median": 40.82024002075195
+      },
+      "relative_error": {
+        "speckle_db": 0.017639529988325152,
+        "frame_change_db": 0.13084012664412156,
+        "brightest_db": 0.0037512986852009608,
+        "off_label_peaks": 0.09113924050632911
+      },
+      "score": 0.0608425489559942
+    },
+    "n250_ep100_raw": {
+      "ckpt": "/truenas/datasets/permuter_group/ariGranevich/realness/data/rd_gencurve/dit/n250/ckpt/epoch_0100.pt",
+      "weights": "raw",
+      "stats": {
+        "speckle_db": 1.0101500134915113,
+        "frame_change_db": 0.8482222780585289,
+        "brightest_db": 58.76116621494293,
+        "off_label_peaks": 49.51171875,
+        "_median": 40.877140045166016
+      },
+      "relative_error": {
+        "speckle_db": 0.013173977960781577,
+        "frame_change_db": 0.12609687696748248,
+        "brightest_db": 0.05656974841002619,
+        "off_label_peaks": 0.002768987341772152
+      },
+      "score": 0.04965239767001559
+    },
+    "n250_ep125_ema": {
+      "ckpt": "/truenas/datasets/permuter_group/ariGranevich/realness/data/rd_gencurve/dit/n250/ckpt/epoch_0125.pt",
+      "weights": "ema",
+      "stats": {
+        "speckle_db": 0.9964393693953753,
+        "frame_change_db": 0.8404445573687553,
+        "brightest_db": 57.73303461074829,
+        "off_label_peaks": 51.109375,
+        "_median": 40.820465087890625
+      },
+      "relative_error": {
+        "speckle_db": 0.02656804833872468,
+        "frame_change_db": 0.13411007654581134,
+        "brightest_db": 0.000822904412261842,
+        "off_label_peaks": 0.03512658227848101
+      },
+      "score": 0.049156902893819715
+    },
+    "n250_ep125_raw": {
+      "ckpt": "/truenas/datasets/permuter_group/ariGranevich/realness/data/rd_gencurve/dit/n250/ckpt/epoch_0125.pt",
+      "weights": "raw",
+      "stats": {
+        "speckle_db": 1.050714323297143,
+        "frame_change_db": 0.8440328389406204,
+        "brightest_db": 58.71432888507843,
+        "off_label_peaks": 52.5546875,
+        "_median": 41.03425979614258
+      },
+      "relative_error": {
+        "speckle_db": 0.026453716884162672,
+        "frame_change_db": 0.1304131558764434,
+        "brightest_db": 0.044520175257708725,
+        "off_label_peaks": 0.06439873417721519
+      },
+      "score": 0.0664464455488825
+    },
+    "n250_ep150_ema": {
+      "ckpt": "/truenas/datasets/permuter_group/ariGranevich/realness/data/rd_gencurve/dit/n250/ckpt/epoch_0150.pt",
+      "weights": "ema",
+      "stats": {
+        "speckle_db": 0.9949354641139507,
+        "frame_change_db": 0.8390471525490284,
+        "brightest_db": 57.701889395713806,
+        "off_label_peaks": 49.71484375,
+        "_median": 40.80030822753906
+      },
+      "relative_error": {
+        "speckle_db": 0.028037229001567292,
+        "frame_change_db": 0.1355497893047066,
+        "brightest_db": 0.001472085029230277,
+        "off_label_peaks": 0.0068829113924050635
+      },
+      "score": 0.04298550368197731
+    },
+    "n250_ep150_raw": {
+      "ckpt": "/truenas/datasets/permuter_group/ariGranevich/realness/data/rd_gencurve/dit/n250/ckpt/epoch_0150.pt",
+      "weights": "raw",
+      "stats": {
+        "speckle_db": 0.9639624115079641,
+        "frame_change_db": 0.8387198448181152,
+        "brightest_db": 58.160504937171936,
+        "off_label_peaks": 36.21484375,
+        "_median": 41.01402282714844
+      },
+      "relative_error": {
+        "speckle_db": 0.058295125240098646,
+        "frame_change_db": 0.1358870066304439,
+        "brightest_db": 0.012996409036820684,
+        "off_label_peaks": 0.26653481012658226
+      },
+      "score": 0.11842833775848637
+    },
+    "n250_ep175_ema": {
+      "ckpt": "/truenas/datasets/permuter_group/ariGranevich/realness/data/rd_gencurve/dit/n250/ckpt/epoch_0175.pt",
+      "weights": "ema",
+      "stats": {
+        "speckle_db": 0.9870155528187752,
+        "frame_change_db": 0.8403067253530025,
+        "brightest_db": 57.7087527513504,
+        "off_label_peaks": 47.82421875,
+        "_median": 40.81147766113281
+      },
+      "relative_error": {
+        "speckle_db": 0.03577427246435713,
+        "frame_change_db": 0.1342520815746063,
+        "brightest_db": 0.0017264836562861999,
+        "off_label_peaks": 0.03140822784810127
+      },
+      "score": 0.05079026638583772
+    },
+    "n250_ep175_raw": {
+      "ckpt": "/truenas/datasets/permuter_group/ariGranevich/realness/data/rd_gencurve/dit/n250/ckpt/epoch_0175.pt",
+      "weights": "raw",
+      "stats": {
+        "speckle_db": 0.9484373908489943,
+        "frame_change_db": 0.841227350756526,
+        "brightest_db": 57.411736845970154,
+        "off_label_peaks": 34.765625,
+        "_median": 40.823402404785156
+      },
+      "relative_error": {
+        "speckle_db": 0.07346167889485111,
+        "frame_change_db": 0.13330358324333905,
+        "brightest_db": 0.019978377313969682,
+        "off_label_peaks": 0.2958860759493671
+      },
+      "score": 0.13065742885038173
+    },
+    "n250_ep200_ema": {
+      "ckpt": "/truenas/datasets/permuter_group/ariGranevich/realness/data/rd_gencurve/dit/n250/ckpt/epoch_0200.pt",
+      "weights": "ema",
+      "stats": {
+        "speckle_db": 0.9865385200828314,
+        "frame_change_db": 0.84176273830235,
+        "brightest_db": 57.668795466423035,
+        "off_label_peaks": 47.5859375,
+        "_median": 40.805625915527344
+      },
+      "relative_error": {
+        "speckle_db": 0.03624029069027072,
+        "frame_change_db": 0.13275198626170912,
+        "brightest_db": 0.0037414036054430966,
+        "off_label_peaks": 0.03623417721518987
+      },
+      "score": 0.0522419644431532
+    },
+    "n250_ep200_raw": {
+      "ckpt": "/truenas/datasets/permuter_group/ariGranevich/realness/data/rd_gencurve/dit/n250/ckpt/epoch_0200.pt",
+      "weights": "raw",
+      "stats": {
+        "speckle_db": 1.0390118975192308,
+        "frame_change_db": 0.8373153824359179,
+        "brightest_db": 57.63481914997101,
+        "off_label_peaks": 54.390625,
+        "_median": 40.597206115722656
+      },
+      "relative_error": {
+        "speckle_db": 0.015021495803740655,
+        "frame_change_db": 0.13733399062713078,
+        "brightest_db": 0.0065645367665949994,
+        "off_label_peaks": 0.10158227848101266
+      },
+      "score": 0.06512557541961977
+    },
+    "n250_ep225_ema": {
+      "ckpt": "/truenas/datasets/permuter_group/ariGranevich/realness/data/rd_gencurve/dit/n250/ckpt/epoch_0225.pt",
+      "weights": "ema",
+      "stats": {
+        "speckle_db": 0.9779429323971272,
+        "frame_change_db": 0.842596810311079,
+        "brightest_db": 57.73532497882843,
+        "off_label_peaks": 45.98828125,
+        "_median": 40.834110260009766
+      },
+      "relative_error": {
+        "speckle_db": 0.044637409424798234,
+        "frame_change_db": 0.1318926618226828,
+        "brightest_db": 0.0014937344777538888,
+        "off_label_peaks": 0.06859177215189874
+      },
+      "score": 0.06165389446928342
+    },
+    "n250_ep225_raw": {
+      "ckpt": "/truenas/datasets/permuter_group/ariGranevich/realness/data/rd_gencurve/dit/n250/ckpt/epoch_0225.pt",
+      "weights": "raw",
+      "stats": {
+        "speckle_db": 0.9330136813223362,
+        "frame_change_db": 0.8687767051160336,
+        "brightest_db": 56.805190086364746,
+        "off_label_peaks": 41.21875,
+        "_median": 40.671531677246094
+      },
+      "relative_error": {
+        "speckle_db": 0.08852926065399175,
+        "frame_change_db": 0.10492014244594713,
+        "brightest_db": 0.04684016650214776,
+        "off_label_peaks": 0.1651898734177215
+      },
+      "score": 0.10136986075495204
+    },
+    "n250_ep250_ema": {
+      "ckpt": "/truenas/datasets/permuter_group/ariGranevich/realness/data/rd_gencurve/dit/n250/ckpt/epoch_0250.pt",
+      "weights": "ema",
+      "stats": {
+        "speckle_db": 0.9765252973884344,
+        "frame_change_db": 0.8456613402813673,
+        "brightest_db": 57.71920728683472,
+        "off_label_peaks": 45.734375,
+        "_median": 40.828826904296875
+      },
+      "relative_error": {
+        "speckle_db": 0.04602231176370569,
+        "frame_change_db": 0.12873534989992655,
+        "brightest_db": 0.0021338158470019246,
+        "off_label_peaks": 0.07373417721518988
+      },
+      "score": 0.06265641368145601
+    },
+    "n250_ep250_raw": {
+      "ckpt": "/truenas/datasets/permuter_group/ariGranevich/realness/data/rd_gencurve/dit/n250/ckpt/epoch_0250.pt",
+      "weights": "raw",
+      "stats": {
+        "speckle_db": 1.0812849402427673,
+        "frame_change_db": 0.9051351118832827,
+        "brightest_db": 58.206063747406006,
+        "off_label_peaks": 71.75,
+        "_median": 40.65830993652344
+      },
+      "relative_error": {
+        "speckle_db": 0.05631846955338462,
+        "frame_change_db": 0.06746094567135692,
+        "brightest_db": 0.036703125633848525,
+        "off_label_peaks": 0.4531645569620253
+      },
+      "score": 0.15341177445515383
+    },
+    "n250_ep275_ema": {
+      "ckpt": "/truenas/datasets/permuter_group/ariGranevich/realness/data/rd_gencurve/dit/n250/ckpt/epoch_0275.pt",
+      "weights": "ema",
+      "stats": {
+        "speckle_db": 0.9790018573403358,
+        "frame_change_db": 0.846338851377368,
+        "brightest_db": 57.66082012653351,
+        "off_label_peaks": 46.0859375,
+        "_median": 40.79755401611328
+      },
+      "relative_error": {
+        "speckle_db": 0.0436029346681897,
+        "frame_change_db": 0.12803732642424118,
+        "brightest_db": 0.0037356989687143635,
+        "off_label_peaks": 0.0666139240506329
+      },
+      "score": 0.06049747102794454
+    },
+    "n250_ep275_raw": {
+      "ckpt": "/truenas/datasets/permuter_group/ariGranevich/realness/data/rd_gencurve/dit/n250/ckpt/epoch_0275.pt",
+      "weights": "raw",
+      "stats": {
+        "speckle_db": 1.0028835833072662,
+        "frame_change_db": 0.8739538136869669,
+        "brightest_db": 57.43897271156311,
+        "off_label_peaks": 47.58984375,
+        "_median": 40.64814758300781
+      },
+      "relative_error": {
+        "speckle_db": 0.02027262895060762,
+        "frame_change_db": 0.09958629132525672,
+        "brightest_db": 0.008015437169553635,
+        "off_label_peaks": 0.03615506329113924
+      },
+      "score": 0.0410073551841393
+    },
+    "n250_ep300_ema": {
+      "ckpt": "/truenas/datasets/permuter_group/ariGranevich/realness/data/rd_gencurve/dit/n250/ckpt/epoch_0300.pt",
+      "weights": "ema",
+      "stats": {
+        "speckle_db": 0.9738733135163784,
+        "frame_change_db": 0.8503733072429895,
+        "brightest_db": 57.621681451797485,
+        "off_label_peaks": 46.125,
+        "_median": 40.79734802246094
+      },
+      "relative_error": {
+        "speckle_db": 0.04861306230572426,
+        "frame_change_db": 0.12388072305280713,
+        "brightest_db": 0.006035801454978161,
+        "off_label_peaks": 0.06582278481012659
+      },
+      "score": 0.06108809290590904
+    },
+    "n250_ep300_raw": {
+      "ckpt": "/truenas/datasets/permuter_group/ariGranevich/realness/data/rd_gencurve/dit/n250/ckpt/epoch_0300.pt",
+      "weights": "raw",
+      "stats": {
+        "speckle_db": 1.0117296949028969,
+        "frame_change_db": 0.8641593512147665,
+        "brightest_db": 58.57301652431488,
+        "off_label_peaks": 51.00390625,
+        "_median": 40.76045227050781
+      },
+      "relative_error": {
+        "speckle_db": 0.011630770810886325,
+        "frame_change_db": 0.10967729172019106,
+        "brightest_db": 0.05234785240851171,
+        "off_label_peaks": 0.032990506329113926
+      },
+      "score": 0.05166160531717576
+    }
+  },
+  "references": {
+    "p16_pre_ema": {
+      "ckpt": "checkpoints/carrada_pre_p16/epoch_0040.pt",
+      "weights": "ema",
+      "stats": {
+        "speckle_db": 1.7779386639595032,
+        "frame_change_db": 1.6978752501308918,
+        "brightest_db": 36.61764883995056,
+        "off_label_peaks": 68.625,
+        "_median": 8.80513858795166
+      },
+      "relative_error": {
+        "speckle_db": 0.7368867155884299,
+        "frame_change_db": 0.7492802558843188,
+        "brightest_db": 0.6431343077134577,
+        "off_label_peaks": 0.389873417721519
+      },
+      "score": 0.6297936742269313
+    },
+    "p16_pre_raw": {
+      "ckpt": "checkpoints/carrada_pre_p16/epoch_0040.pt",
+      "weights": "raw",
+      "stats": {
+        "speckle_db": 1.7506632469594479,
+        "frame_change_db": 1.6552833020687103,
+        "brightest_db": 37.01221537590027,
+        "off_label_peaks": 63.0859375,
+        "_median": 8.85087776184082
+      },
+      "relative_error": {
+        "speckle_db": 0.710241077912703,
+        "frame_change_db": 0.705398790624088,
+        "brightest_db": 0.663742667076837,
+        "off_label_peaks": 0.2776898734177215
+      },
+      "score": 0.5892681022578373
+    }
+  },
+  "real_select": {
+    "speckle_db": 1.0236353632062674,
+    "frame_change_db": 0.9706136249005795,
+    "brightest_db": 57.70774841308594,
+    "off_label_peaks": 49.375,
+    "_median": 40.78125
+  },
+  "real_gate": {
+    "speckle_db": 1.0282193273305893,
+    "frame_change_db": 0.9489988647401333,
+    "brightest_db": 57.63805389404297,
+    "off_label_peaks": 48.44921875,
+    "_median": 40.78125
+  },
+  "steps": 250,
+  "eta": 1.0,
+  "select_val_idx": [
+    0,
+    9,
+    19,
+    28,
+    38,
+    48,
+    57,
+    67,
+    76,
+    86,
+    96,
+    105,
+    115,
+    125,
+    134,
+    144,
+    153,
+    163,
+    173,
+    182,
+    192,
+    202,
+    211,
+    221,
+    230,
+    240,
+    250,
+    259,
+    269,
+    278,
+    288,
+    298
+  ],
+  "gate_val_idx": [
+    4,
+    14,
+    24,
+    33,
+    43,
+    52,
+    62,
+    72,
+    81,
+    91,
+    101,
+    110,
+    120,
+    129,
+    139,
+    149,
+    158,
+    168,
+    177,
+    187,
+    197,
+    206,
+    216,
+    226,
+    235,
+    245,
+    254,
+    264,
+    274,
+    283,
+    293,
+    303
+  ],
+  "peaks": {
+    "ddma_slot": null,
+    "peak_db": 5.0
+  },
+  "chosen": {
+    "key": "n250_ep275_raw",
+    "ckpt": "/truenas/datasets/permuter_group/ariGranevich/realness/data/rd_gencurve/dit/n250/ckpt/epoch_0275.pt",
+    "weights": "raw",
+    "steps": 250,
+    "eta": 1.0,
+    "select_score": 0.0410073551841393,
+    "gate_stats": {
+      "speckle_db": 1.0003167800605297,
+      "frame_change_db": 0.8911698181182146,
+      "brightest_db": 57.43222439289093,
+      "off_label_peaks": 48.703125,
+      "_median": 40.648101806640625
+    },
+    "gate_relative_error": {
+      "speckle_db": 0.027136765987951967,
+      "frame_change_db": 0.06093689757758999,
+      "brightest_db": 0.004311689704022033,
+      "off_label_peaks": 0.005240667580424091
+    },
+    "gate_score": 0.02440650521249702,
+    "accepted": true
+  }
+}
