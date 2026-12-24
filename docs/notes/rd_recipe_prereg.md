@@ -28,3 +28,14 @@ Synthetic-only scores are reported, not tested.
 
 **Caveat.** Real-25 holds one pedestrian and one cyclist track (8 objects each), so R1's ped/cyc distributions are
 narrow by construction.
+
+## Stage 1 result (2026-12-24; real val, final checkpoint; `python3 scripts/rd_recipe.py report` → `results/rd_recipe/report.json`)
+| arm | seed(s) | synthetic only | + real-25 fine-tune |
+|---|---|---|---|
+| b | 1 / 2 / 3 | 0.1785 / 0.1413 / 0.1753 | 0.2055 / 0.2121 / 0.2142 (mean **0.2106**) |
+| R1 fit | 1 | 0.1890 | **0.2259** |
+| R2 wide | 1 | 0.1813 | 0.1965 |
+| R3 close-slow cars | 1 | 0.1532 | 0.1877 |
+| R4 weak classes | 1 | 0.1390 | 0.1844 |
+
+No verdict yet (the rule needs 3-seed means). By seed 1, stage 2 = R1 (+0.015 over b's mean) and R2. b's fine-tuned seeds agree within 0.009.
