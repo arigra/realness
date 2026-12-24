@@ -112,9 +112,9 @@ trustworthy difference between 3-seed means is about **0.044** (pooled seed SD 0
 21. **2026-12-23, never edit a job script while its jobs are queued or running**: gs_sim50 crashed at its end because `rd_gencurve.sh` was edited mid-run. New stages get a new copy (`rd_gencurve2.sh`, `rd_recipe.sh`).
 22. **Standing**: `src/coherent_sim.py` and the rd_* set builders are frozen, because cached sets are keyed by their md5. Pre-registrations are committed before any number. One seed resolves only differences above 0.076; claims need 3-seed means.
 
-## Not committed (as of this index)
-Result files the rows above point to that are still untracked in git: `results/coherent_*`, `results/rd_swap/{val,runs}/`,
-`results/rd_realism/`, `results/rd_step5/runs/`, `results/rd_step7/` seeds 2–3, `results/rd_step8/`,
-`results/rd_gen/{val,runs}/gen_n*`, `results/rd_gen/val/gen_real_scenes_*_s2.json`, `results/rd_gencurve/realism_n*.json`,
-`scripts/rd_distill_phaseA.py`, `scripts/rd_realism_vs_truth.py`. Also uncommitted, and unrelated to these experiments:
-local edits to `benchmarks/` and `src/figures.py`.
+## Not committed (updated 2026-12-25)
+The result files and scripts listed here earlier were committed in a1b4c1f. The journal batch (docs/notes/journal_batch_prereg.md,
+aeace9a) adds results under `results/rd_gapladder/` and more seeds in the existing directories as its jobs finish; the
+paper pack (`scripts/journal_pack.py` → `results/paper/`) is rebuilt from whatever exists. Still uncommitted, and
+unrelated to these experiments: local edits to `benchmarks/` and `src/figures.py`, plus `notebooks/carrada_simulators.ipynb`,
+`src/sim_explain.py` and `tests/test_sim_explain.py`.
