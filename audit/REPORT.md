@@ -461,3 +461,113 @@ threshold (0.1). The AP uses Euclidean, same-class, one-to-one matching with no 
 
 The apparent "pedestrians are found but AP is low" discrepancy comes from class assignment, not from matching
 protocol: class-agnostic AP@4 of real_scene_patch is 0.580, the highest of the simulator-based sets on seed 1.
+
+---
+
+## Part 2. The shortcut experiment
+
+Scripts `a9_rescore.py`, `a18_shortcut_tables.py` → `audit/out/a18_shortcut_tables.json` (all per-seed matrices).
+GPU-bf16 detections, real val (835 pedestrians, 371 cyclists, 595 cars).
+
+### F2.1 CONFIRMED: the preliminary seed-1 numbers reproduce exactly
+
+With the repo's definition (thr 0.1, r 4, circular, any-class):
+- real_scene_simobj s1: **474** pedestrians found, **66** called cyclist (13.9%).
+- real_scene_patch s1: **300** found, **214** called cyclist (71.3%).
+- coherent s1: 314 found, 48 called cyclist (15.3%).
+
+Stored APs (independently reproduced):
+
+| | simobj s1 | patch s1 |
+|---|---|---|
+| Utility (primary) | 0.2455 | 0.1649 |
+| Pedestrian AP (mean of r 1/2/4) | 0.4466 | 0.1574 |
+| Cyclist AP | 0.1933 | 0.1625 |
+| Car AP | 0.0966 | 0.1747 |
+
+**The earlier comparison used the wrong control [contradicts earlier conclusion].** The step-6 prereg and the
+`shortcut_memorisation.md` note compare real_scene_patch with *coherent* ("found as often as coherent, 36% vs 38%").
+real_scene_patch uses real scenes, so the matched control is real_scene_simobj (same scenes, same objects, same
+pedestrian labels, same seeds). Coherent's own "15%" is also seed-specific: its 3 seeds give 15.6%, 5.8% and 9.3%;
+simobj gives 14.0%, 8.3%, 15.7%; the real-trained detector 18.1%, 15.1%, 15.3% (one-to-one counts, thr 0.1, r 4).
+
+### F2.2 CONFIRMED (seed 1 only): pedestrians are still detected but are called cyclist; the fixed threshold misleads on detectability
+
+Full confusion, one-to-one, class-agnostic matching, r = 4. Rows: real class. Columns: called pedestrian / cyclist /
+car / **missed**.
+
+**Fixed threshold 0.1, pedestrian row:**
+
+| Set | called ped / cyc / car / missed |
+|---|---|
+| simobj s1 | 395 / 65 / 4 / 371 |
+| patch s1 | 82 / 210 / 1 / **542** |
+| patch_all s1 | 435 / 22 / 1 / 377 |
+
+At this threshold patch seems to lose detections: 293 vs 464 found. But its scores are globally lower: the
+2,000th-best detection scores 0.002 for patch vs 0.012 for simobj.
+
+**Calibration-matched (each model's top 2,000 detections over val):**
+
+| Set | pedestrian row | cyclist row | car row |
+|---|---|---|---|
+| simobj s1 | 515 / 122 / 7 / 191 | 37 / 211 / 17 / 106 | 3 / 51 / 151 / 390 |
+| patch s1 | 138 / **486** / 13 / 198 | 11 / 248 / 16 / 96 | 2 / 21 / 200 / 372 |
+| patch_all s1 | 614 / 34 / 1 / 186 | 79 / 123 / 9 / 160 | 7 / 3 / 119 / 466 |
+| coherent s1 | 458 / 92 / 20 / 265 | 31 / 107 / 43 / 190 | 0 / 104 / 93 / 398 |
+
+- **At equal detection budget, patch finds as many pedestrians as simobj** (637 vs 644 of 835), but calls 486 of
+  them cyclist (76% conditional, 58% unconditional) vs 122 (19%).
+- Class-agnostic AP@4: patch 0.580 vs simobj 0.522 / 0.518 / 0.558 (s1/s2/s3).
+- The model's pedestrian channel is silent at real pedestrians: the median max pedestrian heat within 4 cells is
+  0.000 vs 0.094 for simobj. The cyclist channel fires instead (0.011).
+
+So the pedestrian AP collapse in real_scene_patch is a **classification failure, not a detectability loss**. This
+holds at thr 0.05/0.1/0.3, r 2/4 and K 1,000/2,000/4,000 (all in the JSON). The earlier fixed-threshold reading
+("found as often") reached the right conclusion, but on the wrong control and with an uncalibrated threshold.
+
+### F2.3 Alternative explanations
+
+| Alternative | Evidence | Verdict |
+|---|---|---|
+| Different class frequencies | identical objects and classes in simobj, patch and patch_all (Part 1) | excluded |
+| Different scene distributions | same real scenes and seeds (Part 1) | excluded |
+| Changed supervision | in patch, cars and cyclists get real donor boxes, while pedestrians keep simulator boxes (Doppler 12 wide, Gaussian radius 2). The pedestrian/cyclist distinction can be learnt from box geometry as well as from texture. | **not excluded**: label geometry is one of the domain cues |
+| Patch artefacts / SNR | pasted objects carry real contrast, simulated pedestrians simulated contrast; both differ by class in training | part of the shortcut (a domain cue), not an alternative to it |
+| Incorrect labels | pedestrian labels identical to simobj's (100%, Part 1); class ids correct (`rd_step6.PASTE = (2, 3)`) | excluded |
+| Class-dependent rendering artefacts | real_scene_patch_all (all classes real) removes the confusion: at thr 0.1, 22/458 (4.8%), 38/573 and 26/508 | consistent with the shortcut |
+| Seed noise | patch has **1 seed**; its 71% is far outside the seed ranges of simobj (8–16%) and patch_all (5–7%) | single-seed caveat stands |
+
+### F2.4 Verdict
+
+"Partial realism creates a classification shortcut" is **strongly suggested, not demonstrated**:
+- The intervention pattern fits it: simulated pedestrians with real cyclists and cars → pedestrians called cyclist;
+  all three classes real → the confusion disappears.
+- Detection is intact, so the effect is specifically class assignment.
+- But it rests on one seed of real_scene_patch (seeds 2–3 are queued in batch 2 B).
+- The cue the detector uses is not identified: texture/contrast and annotation geometry change together (F1.1).
+  To call it an *appearance* shortcut, retrain real_scene_patch with simulator boxes for the pasted classes (or with
+  real-convention boxes for pedestrians). This is the E1/E2 logic of Part 1 applied to step 6.
+
+**No-retraining evidence for F1.2 (label geometry).** The mean signed range offset of matched centres from the real
+box centre (r = 4, seed 1) is:
+- pedestrians: simobj +0.37 cells → patch_all 0.00
+- cars: simobj +0.65 → patch_all −0.38
+- cars, coherent: +0.47
+
+Detectors trained on simulator boxes put centres systematically off the real annotation convention; detectors
+trained on donor real boxes do not.
+
+### F2.5 Per recording (seed 1)
+
+| Val recording | simobj | patch |
+|---|---|---|
+| 09-16-13-06-41 | 0.098 | 0.218 |
+| 09-16-13-23-22 | 0.147 | 0.256 |
+| 02-28-12-17-57 | 0.352 | 0.227 |
+| 02-28-12-20-22 | 0.507 | 0.223 |
+| 02-28-13-07-38 | 0.282 | 0.253 |
+| 02-28-13-11-45 | 0.328 | 0.337 |
+
+The patch set is better on the two September recordings and much worse on two February ones. Effects are strongly
+recording dependent, so 6 val recordings give coarse resolution (see the recording-cluster bootstrap, F6.5).
