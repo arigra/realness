@@ -1,0 +1,533 @@
+{
+ "REAL_train": {
+  "pedestrian": {
+   "n": 944,
+   "ctr_minus_peak_r_mean": -0.04025423728813559,
+   "ctr_minus_peak_d_mean": 0.056673728813559324,
+   "abs_offset_median": 1.4142135623730951,
+   "abs_offset_mean": 1.6595492634421083,
+   "abs_offset_p90": 3.5355339059327378,
+   "pct_offset_le1": 35.80508474576271,
+   "ext_r_median": 5.0,
+   "ext_d_median": 6.0,
+   "ext_r_iqr": [
+    3.0,
+    7.0
+   ],
+   "ext_d_iqr": [
+    3.0,
+    8.0
+   ]
+  },
+  "cyclist": {
+   "n": 350,
+   "ctr_minus_peak_r_mean": 0.4185714285714286,
+   "ctr_minus_peak_d_mean": 0.10714285714285714,
+   "abs_offset_median": 1.5,
+   "abs_offset_mean": 2.1696175211521282,
+   "abs_offset_p90": 5.103899069282857,
+   "pct_offset_le1": 28.57142857142857,
+   "ext_r_median": 7.5,
+   "ext_d_median": 8.0,
+   "ext_r_iqr": [
+    5.0,
+    11.0
+   ],
+   "ext_d_iqr": [
+    4.0,
+    10.0
+   ]
+  },
+  "car": {
+   "n": 2079,
+   "ctr_minus_peak_r_mean": 4.367003367003367,
+   "ctr_minus_peak_d_mean": -0.17147667147667148,
+   "abs_offset_median": 4.242640687119285,
+   "abs_offset_mean": 5.186352338466104,
+   "abs_offset_p90": 10.052361676646523,
+   "pct_offset_le1": 14.045214045214044,
+   "ext_r_median": 16.0,
+   "ext_d_median": 9.0,
+   "ext_r_iqr": [
+    8.0,
+    24.0
+   ],
+   "ext_d_iqr": [
+    4.0,
+    16.0
+   ]
+  }
+ },
+ "REAL_val": {
+  "pedestrian": {
+   "n": 835,
+   "ctr_minus_peak_r_mean": -0.1664670658682635,
+   "ctr_minus_peak_d_mean": 0.06826347305389222,
+   "abs_offset_median": 1.118033988749895,
+   "abs_offset_mean": 1.4304408746301902,
+   "abs_offset_p90": 2.5495097567963922,
+   "pct_offset_le1": 37.604790419161674,
+   "ext_r_median": 5.0,
+   "ext_d_median": 5.0,
+   "ext_r_iqr": [
+    4.0,
+    7.0
+   ],
+   "ext_d_iqr": [
+    3.0,
+    8.0
+   ]
+  },
+  "cyclist": {
+   "n": 371,
+   "ctr_minus_peak_r_mean": 0.20619946091644206,
+   "ctr_minus_peak_d_mean": 0.12533692722371967,
+   "abs_offset_median": 1.4142135623730951,
+   "abs_offset_mean": 1.8270795734369507,
+   "abs_offset_p90": 3.605551275463989,
+   "pct_offset_le1": 32.075471698113205,
+   "ext_r_median": 7.0,
+   "ext_d_median": 8.0,
+   "ext_r_iqr": [
+    5.0,
+    9.0
+   ],
+   "ext_d_iqr": [
+    3.5,
+    14.0
+   ]
+  },
+  "car": {
+   "n": 595,
+   "ctr_minus_peak_r_mean": 3.942857142857143,
+   "ctr_minus_peak_d_mean": -0.1226890756302521,
+   "abs_offset_median": 3.8078865529319543,
+   "abs_offset_mean": 5.022048559340667,
+   "abs_offset_p90": 10.111874208078342,
+   "pct_offset_le1": 15.126050420168067,
+   "ext_r_median": 14.0,
+   "ext_d_median": 9.0,
+   "ext_r_iqr": [
+    8.0,
+    23.0
+   ],
+   "ext_d_iqr": [
+    3.0,
+    17.0
+   ]
+  }
+ },
+ "real_scene_simobj": {
+  "pedestrian": {
+   "n": 1009,
+   "ctr_minus_peak_r_mean": 0.0639246778989098,
+   "ctr_minus_peak_d_mean": 0.2423191278493558,
+   "abs_offset_median": 1.0,
+   "abs_offset_mean": 1.8450763647750459,
+   "abs_offset_p90": 4.6097722286464435,
+   "pct_offset_le1": 52.52725470763132,
+   "ext_r_median": 6.0,
+   "ext_d_median": 12.0,
+   "ext_r_iqr": [
+    5.0,
+    7.0
+   ],
+   "ext_d_iqr": [
+    6.0,
+    19.0
+   ]
+  },
+  "cyclist": {
+   "n": 878,
+   "ctr_minus_peak_r_mean": 0.030751708428246014,
+   "ctr_minus_peak_d_mean": -0.7989749430523918,
+   "abs_offset_median": 1.0,
+   "abs_offset_mean": 1.9306954496109814,
+   "abs_offset_p90": 6.282854026250615,
+   "pct_offset_le1": 56.15034168564921,
+   "ext_r_median": 7.0,
+   "ext_d_median": 12.0,
+   "ext_r_iqr": [
+    6.0,
+    9.0
+   ],
+   "ext_d_iqr": [
+    7.0,
+    19.0
+   ]
+  },
+  "car": {
+   "n": 1730,
+   "ctr_minus_peak_r_mean": 4.978612716763005,
+   "ctr_minus_peak_d_mean": -0.10982658959537572,
+   "abs_offset_median": 6.0,
+   "abs_offset_mean": 5.661927290551693,
+   "abs_offset_p90": 9.513148795220223,
+   "pct_offset_le1": 10.057803468208093,
+   "ext_r_median": 21.0,
+   "ext_d_median": 5.0,
+   "ext_r_iqr": [
+    16.0,
+    24.0
+   ],
+   "ext_d_iqr": [
+    4.0,
+    7.0
+   ]
+  }
+ },
+ "real_scene_patch": {
+  "pedestrian": {
+   "n": 1009,
+   "ctr_minus_peak_r_mean": 0.07086223984142716,
+   "ctr_minus_peak_d_mean": 0.20961347869177405,
+   "abs_offset_median": 1.0,
+   "abs_offset_mean": 1.8868898150343685,
+   "abs_offset_p90": 4.779618972381674,
+   "pct_offset_le1": 51.635282457879086,
+   "ext_r_median": 6.0,
+   "ext_d_median": 12.0,
+   "ext_r_iqr": [
+    5.0,
+    7.0
+   ],
+   "ext_d_iqr": [
+    6.0,
+    19.0
+   ]
+  },
+  "cyclist": {
+   "n": 878,
+   "ctr_minus_peak_r_mean": 0.19931662870159453,
+   "ctr_minus_peak_d_mean": -0.44419134396355353,
+   "abs_offset_median": 1.5811388300841898,
+   "abs_offset_mean": 2.576096958221146,
+   "abs_offset_p90": 6.336377033439413,
+   "pct_offset_le1": 28.018223234624145,
+   "ext_r_median": 7.0,
+   "ext_d_median": 7.0,
+   "ext_r_iqr": [
+    5.0,
+    11.0
+   ],
+   "ext_d_iqr": [
+    4.0,
+    13.0
+   ]
+  },
+  "car": {
+   "n": 1730,
+   "ctr_minus_peak_r_mean": 3.7858381502890173,
+   "ctr_minus_peak_d_mean": -0.0315028901734104,
+   "abs_offset_median": 4.031128874149275,
+   "abs_offset_mean": 4.879363472463794,
+   "abs_offset_p90": 9.5524865872714,
+   "pct_offset_le1": 13.930635838150291,
+   "ext_r_median": 16.0,
+   "ext_d_median": 9.0,
+   "ext_r_iqr": [
+    9.0,
+    23.0
+   ],
+   "ext_d_iqr": [
+    4.0,
+    15.0
+   ]
+  }
+ },
+ "real_scene_patch_all": {
+  "pedestrian": {
+   "n": 1009,
+   "ctr_minus_peak_r_mean": 0.08622398414271557,
+   "ctr_minus_peak_d_mean": -0.06640237859266601,
+   "abs_offset_median": 1.5811388300841898,
+   "abs_offset_mean": 2.0191849382393063,
+   "abs_offset_p90": 4.123105625617661,
+   "pct_offset_le1": 27.750247770069375,
+   "ext_r_median": 6.0,
+   "ext_d_median": 6.0,
+   "ext_r_iqr": [
+    4.0,
+    7.0
+   ],
+   "ext_d_iqr": [
+    4.0,
+    8.0
+   ]
+  },
+  "cyclist": {
+   "n": 878,
+   "ctr_minus_peak_r_mean": 0.23917995444191345,
+   "ctr_minus_peak_d_mean": -0.4214123006833713,
+   "abs_offset_median": 1.5811388300841898,
+   "abs_offset_mean": 2.556155049888342,
+   "abs_offset_p90": 6.282854026250615,
+   "pct_offset_le1": 28.246013667425967,
+   "ext_r_median": 7.0,
+   "ext_d_median": 7.0,
+   "ext_r_iqr": [
+    5.0,
+    11.0
+   ],
+   "ext_d_iqr": [
+    4.0,
+    13.0
+   ]
+  },
+  "car": {
+   "n": 1730,
+   "ctr_minus_peak_r_mean": 3.7789017341040463,
+   "ctr_minus_peak_d_mean": -0.0407514450867052,
+   "abs_offset_median": 4.031128874149275,
+   "abs_offset_mean": 4.882833220502345,
+   "abs_offset_p90": 9.5524865872714,
+   "pct_offset_le1": 13.930635838150291,
+   "ext_r_median": 16.0,
+   "ext_d_median": 9.0,
+   "ext_r_iqr": [
+    9.0,
+    23.0
+   ],
+   "ext_d_iqr": [
+    4.0,
+    15.0
+   ]
+  }
+ },
+ "real_bg_simobj": {
+  "pedestrian": {
+   "n": 1009,
+   "ctr_minus_peak_r_mean": -0.04112983151635283,
+   "ctr_minus_peak_d_mean": 0.1174430128840436,
+   "abs_offset_median": 0.7071067811865476,
+   "abs_offset_mean": 1.5034212959188034,
+   "abs_offset_p90": 4.544108500984259,
+   "pct_offset_le1": 68.38453914767096,
+   "ext_r_median": 6.0,
+   "ext_d_median": 12.0,
+   "ext_r_iqr": [
+    5.0,
+    7.0
+   ],
+   "ext_d_iqr": [
+    6.0,
+    19.0
+   ]
+  },
+  "cyclist": {
+   "n": 878,
+   "ctr_minus_peak_r_mean": -0.0056947608200455585,
+   "ctr_minus_peak_d_mean": -0.2978359908883827,
+   "abs_offset_median": 0.7071067811865476,
+   "abs_offset_mean": 1.3066974654443044,
+   "abs_offset_p90": 2.5,
+   "pct_offset_le1": 61.84510250569476,
+   "ext_r_median": 7.0,
+   "ext_d_median": 12.0,
+   "ext_r_iqr": [
+    6.0,
+    9.0
+   ],
+   "ext_d_iqr": [
+    7.0,
+    19.0
+   ]
+  },
+  "car": {
+   "n": 1730,
+   "ctr_minus_peak_r_mean": 5.082080924855491,
+   "ctr_minus_peak_d_mean": -0.09479768786127167,
+   "abs_offset_median": 6.020797289396148,
+   "abs_offset_mean": 5.682634515802567,
+   "abs_offset_p90": 9.513148795220223,
+   "pct_offset_le1": 10.46242774566474,
+   "ext_r_median": 21.0,
+   "ext_d_median": 5.0,
+   "ext_r_iqr": [
+    16.0,
+    24.0
+   ],
+   "ext_d_iqr": [
+    4.0,
+    7.0
+   ]
+  }
+ },
+ "real_bg_patch_all": {
+  "pedestrian": {
+   "n": 1009,
+   "ctr_minus_peak_r_mean": -0.022794846382556987,
+   "ctr_minus_peak_d_mean": -0.019821605550049554,
+   "abs_offset_median": 1.4142135623730951,
+   "abs_offset_mean": 1.61226631008626,
+   "abs_offset_p90": 3.3541019662496847,
+   "pct_offset_le1": 33.30029732408325,
+   "ext_r_median": 6.0,
+   "ext_d_median": 6.0,
+   "ext_r_iqr": [
+    4.0,
+    7.0
+   ],
+   "ext_d_iqr": [
+    4.0,
+    8.0
+   ]
+  },
+  "cyclist": {
+   "n": 878,
+   "ctr_minus_peak_r_mean": 0.2847380410022779,
+   "ctr_minus_peak_d_mean": -0.09567198177676538,
+   "abs_offset_median": 1.5,
+   "abs_offset_mean": 2.1525310144343917,
+   "abs_offset_p90": 4.332042097361023,
+   "pct_offset_le1": 31.548974943052393,
+   "ext_r_median": 7.0,
+   "ext_d_median": 7.0,
+   "ext_r_iqr": [
+    5.0,
+    11.0
+   ],
+   "ext_d_iqr": [
+    4.0,
+    13.0
+   ]
+  },
+  "car": {
+   "n": 1730,
+   "ctr_minus_peak_r_mean": 3.9783236994219653,
+   "ctr_minus_peak_d_mean": 0.10317919075144509,
+   "abs_offset_median": 4.0,
+   "abs_offset_mean": 4.764168575028241,
+   "abs_offset_p90": 9.403415700675698,
+   "pct_offset_le1": 14.16184971098266,
+   "ext_r_median": 16.0,
+   "ext_d_median": 9.0,
+   "ext_r_iqr": [
+    9.0,
+    23.0
+   ],
+   "ext_d_iqr": [
+    4.0,
+    15.0
+   ]
+  }
+ },
+ "real_patch_shuffled": {
+  "pedestrian": {
+   "n": 1009,
+   "ctr_minus_peak_r_mean": -0.023785926660059464,
+   "ctr_minus_peak_d_mean": -0.13577799801783944,
+   "abs_offset_median": 1.5,
+   "abs_offset_mean": 1.7857778897734602,
+   "abs_offset_p90": 3.605551275463989,
+   "pct_offset_le1": 29.038652130822594,
+   "ext_r_median": 5.0,
+   "ext_d_median": 6.0,
+   "ext_r_iqr": [
+    4.0,
+    7.0
+   ],
+   "ext_d_iqr": [
+    4.0,
+    8.0
+   ]
+  },
+  "cyclist": {
+   "n": 878,
+   "ctr_minus_peak_r_mean": 0.2875854214123007,
+   "ctr_minus_peak_d_mean": -0.24715261958997722,
+   "abs_offset_median": 1.4142135623730951,
+   "abs_offset_mean": 2.0155854178326758,
+   "abs_offset_p90": 4.301162633521313,
+   "pct_offset_le1": 32.23234624145786,
+   "ext_r_median": 7.0,
+   "ext_d_median": 7.0,
+   "ext_r_iqr": [
+    5.0,
+    10.0
+   ],
+   "ext_d_iqr": [
+    4.0,
+    11.0
+   ]
+  },
+  "car": {
+   "n": 1730,
+   "ctr_minus_peak_r_mean": 3.882947976878613,
+   "ctr_minus_peak_d_mean": 0.08901734104046242,
+   "abs_offset_median": 4.0,
+   "abs_offset_mean": 4.814201098363195,
+   "abs_offset_p90": 9.513148795220223,
+   "pct_offset_le1": 15.606936416184972,
+   "ext_r_median": 15.0,
+   "ext_d_median": 9.0,
+   "ext_r_iqr": [
+    8.0,
+    24.0
+   ],
+   "ext_d_iqr": [
+    5.0,
+    15.0
+   ]
+  }
+ },
+ "coherent": {
+  "pedestrian": {
+   "n": 1249,
+   "ctr_minus_peak_r_mean": 0.051240992794235385,
+   "ctr_minus_peak_d_mean": -0.12449959967974379,
+   "abs_offset_median": 0.7071067811865476,
+   "abs_offset_mean": 1.4626420590586198,
+   "abs_offset_p90": 4.0,
+   "pct_offset_le1": 64.21136909527621,
+   "ext_r_median": 5.0,
+   "ext_d_median": 6.0,
+   "ext_r_iqr": [
+    3.0,
+    7.0
+   ],
+   "ext_d_iqr": [
+    3.0,
+    17.0
+   ]
+  },
+  "cyclist": {
+   "n": 829,
+   "ctr_minus_peak_r_mean": 0.18094089264173704,
+   "ctr_minus_peak_d_mean": -0.2913148371531966,
+   "abs_offset_median": 1.0,
+   "abs_offset_mean": 2.5784465278806175,
+   "abs_offset_p90": 10.130709923667741,
+   "pct_offset_le1": 56.694813027744274,
+   "ext_r_median": 7.0,
+   "ext_d_median": 10.0,
+   "ext_r_iqr": [
+    5.0,
+    12.0
+   ],
+   "ext_d_iqr": [
+    3.0,
+    26.0
+   ]
+  },
+  "car": {
+   "n": 1906,
+   "ctr_minus_peak_r_mean": 5.748688352570829,
+   "ctr_minus_peak_d_mean": -0.06584470094438614,
+   "abs_offset_median": 7.516648189186454,
+   "abs_offset_mean": 6.201712567111638,
+   "abs_offset_p90": 10.0,
+   "pct_offset_le1": 13.064008394543547,
+   "ext_r_median": 22.0,
+   "ext_d_median": 4.0,
+   "ext_r_iqr": [
+    13.0,
+    23.0
+   ],
+   "ext_d_iqr": [
+    3.0,
+    6.0
+   ]
+  }
+ }
+}

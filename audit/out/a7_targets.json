@@ -1,0 +1,184 @@
+{
+ "REAL_val": {
+  "pedestrian": {
+   "n": 835,
+   "gauss_radius_median": 1.0,
+   "gauss_radius_mean": 0.9305389221556887,
+   "pct_radius0": 28.502994011976046,
+   "pct_halfcell_offset_r": 43.35329341317365,
+   "pct_halfcell_offset_d": 49.34131736526946
+  },
+  "cyclist": {
+   "n": 371,
+   "gauss_radius_median": 1.0,
+   "gauss_radius_mean": 1.54177897574124,
+   "pct_radius0": 21.563342318059302,
+   "pct_halfcell_offset_r": 48.24797843665768,
+   "pct_halfcell_offset_d": 50.943396226415096
+  },
+  "car": {
+   "n": 595,
+   "gauss_radius_median": 2.0,
+   "gauss_radius_mean": 2.9126050420168066,
+   "pct_radius0": 11.596638655462185,
+   "pct_halfcell_offset_r": 49.07563025210084,
+   "pct_halfcell_offset_d": 46.38655462184874
+  }
+ },
+ "REAL_train": {
+  "pedestrian": {
+   "n": 1446,
+   "gauss_radius_median": 1.0,
+   "gauss_radius_mean": 0.9467496542185339,
+   "pct_radius0": 30.013831258644537,
+   "pct_halfcell_offset_r": 46.058091286307054,
+   "pct_halfcell_offset_d": 47.5103734439834
+  },
+  "cyclist": {
+   "n": 1240,
+   "gauss_radius_median": 1.0,
+   "gauss_radius_mean": 1.395967741935484,
+   "pct_radius0": 23.06451612903226,
+   "pct_halfcell_offset_r": 47.17741935483871,
+   "pct_halfcell_offset_d": 45.0
+  },
+  "car": {
+   "n": 2632,
+   "gauss_radius_median": 3.0,
+   "gauss_radius_mean": 2.9327507598784193,
+   "pct_radius0": 11.094224924012158,
+   "pct_halfcell_offset_r": 48.40425531914894,
+   "pct_halfcell_offset_d": 51.97568389057751
+  }
+ },
+ "real_scene_simobj": {
+  "pedestrian": {
+   "n": 1292,
+   "gauss_radius_median": 2.0,
+   "gauss_radius_mean": 1.5309597523219813,
+   "pct_radius0": 13.46749226006192,
+   "pct_halfcell_offset_r": 39.93808049535604,
+   "pct_halfcell_offset_d": 44.58204334365325
+  },
+  "cyclist": {
+   "n": 1142,
+   "gauss_radius_median": 2.0,
+   "gauss_radius_mean": 1.978984238178634,
+   "pct_radius0": 6.3922942206655,
+   "pct_halfcell_offset_r": 43.6077057793345,
+   "pct_halfcell_offset_d": 45.27145359019264
+  },
+  "car": {
+   "n": 2240,
+   "gauss_radius_median": 2.0,
+   "gauss_radius_mean": 1.9674107142857142,
+   "pct_radius0": 6.919642857142858,
+   "pct_halfcell_offset_r": 49.50892857142858,
+   "pct_halfcell_offset_d": 45.75892857142857
+  }
+ },
+ "real_scene_patch": {
+  "pedestrian": {
+   "n": 1292,
+   "gauss_radius_median": 2.0,
+   "gauss_radius_mean": 1.5309597523219813,
+   "pct_radius0": 13.46749226006192,
+   "pct_halfcell_offset_r": 39.93808049535604,
+   "pct_halfcell_offset_d": 44.58204334365325
+  },
+  "cyclist": {
+   "n": 1142,
+   "gauss_radius_median": 1.0,
+   "gauss_radius_mean": 1.5998248686514887,
+   "pct_radius0": 22.066549912434326,
+   "pct_halfcell_offset_r": 48.42381786339755,
+   "pct_halfcell_offset_d": 41.85639229422067
+  },
+  "car": {
+   "n": 2240,
+   "gauss_radius_median": 2.0,
+   "gauss_radius_mean": 2.8861607142857144,
+   "pct_radius0": 7.5892857142857135,
+   "pct_halfcell_offset_r": 48.125,
+   "pct_halfcell_offset_d": 52.1875
+  }
+ },
+ "real_scene_patch_all": {
+  "pedestrian": {
+   "n": 1292,
+   "gauss_radius_median": 1.0,
+   "gauss_radius_mean": 1.056501547987616,
+   "pct_radius0": 22.755417956656345,
+   "pct_halfcell_offset_r": 49.84520123839009,
+   "pct_halfcell_offset_d": 46.749226006191954
+  },
+  "cyclist": {
+   "n": 1142,
+   "gauss_radius_median": 1.0,
+   "gauss_radius_mean": 1.5998248686514887,
+   "pct_radius0": 22.066549912434326,
+   "pct_halfcell_offset_r": 48.42381786339755,
+   "pct_halfcell_offset_d": 41.85639229422067
+  },
+  "car": {
+   "n": 2240,
+   "gauss_radius_median": 2.0,
+   "gauss_radius_mean": 2.8861607142857144,
+   "pct_radius0": 7.5892857142857135,
+   "pct_halfcell_offset_r": 48.125,
+   "pct_halfcell_offset_d": 52.1875
+  }
+ },
+ "real_patch_shuffled": {
+  "pedestrian": {
+   "n": 1292,
+   "gauss_radius_median": 1.0,
+   "gauss_radius_mean": 1.0472136222910218,
+   "pct_radius0": 23.374613003095977,
+   "pct_halfcell_offset_r": 49.690402476780186,
+   "pct_halfcell_offset_d": 46.51702786377709
+  },
+  "cyclist": {
+   "n": 1142,
+   "gauss_radius_median": 1.0,
+   "gauss_radius_mean": 1.564798598949212,
+   "pct_radius0": 22.59194395796848,
+   "pct_halfcell_offset_r": 48.51138353765324,
+   "pct_halfcell_offset_d": 41.76882661996497
+  },
+  "car": {
+   "n": 2240,
+   "gauss_radius_median": 2.0,
+   "gauss_radius_mean": 2.79375,
+   "pct_radius0": 7.142857142857142,
+   "pct_halfcell_offset_r": 48.70535714285714,
+   "pct_halfcell_offset_d": 52.27678571428571
+  }
+ },
+ "coherent": {
+  "pedestrian": {
+   "n": 1726,
+   "gauss_radius_median": 1.0,
+   "gauss_radius_mean": 1.208574739281576,
+   "pct_radius0": 24.33371958285052,
+   "pct_halfcell_offset_r": 40.78794901506373,
+   "pct_halfcell_offset_d": 35.747392815758985
+  },
+  "cyclist": {
+   "n": 1145,
+   "gauss_radius_median": 2.0,
+   "gauss_radius_mean": 2.08471615720524,
+   "pct_radius0": 22.270742358078603,
+   "pct_halfcell_offset_r": 49.6943231441048,
+   "pct_halfcell_offset_d": 33.18777292576419
+  },
+  "car": {
+   "n": 2457,
+   "gauss_radius_median": 1.0,
+   "gauss_radius_mean": 1.5323565323565325,
+   "pct_radius0": 11.355311355311356,
+   "pct_halfcell_offset_r": 45.01424501424501,
+   "pct_halfcell_offset_d": 25.55962555962556
+  }
+ }
+}

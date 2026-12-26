@@ -1,0 +1,154 @@
+# Independent audit: "Realism Is Not Utility" (CARRADA RD study)
+
+Branch `audit`, forked from `benchmarks` @ 82da40a (2026-12-26). The auditor is the same agent (Claude) that wrote much of
+the pipeline in earlier sessions, so **every conclusion in that agent's earlier notes is treated as an unverified
+claim**; where this audit contradicts one, it says so (tag **[contradicts earlier conclusion]**).
+
+Rules followed: no existing code, data, result or manuscript file modified; CPU-only analysis (a GPU inference
+started before the CPU-only instruction was stopped after 7 checkpoints and its outputs deleted; everything is
+recomputed on CPU); no training, no dataset regeneration, test split never read; no job touched.
+The 24 Dec manuscript is **not in the repository or home directory**, so manuscript claims are checked as quoted in
+the audit brief and against `results/paper/captions.md` and `docs/notes/*`.
+
+Scripts: `audit/scripts/` (run with `/truenas/home/arigra/.venv/bin/python audit/scripts/<name>.py` from the repo
+root). Outputs: `audit/out/`, figures `audit/figs/`.
+
+Severity: CRITICAL (changes a headline conclusion), HIGH (changes a secondary conclusion or its strength), MEDIUM
+(must be disclosed or fixed in text), LOW (cosmetic or harmless).
+
+---
+
+## Part 1. Bounding boxes and supervision
+
+### F1.1 CRITICAL, CONFIRMED: introducing real patches changes the detector's supervision, not only the appearance
+
+- **Files:** `src/rd_step5.py:205-226` (`_window`: per real frame, peak = argmax inside the real box; stores
+  `box = (r1 - peak_r, d1 - peak_d, r2 - peak_r, d2 - peak_d)`), and `src/rd_step5.py:250-258`,
+  `src/rd_step6.py:117-128`, `src/rd_step7.py:107-118`, `src/rd_gapladder.py:75-83` (each pasted object: `r0, d0 =
+  round(sim label)`, `lab["box"] = donor box offsets + (r0, d0)`). The detector's targets come only from these boxes
+  (`src/rd_detector.py:108-131`: centre = box centre, extent = box size, Gaussian radius from the box size).
+- **Experiments:** step 5 (real_car_patch, real_cyc_patch), step 6 (real_scene_patch), step 7
+  (real_scene_patch_all), gap ladder (real_bg_patch_all, real_patch_shuffled). Sets built 2026-12-11 → 2026-12-25.
+- **Mechanism:** the donor's real patch is pasted with its **peak cell** on the rounded simulated label cell, and the
+  object's box is replaced by the donor's **real annotated box, translated with the peak**. The physical position
+  (where the signal peak sits) is the same as in the simulator-object set, but the supervised centre becomes
+  label cell + (donor box centre − donor peak), and the box size becomes the donor's. This is stated in the
+  `rd_step5.py` docstring ("The box is the real box, translated with the peak") but contradicts the claim that the
+  mixed sets "share identical object positions and differ only in the introduced factor" **with respect to
+  supervision**.
+- **Verification:** `audit/scripts/a1_box_compare.py [train|val]` reads the cached `train.npz`/`val.npz` of all six
+  sets directly (numpy only) and compares sample by sample, object by object. Output: `audit/out/a1_box_compare_*.json`.
+- **Evidence (TRAIN, 8,016 samples; object count and class sequence identical in 8,016/8,016 samples for every pair):**
+
+| Pair | Class (n) | identical box | identical centre | centre shift mean / median / SD / p95 / max (cells) | > 1 / > 2 / > 4 cells | Δ median extent (range × Doppler) |
+|---|---|---|---|---|---|---|
+| simobj → patch_all | pedestrian (1292) | 0.3% | 3.1% | 1.76 / 1.50 / 1.26 / 4.26 / 9.8 | 70% / 30% / 7% | 6×12 → 6×6 |
+| simobj → patch_all | cyclist (1142) | 0.3% | 2.6% | 2.06 / 1.58 / 1.69 / 5.59 / 14.6 | 73% / 38% / 11% | 7×12 → 7×7 |
+| simobj → patch_all | car (2240) | 0.0% | 1.1% | 3.81 / 3.50 / 2.45 / 8.50 / 16.6 | 89% / 74% / 41% | 21×6 → 16×9 |
+| simobj → patch (step 6) | pedestrian | 100% | 100% | 0 | 0 | unchanged (not pasted) |
+| simobj → patch (step 6) | cyclist, car | as the rows above | | | | |
+| patch_all → shuffled | pedestrian | 1.6% | 3.1% | 2.21 / 1.80 / 1.49 / 5.12 / 9.6 | 79% / 47% / 12% | 6×6 → 5×6 |
+| patch_all → shuffled | cyclist | 2.2% | 2.8% | 2.88 / 2.24 / 2.22 / 7.52 / 15.7 | 83% / 57% / 23% | 7×7 → 7×7 |
+| patch_all → shuffled | car | 1.0% | 1.4% | 5.10 / 4.72 / 3.13 / 10.51 / 18.6 | 93% / 82% / 58% | 16×9 → 15×9 |
+| simobj → bg_simobj | all | **100%** | 100% | 0 | 0 | none |
+| patch_all → bg_patch_all | all | **100%** | 100% | 0 | 0 | none |
+
+  The synthetic val split gives the same picture (`a1_box_compare_val.json`: simobj → patch_all car mean shift 3.63,
+  43% > 4 cells; patch_all → shuffled car 6.05).
+- **The direction of the change is toward the real labelling convention**, which is what real-val centre AP scores
+  (`audit/scripts/a2_peak_vs_box.py`, first 3,000 object-bearing samples per set; `a7_targets.py`):
+
+| Train boxes | ped extent (r×d) | cyc extent | car extent | car (box centre − peak) range | ped Gaussian radius (median / mean) |
+|---|---|---|---|---|---|
+| REAL val | 5×5 | 7×8 | 14×9 | +3.94 | 1 / 0.93 |
+| REAL train | 5×6 | 8×8 | 16×9 | +4.37 | 1 / 0.95 |
+| real_scene_simobj | 6×**12** | 7×**12** | **21×5** | +4.98 | **2 / 1.53** |
+| real_scene_patch_all | 6×6 | 7×7 | 16×9 | +3.78 | 1 / 1.06 |
+| coherent | 5×6 | 7×10 | 22×4 | +5.75 | 1 / 1.21 |
+
+  So the patch sets inherit the real annotators' box sizes and box-centre-to-peak offsets (and hence real-like
+  heatmap Gaussian radii, extent targets and sub-cell offsets); the simulator-object sets use the simulator's
+  spread boxes (`src/rd_synth.py:66-76`, every cell above the noise including window leakage), which are twice as
+  wide in Doppler for pedestrians and cyclists and longer/narrower for cars.
+- **Heatmap target / radius / offset / extent / masks:** all are deterministic functions of the box
+  (`src/rd_detector.py:108-131`); the audit's own re-derivation of the CenterNet radius reproduces the original
+  bit for bit on 1,000 random boxes (`a7_targets.py`). Loss masks: there are none besides padding (`cls = -1`), and
+  object counts are identical, so masks are identical across sets. Every other target changes with the box.
+- **Affected claims:** "mixed datasets share identical object positions and differ only in the introduced factor";
+  "real object signals improve utility" (magnitude); "the improvement 0.228 → 0.326 is attributable to object
+  appearance"; "real signals must match their positions"; the shortcut reading (Part 2).
+- **Results still valid?** The stored scores are correct for what was trained; their **interpretation** is
+  confounded. Every "patch" contrast measures appearance + annotation geometry together.
+- **Retraining needed?** Yes, to attribute the effect (see the minimum experiments below).
+- **Minimum correction:** state in the manuscript that pasted objects carry their donor's real box; withdraw
+  "differ only in the introduced factor" for every patch contrast; run E1/E2 below.
+
+### F1.2 HIGH, CONFIRMED: the pedestrian part of the 0.228 → 0.326 gain is localisation only
+
+`audit/scripts/a3_per_radius.py` (stored val JSONs, 3-seed means; recomputed primary = stored primary to 1e-9):
+
+| | ped AP@1 / @2 / @4 | cyc AP@1 / @2 / @4 | car AP@1 / @2 / @4 |
+|---|---|---|---|
+| real_scene_simobj | 0.143 / 0.472 / 0.666 | 0.053 / 0.194 / 0.255 | 0.014 / 0.068 / 0.184 |
+| real_scene_patch_all | 0.248 / 0.566 / 0.679 | 0.127 / 0.326 / 0.405 | 0.053 / 0.191 / 0.341 |
+| Δ | +0.105 / +0.094 / **+0.013** | +0.074 / +0.132 / +0.150 | +0.039 / +0.123 / +0.157 |
+
+The pedestrian gain (≈ 0.024 of the 0.098 primary gain) vanishes at radius 4: pedestrians were already *found*,
+only their centres moved toward where real annotators put them. This is the signature of the box-convention
+change in F1.1, not of better detection. Cyclist and car gains persist at radius 4 (+0.15 each), so a real
+detection/classification benefit is plausible for those classes, but still confounded by the box change (car
+real-convention offset vs simulator +4.98 cells is about 1 cell; radius 4 is much less sensitive to it).
+
+### F1.3 HIGH, CONFIRMED: the shuffled-patch control changes supervision together with placement
+
+`real_patch_shuffled` permutes donors within class across all objects and re-anchors the donor box at the new
+position (`src/rd_gapladder.py:107-117`, `_place`). Box and signal stay consistent with each other, but (i) 98-99%
+of boxes change (table above), and (ii) the real relation between car range and box range-extent disappears:
+corr(range centre, range extent) for cars = −0.52 real train, −0.57 patch_all, **0.00 shuffled**. Doppler-edge
+clipped boxes rise from 1.16% to 1.54%; range-edge boxes from 0.30% to 1.31%. So "matched vs shuffled" measures
+position-appropriate appearance **and** position-appropriate box statistics together.
+
+### F1.4 Background swaps are clean (CONFIRMED)
+
+simobj ↔ bg_simobj and patch_all ↔ bg_patch_all: 100% identical boxes, classes and counts. The "background" rung
+of the ladder changes only the background, as claimed.
+
+### F1.5 Sequence 00005, frame 04 (the Figure 6 example), CONFIRMED same scene
+
+`audit/scripts/a6_example_00005.py` → `audit/figs/a6_00005_04_{train,val}.png`, `audit/out/a6_example_00005.json`.
+In the synthetic **val** split, key `…/00005/04`: the pedestrian box is `[40,24,47,42]` (centre 43.5, 33.0) in
+real_scene_simobj and `[43,34,51,41]` (centre 47.0, 37.5) in real_scene_patch_all: a centre shift of
+√(3.5² + 4.5²) = **5.70 cells**, matching the reviewer's reading. The car is the same object in both
+(simobj `[101,11,123,16]`, patch_all `[104,10,126,17]`). The **signal peak inside the pedestrian box is the same
+cell (43, 34) in both sets**: same scene, same physical position. The 5.7 cells are entirely the donor's annotated
+box, whose peak sits at its corner. In the train split, 00005/04 contains one car (simobj centre 115.0, 24.5 →
+patch_all 119.0, 24.0).
+
+### F1.6 MEDIUM, CONFIRMED: Doppler edge handling of pasted objects
+
+Pastes are circular in Doppler (`rd_step5.py:271`, `% D`) but boxes are clipped (`np.clip(d0 + bd, 0, D-1)`). Boxes
+touching a Doppler edge: real train 0.51%, simobj 0.34%, patch_all 1.16%, shuffled 1.54%. Small, but near the edges
+a pasted signal can wrap while its box is clipped, giving a box that does not cover the signal.
+
+### Part 1 verdict on the four conclusions
+
+| Conclusion | Verdict |
+|---|---|
+| Real object signals improve utility | **Suggestive, confounded.** Direction plausible for cyclist/car (gain at radius 4), but every patch set also adopts the real annotation geometry that the val metric scores. |
+| Real signals must match their positions | **Unsupported as stated.** Shuffling also changes box statistics (F1.3), and the contrast is not statistically established (Part 6). |
+| 0.228 → 0.326 is attributable to object appearance | **Not established.** About a quarter of it (pedestrians) is pure localisation and matches the label change; the rest is appearance + labels jointly. |
+| Partial realism creates a classification shortcut | See Part 2. |
+
+### Minimum controlled experiments (Part 1)
+
+Each is 3 seeds × 50k steps of the existing recipe, about the cost of one existing gap-ladder arm.
+1. **E1, labels only:** real_scene_simobj maps (simulator objects) with each object's box replaced by the box the
+   matched donor would have given in patch_all. This isolates the label convention.
+2. **E2, appearance only:** real_scene_patch_all maps (real patches) with the simulator's own boxes kept. This
+   isolates appearance with the simulator's label convention.
+3. **Optional E3:** shuffled patches with boxes re-derived to keep the range–extent relation (for example, the
+   matched donor's box), so that "position match" is tested with fixed supervision.
+
+E1 vs simobj and E2 vs patch_all give the 2×2 (appearance × label geometry) and its interaction. E1/E2 need only a
+labels rewrite of the cached npz plus a CPU repaste, not new simulation.
+A no-training diagnostic follows in Part 2: the systematic centre offset of each trained detector on real val.
