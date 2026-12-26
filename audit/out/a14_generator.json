@@ -1,0 +1,483 @@
+{
+ "offbox_threshold_norm": 0.4211849272251129,
+ "gen_real_scenes": {
+  "samples": 500,
+  "objects": 603,
+  "pedestrian": {
+   "n": 160,
+   "contrast_db_median_gen_real": [
+    24.057560920715332,
+    22.752458572387695
+   ],
+   "missing_rate_gen": 0.18125,
+   "missing_rate_real_by_construction": 0.05,
+   "missing_rate_gen_lt_3db": 0.0,
+   "missing_rate_real_lt_3db": 0.0,
+   "peak_displacement_gen_vs_real_median": 1.4142135623730951,
+   "pct_disp_gt4": 0.10625,
+   "spread_d_median_gen_real": [
+    2.0,
+    2.0
+   ],
+   "spread_r_median_gen_real": [
+    4.0,
+    3.0
+   ],
+   "off_r_mean_gen_real": [
+    0.009375,
+    0.146875
+   ],
+   "jump_median_gen_real": [
+    1.0,
+    1.0
+   ]
+  },
+  "cyclist": {
+   "n": 123,
+   "contrast_db_median_gen_real": [
+    25.614736557006836,
+    23.482263565063477
+   ],
+   "missing_rate_gen": 0.17073170731707318,
+   "missing_rate_real_by_construction": 0.05,
+   "missing_rate_gen_lt_3db": 0.0,
+   "missing_rate_real_lt_3db": 0.0,
+   "peak_displacement_gen_vs_real_median": 1.4142135623730951,
+   "pct_disp_gt4": 0.2032520325203252,
+   "spread_d_median_gen_real": [
+    2.0,
+    2.0
+   ],
+   "spread_r_median_gen_real": [
+    4.0,
+    3.0
+   ],
+   "off_r_mean_gen_real": [
+    -0.34552845528455284,
+    -0.15040650406504066
+   ],
+   "jump_median_gen_real": [
+    2.0,
+    1.0
+   ]
+  },
+  "car": {
+   "n": 320,
+   "contrast_db_median_gen_real": [
+    24.80789852142334,
+    33.00705146789551
+   ],
+   "missing_rate_gen": 0.33125,
+   "missing_rate_real_by_construction": 0.05,
+   "missing_rate_gen_lt_3db": 0.003125,
+   "missing_rate_real_lt_3db": 0.0,
+   "peak_displacement_gen_vs_real_median": 3.1622776601683795,
+   "pct_disp_gt4": 0.425,
+   "spread_d_median_gen_real": [
+    2.0,
+    1.0
+   ],
+   "spread_r_median_gen_real": [
+    3.0,
+    3.0
+   ],
+   "off_r_mean_gen_real": [
+    -1.928125,
+    -4.046875
+   ],
+   "jump_median_gen_real": [
+    3.0,
+    2.23606797749979
+   ]
+  },
+  "offbox_peaks_per_frame_gen_real": [
+   1.784,
+   3.436
+  ],
+  "map_corr_gen_vs_source_median": 0.7394818172531747
+ },
+ "gen_n25": {
+  "samples": 500,
+  "objects": 541,
+  "pedestrian": {
+   "n": 74,
+   "contrast_db_median_gen_real": [
+    27.63438892364502,
+    15.819908142089844
+   ],
+   "missing_rate_gen": 0.013513513513513514,
+   "missing_rate_real_by_construction": 0.05,
+   "missing_rate_gen_lt_3db": 0.0,
+   "missing_rate_real_lt_3db": 0.0,
+   "peak_displacement_gen_vs_real_median": 1.0,
+   "pct_disp_gt4": 0.013513513513513514,
+   "spread_d_median_gen_real": [
+    1.5,
+    3.0
+   ],
+   "spread_r_median_gen_real": [
+    2.0,
+    3.0
+   ],
+   "off_r_mean_gen_real": [
+    0.28378378378378377,
+    0.44594594594594594
+   ],
+   "jump_median_gen_real": [
+    1.0,
+    1.0
+   ]
+  },
+  "cyclist": {
+   "n": 81,
+   "contrast_db_median_gen_real": [
+    33.72941970825195,
+    23.694072723388672
+   ],
+   "missing_rate_gen": 0.037037037037037035,
+   "missing_rate_real_by_construction": 0.05,
+   "missing_rate_gen_lt_3db": 0.0,
+   "missing_rate_real_lt_3db": 0.0,
+   "peak_displacement_gen_vs_real_median": 3.1622776601683795,
+   "pct_disp_gt4": 0.41975308641975306,
+   "spread_d_median_gen_real": [
+    1.0,
+    2.0
+   ],
+   "spread_r_median_gen_real": [
+    2.0,
+    5.0
+   ],
+   "off_r_mean_gen_real": [
+    -0.36419753086419754,
+    0.8703703703703703
+   ],
+   "jump_median_gen_real": [
+    2.0,
+    1.0
+   ]
+  },
+  "car": {
+   "n": 386,
+   "contrast_db_median_gen_real": [
+    33.031925201416016,
+    32.53694152832031
+   ],
+   "missing_rate_gen": 0.27202072538860106,
+   "missing_rate_real_by_construction": 0.05,
+   "missing_rate_gen_lt_3db": 0.0,
+   "missing_rate_real_lt_3db": 0.0,
+   "peak_displacement_gen_vs_real_median": 5.0,
+   "pct_disp_gt4": 0.5518134715025906,
+   "spread_d_median_gen_real": [
+    1.0,
+    1.0
+   ],
+   "spread_r_median_gen_real": [
+    2.0,
+    3.0
+   ],
+   "off_r_mean_gen_real": [
+    -1.4779792746113989,
+    -5.02979274611399
+   ],
+   "jump_median_gen_real": [
+    3.0,
+    2.23606797749979
+   ]
+  },
+  "offbox_peaks_per_frame_gen_real": [
+   0.252,
+   4.292
+  ],
+  "map_corr_gen_vs_source_median": 0.4093974499214695
+ },
+ "gen_n50": {
+  "samples": 500,
+  "objects": 595,
+  "pedestrian": {
+   "n": 144,
+   "contrast_db_median_gen_real": [
+    12.298872947692871,
+    19.338072776794434
+   ],
+   "missing_rate_gen": 0.4305555555555556,
+   "missing_rate_real_by_construction": 0.05,
+   "missing_rate_gen_lt_3db": 0.0,
+   "missing_rate_real_lt_3db": 0.0,
+   "peak_displacement_gen_vs_real_median": 2.0,
+   "pct_disp_gt4": 0.0625,
+   "spread_d_median_gen_real": [
+    2.0,
+    2.0
+   ],
+   "spread_r_median_gen_real": [
+    6.0,
+    2.0
+   ],
+   "off_r_mean_gen_real": [
+    -0.19444444444444445,
+    0.4930555555555556
+   ],
+   "jump_median_gen_real": [
+    1.4142135623730951,
+    1.0
+   ]
+  },
+  "cyclist": {
+   "n": 103,
+   "contrast_db_median_gen_real": [
+    25.664318084716797,
+    25.09560203552246
+   ],
+   "missing_rate_gen": 0.33980582524271846,
+   "missing_rate_real_by_construction": 0.05,
+   "missing_rate_gen_lt_3db": 0.0,
+   "missing_rate_real_lt_3db": 0.0,
+   "peak_displacement_gen_vs_real_median": 2.23606797749979,
+   "pct_disp_gt4": 0.30097087378640774,
+   "spread_d_median_gen_real": [
+    1.0,
+    2.0
+   ],
+   "spread_r_median_gen_real": [
+    4.0,
+    3.0
+   ],
+   "off_r_mean_gen_real": [
+    -0.8592233009708737,
+    -0.10194174757281553
+   ],
+   "jump_median_gen_real": [
+    2.23606797749979,
+    1.4142135623730951
+   ]
+  },
+  "car": {
+   "n": 348,
+   "contrast_db_median_gen_real": [
+    17.408312797546387,
+    32.32100296020508
+   ],
+   "missing_rate_gen": 0.4540229885057471,
+   "missing_rate_real_by_construction": 0.05,
+   "missing_rate_gen_lt_3db": 0.0028735632183908046,
+   "missing_rate_real_lt_3db": 0.0,
+   "peak_displacement_gen_vs_real_median": 5.0,
+   "pct_disp_gt4": 0.5833333333333334,
+   "spread_d_median_gen_real": [
+    2.0,
+    2.0
+   ],
+   "spread_r_median_gen_real": [
+    4.0,
+    3.0
+   ],
+   "off_r_mean_gen_real": [
+    -1.8132183908045978,
+    -4.859195402298851
+   ],
+   "jump_median_gen_real": [
+    3.0,
+    2.23606797749979
+   ]
+  },
+  "offbox_peaks_per_frame_gen_real": [
+   1.528,
+   3.056
+  ],
+  "map_corr_gen_vs_source_median": 0.6599592504921179
+ },
+ "gen_n100": {
+  "samples": 500,
+  "objects": 627,
+  "pedestrian": {
+   "n": 164,
+   "contrast_db_median_gen_real": [
+    15.424067974090576,
+    18.743663787841797
+   ],
+   "missing_rate_gen": 0.31097560975609756,
+   "missing_rate_real_by_construction": 0.05,
+   "missing_rate_gen_lt_3db": 0.006097560975609756,
+   "missing_rate_real_lt_3db": 0.0,
+   "peak_displacement_gen_vs_real_median": 1.4142135623730951,
+   "pct_disp_gt4": 0.054878048780487805,
+   "spread_d_median_gen_real": [
+    3.0,
+    2.0
+   ],
+   "spread_r_median_gen_real": [
+    5.0,
+    3.0
+   ],
+   "off_r_mean_gen_real": [
+    0.19207317073170732,
+    0.3628048780487805
+   ],
+   "jump_median_gen_real": [
+    1.4142135623730951,
+    1.0
+   ]
+  },
+  "cyclist": {
+   "n": 116,
+   "contrast_db_median_gen_real": [
+    24.160120964050293,
+    21.948598861694336
+   ],
+   "missing_rate_gen": 0.1206896551724138,
+   "missing_rate_real_by_construction": 0.05,
+   "missing_rate_gen_lt_3db": 0.0,
+   "missing_rate_real_lt_3db": 0.0,
+   "peak_displacement_gen_vs_real_median": 1.7071067811865475,
+   "pct_disp_gt4": 0.2672413793103448,
+   "spread_d_median_gen_real": [
+    2.0,
+    2.0
+   ],
+   "spread_r_median_gen_real": [
+    3.0,
+    3.0
+   ],
+   "off_r_mean_gen_real": [
+    -0.5560344827586207,
+    -0.004310344827586207
+   ],
+   "jump_median_gen_real": [
+    1.4142135623730951,
+    1.0
+   ]
+  },
+  "car": {
+   "n": 347,
+   "contrast_db_median_gen_real": [
+    21.245380401611328,
+    27.85797119140625
+   ],
+   "missing_rate_gen": 0.37175792507204614,
+   "missing_rate_real_by_construction": 0.05,
+   "missing_rate_gen_lt_3db": 0.005763688760806916,
+   "missing_rate_real_lt_3db": 0.0,
+   "peak_displacement_gen_vs_real_median": 2.0,
+   "pct_disp_gt4": 0.23919308357348704,
+   "spread_d_median_gen_real": [
+    2.0,
+    1.0
+   ],
+   "spread_r_median_gen_real": [
+    4.0,
+    3.0
+   ],
+   "off_r_mean_gen_real": [
+    -1.5922190201729107,
+    -3.180115273775216
+   ],
+   "jump_median_gen_real": [
+    2.23606797749979,
+    2.0
+   ]
+  },
+  "offbox_peaks_per_frame_gen_real": [
+   5.78,
+   2.048
+  ],
+  "map_corr_gen_vs_source_median": 0.7495761812220132
+ },
+ "gen_n250": {
+  "samples": 500,
+  "objects": 606,
+  "pedestrian": {
+   "n": 162,
+   "contrast_db_median_gen_real": [
+    21.62557601928711,
+    22.615280151367188
+   ],
+   "missing_rate_gen": 0.12345679012345678,
+   "missing_rate_real_by_construction": 0.05,
+   "missing_rate_gen_lt_3db": 0.0,
+   "missing_rate_real_lt_3db": 0.0,
+   "peak_displacement_gen_vs_real_median": 1.4142135623730951,
+   "pct_disp_gt4": 0.06790123456790123,
+   "spread_d_median_gen_real": [
+    2.0,
+    2.0
+   ],
+   "spread_r_median_gen_real": [
+    3.0,
+    3.0
+   ],
+   "off_r_mean_gen_real": [
+    0.16666666666666666,
+    0.0
+   ],
+   "jump_median_gen_real": [
+    1.0,
+    1.0
+   ]
+  },
+  "cyclist": {
+   "n": 135,
+   "contrast_db_median_gen_real": [
+    22.742406845092773,
+    23.883241653442383
+   ],
+   "missing_rate_gen": 0.11851851851851852,
+   "missing_rate_real_by_construction": 0.05,
+   "missing_rate_gen_lt_3db": 0.007407407407407408,
+   "missing_rate_real_lt_3db": 0.0,
+   "peak_displacement_gen_vs_real_median": 1.4142135623730951,
+   "pct_disp_gt4": 0.17037037037037037,
+   "spread_d_median_gen_real": [
+    2.0,
+    2.0
+   ],
+   "spread_r_median_gen_real": [
+    3.0,
+    3.0
+   ],
+   "off_r_mean_gen_real": [
+    -0.3037037037037037,
+    -0.18518518518518517
+   ],
+   "jump_median_gen_real": [
+    1.4142135623730951,
+    1.0
+   ]
+  },
+  "car": {
+   "n": 309,
+   "contrast_db_median_gen_real": [
+    24.670963287353516,
+    29.858198165893555
+   ],
+   "missing_rate_gen": 0.23948220064724918,
+   "missing_rate_real_by_construction": 0.05,
+   "missing_rate_gen_lt_3db": 0.003236245954692557,
+   "missing_rate_real_lt_3db": 0.0,
+   "peak_displacement_gen_vs_real_median": 2.0,
+   "pct_disp_gt4": 0.16181229773462782,
+   "spread_d_median_gen_real": [
+    2.0,
+    1.0
+   ],
+   "spread_r_median_gen_real": [
+    3.0,
+    3.0
+   ],
+   "off_r_mean_gen_real": [
+    -2.686084142394822,
+    -3.841423948220065
+   ],
+   "jump_median_gen_real": [
+    2.23606797749979,
+    2.0
+   ]
+  },
+  "offbox_peaks_per_frame_gen_real": [
+   1.702,
+   2.654
+  ],
+  "map_corr_gen_vs_source_median": 0.7827367516246662
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "dist_db": {
+  "gen_real_scenes": 1.21,
+  "gen_n25": 7.57,
+  "gen_n50": 6.59,
+  "gen_n100": 3.86,
+  "gen_n250": 1.52,
+  "gen_simscenes_n50": 8.02,
+  "gen_simscenes_n100": 1.92
+ },
+ "rho_dist_utility": -0.8571428571428573,
+ "fisher_ci95": [
+  -0.9785617626475924,
+  -0.2935756463743776
+ ],
+ "boot_ci95": [
+  -1.0,
+  -0.411764705882353
+ ],
+ "rho_dist_logN": -0.9274260335029679,
+ "partial_given_logN": 0.1630820182633605,
+ "partial_fisher_ci95": [
+  -0.7474073754041437,
+  0.860730775560302
+ ],
+ "rho_dist_fid": 0.9285714285714288,
+ "partial_fid_given_dist": -0.8807048459279793,
+ "partial_dist_given_fid": 0.3892494720807616
+}

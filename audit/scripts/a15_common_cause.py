@@ -41,7 +41,7 @@ def stats_obj(x, o):
 
 res = {"sets": {}}
 for name, p in SETS.items():
-    z = np.load(p, mmap_mode="r"); b = np.concatenate([[0], np.cumsum(z["n_obj"])])
+    z = np.load(p); z = {k: z[k] for k in z.files}; b = np.concatenate([[0], np.cumsum(z["n_obj"])])
     idx = np.array([i for i in range(len(z["n_obj"])) if z["n_obj"][i] > 0]); idx = rng.choice(idx, min(800, len(idx)), replace=False)
     rows = []
     for i in idx:

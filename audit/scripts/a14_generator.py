@@ -12,7 +12,7 @@ REPO = Path("/truenas/home/arigra/permuter/ariGranevich/realness"); A = REPO / "
 DIT = Path("/truenas/home/arigra/permuter/ariGranevich/radar data/simulations/current/carrada/dit_gen")
 SIM = Path("/truenas/home/arigra/permuter/ariGranevich/radar data/simulations/current/carrada")
 DB = 1 / (119.08313902425246 - 37.59535773996415)
-real = np.load(REPO / "data/rd_gate/cache/carrada_train.npz", mmap_mode="r")
+real = np.load(REPO / "data/rd_gate/cache/carrada_train.npz"); real = {k: real[k] for k in real.files}
 rkeys = {k: i for i, k in enumerate(real["keys"])}; rb = np.concatenate([[0], np.cumsum(real["n_obj"])])
 CL = ("pedestrian", "cyclist", "car"); rng = np.random.default_rng(0)
 
@@ -55,9 +55,9 @@ for i in rng.choice(len(real["sample_idx"]), 300, replace=False):
 Q = float(np.percentile(np.concatenate(vals), 99.9))
 res = {"offbox_threshold_norm": Q}
 for name in ("gen_real_scenes", "gen_n25", "gen_n50", "gen_n100", "gen_n250"):
-    z = np.load(DIT / name / "rd_task/train.npz", mmap_mode="r"); b = np.concatenate([[0], np.cumsum(z["n_obj"])])
+    z = np.load(DIT / name / "rd_task/train.npz"); z = {k: z[k] for k in z.files}; b = np.concatenate([[0], np.cumsum(z["n_obj"])])
     idx = [i for i in range(len(z["n_obj"])) if z["n_obj"][i] > 0]
-    idx = rng.choice(idx, min(1500, len(idx)), replace=False)
+    idx = rng.choice(idx, min(500, len(idx)), replace=False)
     G, Rr, hal_g, hal_r, corr, disp = [], [], [], [], [], []
     for i in idx:
         key = "/".join(str(z["keys"][i]).split("/")[-2:])

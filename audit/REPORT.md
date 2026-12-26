@@ -571,3 +571,220 @@ trained on donor real boxes do not.
 
 The patch set is better on the two September recordings and much worse on two February ones. Effects are strongly
 recording dependent, so 6 val recordings give coarse resolution (see the recording-cluster bootstrap, F6.5).
+
+## Part 7. Generator and low-data experiments
+
+Scripts: `a14_generator.py` (paired signal check, no detector), `a14b_copy_baseline.py`, `a15_common_cause.py`,
+`a15b_distance_to_real.py` (post hoc). Outputs in `out/a14_generator.json`, `out/a14b_copy_baseline.json`,
+`out/a15_common_cause.json`, `out/a15b_distance_to_real.json`. All CPU. Bug fixed during the audit: A14/A15 first
+opened the npz with `mmap_mode`, which does not memory-map npz members, so every frame re-read the whole array;
+fixed by loading each array once. No numbers were produced by the slow version.
+
+### F7.1 CONFIRMED: the intended generator checkpoints were loaded; no historical set leaks in
+
+| Set | Checkpoint (info.json) | Weights | = realism-sweep "chosen" | ckpt older than set |
+|---|---|---|---|---|
+| gen_real_scenes | radSeq carrada_ft_p16/epoch_0032 | EMA | n/a (fixed in prereg) | yes (10-26 vs 12-20) |
+| gen_n25 | rd_gencurve/dit/n25/epoch_0096 | EMA | yes | yes |
+| gen_n50 | radSeq carrada_ft50_p16/epoch_0032 | raw | yes | yes (10-27 vs 12-22) |
+| gen_n100 | rd_gencurve/dit/n100/epoch_0160 | raw | yes | yes |
+| gen_n250 | rd_gencurve/dit/n250/epoch_0275 | raw | yes | yes |
+| gen_simscenes_n50 / n100 | same as gen_n50 / gen_n100 | raw | yes | yes |
+
+- Conditioning was checked on 2,500 sampled frames (500 per real-scene set): each generated sample's label list is
+  identical to that of the real train frame named in its key (0 mismatches). gen_nN draws only the N windows' object lists
+  (`rd_gen_real_scenes.spec`, cache `carrada_seq_n<N>`), so the low-data arms use no labels beyond N. This matches the repo's
+  budget audit.
+- Staleness (A16, Part 9): no truth or fine-tune run uses a superseded cache.
+- **LOW.** The snapshot was chosen by the realism sweep at **250** DDIM steps, but the sets were drawn at **100** steps
+  (`info.json` sampler_steps 100; `rd_gen_real_scenes.py --steps` default 100). The selected snapshot was never checked
+  at the step count actually used.
+- Every generated set is affine-mapped to the full real-train mean/std (2 scalars), as the simulators are. This is the same
+  for every arm and is not a source of difference.
+
+### F7.2 HIGH, CONFIRMED: the generated maps do not reliably contain the requested objects where the labels say
+
+This is a paired, detector-free check. Each generated sample is compared with the real frame that conditioned it.
+
+- **Contrast:** box max − median of a 6-cell ring.
+- **Missing:** contrast below the 5th percentile of the paired real objects of that class, so the real rate is 5% by
+  construction.
+- **Displacement:** distance between the in-box peak of the generated frame and that of the real frame.
+
+500 samples per set.
+
+| Set (truth) | Missing ped / cyc / car | Car peak displaced > 4 cells | Car peak − box centre (range), gen vs real | Ped range spread, gen vs real | Off-box peaks per frame, gen vs real | Map r vs source |
+|---|---|---|---|---|---|---|
+| gen_n25 (0.028) | 1% / 4% / 27% | 55% | −1.5 vs −5.0 | 2 vs 3 | 0.25 vs 4.29 | 0.41 |
+| gen_n50 (0.137) | 43% / 34% / 45% | 58% | −1.8 vs −4.9 | 6 vs 2 | 1.53 vs 3.06 | 0.66 |
+| gen_n100 (0.193) | 31% / 12% / 37% | 24% | −1.6 vs −3.2 | 5 vs 3 | **5.78 vs 2.05** | 0.75 |
+| gen_n250 (0.235) | 12% / 12% / 24% | 16% | −2.7 vs −3.8 | 3 vs 3 | 1.70 vs 2.65 | 0.78 |
+| gen_real_scenes (0.222) | 18% / 17% / 33% | 43% | −1.9 vs −4.1 | 4 vs 3 | 1.78 vs 3.44 | 0.74 |
+
+**What fails, by item:**
+
+- **Missing objects:** 12–45% per class, against 5% for real. Cars are worst in every set.
+- **Displacement and label-to-signal mismatch, cars:**
+  - The generated car peak sits about 2 cells closer to the box centre than in the source real frame, in every set.
+  - 16–58% of car peaks move more than 4 cells.
+  - The labels are CARRADA's real boxes (F4.2), so the supervision is systematically off the generated signal for cars.
+- **Extent:** at N = 50 and 100, generated pedestrians are smeared in range (median -6 dB run 5–6 cells vs 2–3 for
+  real) and weak (A15: 12.6–15.8 dB above floor vs 23.3 for real).
+- **Hallucinations:**
+  - gen_n100 has 2.8× the real number of strong off-box local maxima (above the real off-box 99.9th percentile, more than 4 cells from any box).
+  - gen_n25 is the opposite: almost clutter-free (0.25 vs 4.29 per frame).
+- **Memorisation / copying:** none beyond the scene.
+  - Real-vs-real baselines (A14b): temporal neighbour t−1 r = 0.78, random frame of the same recording 0.72, random train frame 0.67.
+  - Generated-vs-source r is 0.66–0.78 for N ≥ 50, so the generator follows the conditioning scene no more closely than a real frame one step apart.
+  - gen_n25 (0.41) is less similar to its source than a random real frame is. Its maps are structurally unlike real ones.
+- **Temporal:** the median frame-to-frame peak jump is larger than real for cyclists and cars in every set:
+  - cars 2–3 vs 2.0–2.2 cells
+  - cyclists 1.4–2 vs 1.0–1.4 cells
+
+**Not tested:**
+
+- **Class consistency:** the DiT has no class input, and without a classifier class identity cannot be measured from
+  the signal (INCONCLUSIVE).
+  - Per-class signal statistics show that class signatures are not preserved at low N (gen_n50: pedestrians 12.6 dB and 5×3 cells vs real 23.3 dB and 3×2).
+  - Cyclists are preserved.
+- **Patch artefacts:** not tested (the DiT draws whole maps; patch-size seams were not checked).
+
+**Affected claims:** any statement that the generator "renders the requested objects" or that gen sets are
+"realistic scenes with correct labels". FID 8–17 for the best sets coexists with 12–37% missing objects. This is
+another instance of F5.2: whole-map realism does not see object-level failures.
+
+### F7.3 HIGH, CONFIRMED (stored results), single seed: generator pretraining is worse than real-only at every N
+
+Real-N fine-tune, 5,000 steps, real val primary (`results/rd_gencurve/val/ft_*`):
+
+| N windows | a real-only | b coherent → real | c gen_nN → real | d gen_simscenes_nN → real | c − a | b − a |
+|---|---|---|---|---|---|---|
+| 25 | 0.170 | 0.211 (3 seeds, SD 0.005) | 0.126 | – | −0.044 | +0.041 |
+| 50 | 0.182 | 0.265 | 0.141 | 0.230 | −0.041 | +0.083 |
+| 100 | 0.228 | 0.269 | 0.190 | 0.219 | −0.039 | +0.041 |
+| 250 | 0.314 | 0.339 | 0.231 | – | −0.082 | +0.025 |
+
+- **Seeds:** c < a at all four N, and b > a at all four, but each cell except b at N = 25 is one seed.
+  - Sign test 4/4: two-sided p = 0.125.
+  - The fine-tune seed SD seen at b, N = 25 (0.005) is far below the truth-test seed SD (0.019). If it holds for other
+    arms, the 0.04 differences are many SDs. **This is not established.**
+- **Unequal optimisation budgets:** a gets 5,000 steps from random init; b, c and d get 50,000 pretraining steps plus
+  5,000 fine-tuning steps.
+  - c < a *despite* c's larger budget, so the generator's negative transfer is not a budget artefact.
+  - b > a could partly be "any pretraining helps". No uninformative-pretraining control exists (e.g. pretrain on
+    shuffled-label or noise maps, then fine-tune), and a is not under-trained: 5,000 steps is 1,600 epochs at N = 25.
+- **Val-informed snapshots (budget_audit.md):** the repo says the val-informed snapshot "can only help c and d".
+  - **Not verified.** The snapshot was chosen by realism, not detection, and F5.2/F7.4 show realism does not track
+    detection within a family once N is fixed.
+  - So c's deficit is not provably conservative. It is simply unaffected by any detection-based selection.
+  - d's gain at N = 50 (+0.048) is not val-blind, as the repo note says.
+- **Fairness of the comparison:**
+  - In real-data budget the comparison is fair: every arm fine-tunes on the same N windows, and the generator sees only
+    those N windows' maps and labels.
+  - It is not fair in pretraining information: the DiT was pretrained on simulator maps (`carrada_pre_p16`) and then saw
+    the N real maps, so c uses strictly more information than a or b.
+
+### F7.4 Ari's common-cause hypothesis for the DiT-family FID-utility correlation (Part 7 addition)
+
+**(a) Object signal at the labelled positions** (A15).
+- Box-convention-free: peak = max within 2 cells of the box centre; floor = median of an 8–14-cell annulus with the
+  zero-Doppler stripe excluded; extent = −6 dB run through the peak; contrast = peak − frame median.
+- Up to 800 frames per set.
+- Each cell: peak above floor (dB), extent range × Doppler (cells).
+
+| Set | N | ped | cyc | car | class mean | truth | Inception FID |
+|---|---|---|---|---|---|---|---|
+| real train | – | 23.3, 3×2 | 21.8, 3×2 | 20.5, 4×2 | 21.9 | – | – |
+| coherent | 0 | 18.2, 2×2 | 19.8, 2×2 | 13.7, 3×2 | 17.2 | 0.165 | 189.0 |
+| gen_n25 | 25 | 31.1, 2×2 | 29.7, 2×2 | 27.6, 2×2 | 29.5 | 0.028 | 80.8 |
+| gen_n50 | 50 | 12.6, 5×3 | 21.3, 3×2 | 12.0, 4×3 | 15.3 | 0.137 | 61.0 |
+| gen_simscenes_n50 | 50 | 20.7, 6×1 | 11.4, 4×3 | 9.6, 5×3 | 13.9 | 0.175 | 62.6 |
+| gen_n100 | 100 | 15.8, 4×3 | 24.0, 3×3 | 18.8, 4×2 | 19.5 | 0.193 | 16.7 |
+| gen_simscenes_n100 | 100 | 24.3, 4×1 | 19.6, 4×2 | 18.0, 4×2 | 20.6 | 0.222 | 16.4 |
+| gen_n250 | 250 | 20.5, 3×3 | 22.4, 3×2 | 19.4, 5×2 | 20.8 | 0.235 | 8.5 |
+| gen_real_scenes | 1,005 | 23.6, 3×3 | 24.3, 3×2 | 19.7, 4×2 | 22.5 | 0.222 | 14.6 |
+
+Contrast vs the frame median equals peak-above-floor to within 1 dB in every cell (the floor is about the frame
+median), so it carries no separate information.
+
+**(b) Correlations over the 7 DiT sets** (Spearman; 95% CIs from Fisher z and from a 4,000-resample bootstrap over sets).
+- Utility n is 3 seeds for gen_real_scenes and 1 seed for the other six.
+
+| Quantity | ρ with utility | Fisher CI | Bootstrap CI | ρ with log N | Partial ρ given log N (Fisher CI) |
+|---|---|---|---|---|---|
+| Inception FID | −0.96 | [−0.99, −0.77] | [−1.00, −0.70] | −0.95 | −0.66 [−0.96, +0.32] |
+| Radar FID | −0.93 | [−0.99, −0.58] | [−1.00, −0.57] | −0.95 | −0.32 [−0.90, +0.66] |
+| log N | +0.95 | [+0.67, +0.99] | [+0.69, +1.00] | 1 | – |
+| Peak above floor (class mean) | +0.18 | [−0.66, +0.82] | [−0.65, +1.00] | +0.22 | −0.09 [−0.84, +0.78] |
+| Weak objects (< 3 dB) | +0.04 | [−0.74, +0.77] | – | −0.07 | +0.32 |
+| Doppler extent | −0.47 | [−0.90, +0.43] | – | −0.48 | −0.06 |
+| *Post hoc:* object distance to real (class-mean \|Δ peak\| dB) | −0.86 | [−0.98, −0.29] | [−1.00, −0.41] | −0.93 | +0.16 [−0.75, +0.86] |
+
+- FID given object strength: partial −0.96. FID given object distance-to-real: −0.88. Object distance given FID: +0.39.
+
+**(c) FID at fixed N:**
+
+| N | gen_nN (FID, truth) | gen_simscenes_nN (FID, truth) | Does FID order them correctly? |
+|---|---|---|---|
+| 50 | 61.0, 0.137 | 62.6, 0.175 | **no** (higher FID, higher truth) |
+| 100 | 16.7, 0.193 | 16.4, 0.222 | yes, but ΔFID = 0.3 (2%) |
+
+- At fixed N the FIDs differ by 2–3%, while truth differs by 0.03–0.04 (one seed each; 2·SE of a 1-vs-1 difference
+  ≈ 0.055 at seed SD 0.0195, so neither truth difference is established).
+- One pair is concordant and one discordant. **FID carries no demonstrated ranking information once N is fixed.**
+
+**(d) Verdict.**
+- The evidence supports **"FID and usefulness both improve with more real fine-tuning data"**. It does **not** support
+  "FID predicts usefulness":
+  - Across the 7 sets, log N alone predicts utility as well as FID does (ρ +0.95 vs −0.96).
+  - FID is almost a monotone function of N (ρ −0.95).
+  - Controlling for N leaves a partial ρ of −0.66 whose CI spans zero (n = 7, 4 distinct N values).
+  - At fixed N, FID does not separate the sets.
+- **Ari's specific mediator, object strength (peak above local floor, extent, contrast), is not supported.**
+  - It does not track utility (ρ +0.18, CI spanning −0.66 to +0.82).
+  - The set with the strongest, most compact objects (gen_n25, 29.5 dB) is the least useful.
+  - A post hoc variant, closeness of the object signal to real, tracks utility (−0.86), but it is just as collinear
+    with N (−0.93) and with FID (+0.93). n = 7 cannot separate it from FID or N.
+  - The paired check (F7.2) suggests the label-to-signal alignment (missing and displaced cars) is the more plausible
+    mediator, but it was measured on only the 5 real-scene sets and is also confounded with N.
+- **Contradicts my earlier Part 5 reading.** F5.3 reported the DiT-family ρ = −0.96 [−1.00, −0.57] as the one
+  family where FID ranks utility. That correlation reproduces, but it should not be presented as evidence that FID
+  measures usefulness. It is a common-cause (N) association.
+- **Minimum test that would decide it** (generation only, no new generator training): at a fixed N, draw several sets
+  from different snapshots or sampler step counts of the same DiT. That spreads FID at constant N. Then check whether
+  truth follows FID. This needs truth-test training per set, which is out of scope for this audit.
+
+### F7.5 What can and cannot be concluded about generative data here
+
+**Can be concluded** (as stated, with single-seed caveats):
+- With this DiT (no class conditioning, labels taken from the conditioning frames), generated data used as pretraining
+  did not beat real-only fine-tuning at any N from 25 to 250 windows, and it trailed coherent-simulator pretraining.
+- Used alone, generated data improves with N (truth 0.028 at N = 25 to 0.235 at N = 250) and exceeds the coherent simulator (0.165,
+  3 seeds) from N = 100 on (single seeds).
+
+**Cannot be concluded:**
+- **"Generative AI is not useful for radar detection."**
+  - One architecture and one conditioning scheme were tested.
+  - Objects are missing or displaced in 12–45% of cases (F7.2), so the supervision is partly wrong.
+  - Snapshots were chosen by realism at 250 steps but sampled at 100 (F7.1).
+  - Single seeds were used.
+  - These are fixable generator and labelling defects, not a property of generative data.
+- **"FID predicts usefulness among generators"** (F7.4).
+- **"d (DiT on simulator scenes) helps"**: it is not val-blind, and it has one seed.
+
+**Possible causes of the poor transfer, and their status:**
+
+| Cause | Status |
+|---|---|
+| Label-to-signal mismatch (missing or displaced objects, cars worst) | supported (F7.2) |
+| Generator underfitting at low N (weak, smeared pedestrians at N = 50/100; clutter-free maps at N = 25) | supported |
+| Insufficient scene diversity (N lists repeated 2,004/N times: 80× at N = 25) | plausible, untested |
+| Memorisation | not found |
+| Incorrect conditioning | excluded (0 label mismatches) |
+| Checkpoint errors | excluded |
+| Normalisation | same for all arms |
+| Class ambiguity | untested |
+| Sampler and diffusion-parameterisation code | not audited (radSeq code; outside this repo) |
+
+**Retraining needed for the generator claims:** ≥ 3 seeds for arms a and c at two N values (fine-tunes only, 5,000 steps each,
+≈ 0.2–0.5 GPU-h per run). No generator retraining is needed for the conclusions above.
