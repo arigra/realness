@@ -152,3 +152,85 @@ Each is 3 seeds × 50k steps of the existing recipe, about the cost of one exist
 E1 vs simobj and E2 vs patch_all give the 2×2 (appearance × label geometry) and its interaction. E1/E2 need only a
 labels rewrite of the cached npz plus a CPU repaste, not new simulation.
 A no-training diagnostic follows in Part 2: the systematic centre offset of each trained detector on real val.
+
+---
+
+## Part 6. Statistical validity (from stored per-seed val primaries)
+
+Script `audit/scripts/a8_stats.py` → `audit/out/a8_stats.json`. Primaries are read straight from
+`results/*/val/*.json`. Each condition's mean was recomputed as the mean of its per-radius class means and agrees with
+the stored `primary` to 1e-9 (`a3_per_radius.py`). The real arm = gate seeds 1-3 (0.4561, 0.4746, 0.4875; mean
+0.4727). Seed 0 was the grid-selection run and is correctly excluded.
+
+### F6.1 HIGH, CONFIRMED: the repo's "pooled p" values use a normal distribution [contradicts earlier conclusion]
+
+`scripts/rd_uncertainty.py:103`: `pooled_p = 2 * stats.norm.sf(|diff| / se_eq)`, a z-test, although the SD is
+estimated with 29 df. With Student t (df 30 now, because eng_obj_cyc s3 has since arrived), the p-values are larger.
+For example, simobj → patch_all is 6.5e-7, not 3.5e-10, and coherent → tuned is 0.0077, not 0.0043. More important,
+the pooled analysis itself is not valid here:
+
+### F6.2 HIGH, CONFIRMED: seed variances are heterogeneous, so a single pooled SD or a fixed threshold misstates uncertainty
+
+| Item | Value |
+|---|---|
+| 3-seed SDs | real_scene_patch_all **0.052**, shuffled 0.024, coherent 0.021, eng_objects 0.020, bg_patch_all 0.018, simobj 0.016, real 0.016, blobs 0.015, eng_obj_ped 0.012, gen_real_scenes 0.009, eng_obj_cyc 0.005, ft_b_n25 0.005, tuned **0.004**, spec 0.002 |
+| Bartlett test across 3-seed conditions | p = 0.020 |
+| Pooled SD | 0.0192 (df 30) |
+
+The fixed 0.044 rule (pooled, post hoc, dated 2026-12-24 in 9cb4690, after most results) assumes a common SD. For
+contrasts involving patch_all, the Welch SE of the difference is 0.032, so 2·SE ≈ 0.063, not 0.044. The pre-registered
+0.042 band (rd_engine_prereg.md, 12112c1, 2026-12-05) was fixed after coherent seeds 1-3 were known but before the
+experiments it judges. It is defined for "one run vs the coherent mean", not for two 3-seed means, and should not be
+used for ladder contrasts.
+
+### F6.3 HIGH, CONFIRMED: with 3 seeds per arm, few contrasts are established
+
+| Contrast (B − A) | Δ | Welch 95% CI | Welch p | Holm (16) | exact perm. p | Verdict |
+|---|---|---|---|---|---|---|
+| bg_patch_all → real (rest of gap) | +0.110 | [+0.072, +0.148] | 0.001 | **0.016** | 0.10 | established |
+| coherent → eng_obj_ped | −0.101 | [−0.144, −0.059] | 0.004 | **0.043** | 0.10 | established (marginal after Holm) |
+| coherent → eng_objects | −0.086 | [−0.132, −0.039] | 0.007 | 0.069 | 0.10 | suggestive |
+| coherent → blobs | −0.066 | [−0.108, −0.024] | 0.013 | 0.121 | 0.10 | suggestive |
+| coherent → real_scene_simobj (positions) | +0.063 | [+0.019, +0.106] | 0.016 | 0.130 | 0.10 | suggestive |
+| coherent → gen_real_scenes | +0.057 | [+0.014, +0.101] | 0.026 | 0.183 | 0.10 | suggestive |
+| coherent → spec | −0.069 | [−0.120, −0.019] | 0.027 | 0.183 | 0.10 | suggestive |
+| coherent → tuned | −0.045 | [−0.093, +0.004] | 0.058 | 0.292 | 0.10 | **not established** |
+| simobj → patch_all (signals) | +0.099 | [−0.018, +0.215] | 0.071 | 0.292 | 0.10 | **not established**, and confounded (F1.1) |
+| shuffled → patch_all (matched vs shuffled) | +0.062 | [−0.048, +0.172] | 0.165 | 0.496 | 0.20 | **not established**, and confounded (F1.3) |
+| patch_all → bg_patch_all (background) | +0.036 | [−0.079, +0.152] | 0.354 | 0.708 | 0.40 | **not established** |
+| simobj → gen_real_scenes | −0.005 | [−0.039, +0.028] | 0.655 | 0.708 | 0.70 | no difference |
+| signals gain − positions gain | +0.036 | [−0.067, +0.139] | (df 4.1) | | | **not established** ("signals matter more than positions" unsupported) |
+
+- **Exact permutation test:** with 3 vs 3 seeds the smallest attainable two-sided p is 2/20 = 0.10. A randomisation
+  test can therefore never establish any 3-vs-3 contrast at α = 0.05. Welch p-values with df ≈ 2-4 rely on
+  normality, which 3 values cannot check.
+- **Seed pairing:** seed k of different datasets shares only the initialisation seed, not data, so it is not a true
+  pairing. The paired p-values in `a8_stats.json` are a sensitivity check only.
+- **Single-seed conditions:** real_scene_patch (step 6, the shortcut set), real_bg_simobj, all swaps, most
+  fine-tunes and the n-curves have n = 1. A single run can be compared with a 3-seed mean only against the seed SD
+  (≈ 0.02, and up to 0.05 for patch-type sets), and only by its magnitude. These runs support no confirmatory claim.
+
+### F6.4 HIGH, CONFIRMED: the gap decomposition is order dependent (interaction ≈ the size of the effects)
+
+2×2 on objects (simulated vs real patches) × background (simulated vs real); real_bg_simobj has n = 1:
+
+| | sim background | real background |
+|---|---|---|
+| sim objects | simobj 0.228 | bg_simobj 0.172 |
+| real patches | patch_all 0.326 | bg_patch_all 0.362 |
+
+The signals effect is +0.099 on a simulated background and +0.190 on a real one. The background effect is −0.055
+with simulated objects and +0.036 with real patches. The interaction is about +0.09. The ladder's attribution
+("positions +0.063, signals +0.098, background +0.036, rest +0.110") is therefore one of several orderings. With
+real background first, "background" would be negative and "signals" twice as large. Report the 2×2 (with
+bg_simobj seeds 2-3) or Shapley-style averages over orderings, not a single additive ladder.
+
+### Table VI
+
+The manuscript is not available to the auditor, so Table VI cannot be checked cell by cell. Every 3-seed mean, SD,
+Welch CI and p in `a8_stats.json` is recomputed independently and can be compared with it directly. The means
+match the summary values in the earlier notes (0.473, 0.362, 0.326, 0.264, 0.228, 0.222, 0.165, 0.120, 0.099,
+0.096, 0.079, 0.064). The stored `results/stats/uncertainty.json` Welch values agree with this audit to rounding;
+only its "pooled p" is wrong (F6.1).
+
+LORO and the six validation recordings: see Part 2/3 (recording-cluster bootstrap on the audit's own detections).
