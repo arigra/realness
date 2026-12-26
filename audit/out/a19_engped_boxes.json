@@ -1,0 +1,546 @@
+{
+ "train:coherent_vs_eng_obj_ped": {
+  "keys_equal": true,
+  "sample_idx_equal": true,
+  "n_obj_equal": false,
+  "objects_coherent_by_class": [
+   1726,
+   1145,
+   2457
+  ],
+  "objects_eng_obj_ped_by_class": [
+   1994,
+   1145,
+   2457
+  ],
+  "labels_dropped_by_class": [
+   2,
+   0,
+   0
+  ],
+  "labels_added_by_class": [
+   270,
+   0,
+   0
+  ],
+  "added_pedestrian_labels": {
+   "n": 270,
+   "inbox_peak_db_above_frame_median_median": 6.0894293785095215,
+   "inbox_peak_db_p10_p90": [
+    2.8147783041000367,
+    11.012761497497557
+   ],
+   "extent_median_rxd": [
+    3.0,
+    3.0
+   ]
+  },
+  "pedestrian": {
+   "matched": 1724,
+   "identical_box": 0.1334106728538283,
+   "centre_shift_mean": 0.5905758606324664,
+   "centre_shift_median": 0.5,
+   "centre_shift_p95": 2.5,
+   "share_shift_gt1": 0.10614849187935035,
+   "share_shift_gt2": 0.0574245939675174,
+   "extent_median_rxd_coherent": [
+    5.0,
+    7.0
+   ],
+   "extent_median_rxd_other": [
+    4.0,
+    5.0
+   ],
+   "extent_mean_rxd_coherent": [
+    5.240139211136891,
+    10.826566125290023
+   ],
+   "extent_mean_rxd_other": [
+    4.8683294663573085,
+    7.592227378190255
+   ],
+   "inbox_peak_db_above_frame_median_coherent_vs_other": [
+    23.0297908782959,
+    23.307568550109863
+   ],
+   "centre_to_peak_median_coherent_vs_other": [
+    0.7071067811865476,
+    0.5
+   ]
+  },
+  "cyclist": {
+   "matched": 1145,
+   "identical_box": 1.0,
+   "centre_shift_mean": 0.0,
+   "centre_shift_median": 0.0,
+   "centre_shift_p95": 0.0,
+   "share_shift_gt1": 0.0,
+   "share_shift_gt2": 0.0,
+   "extent_median_rxd_coherent": [
+    8.0,
+    10.0
+   ],
+   "extent_median_rxd_other": [
+    8.0,
+    10.0
+   ],
+   "extent_mean_rxd_coherent": [
+    7.753711790393013,
+    13.937991266375546
+   ],
+   "extent_mean_rxd_other": [
+    7.753711790393013,
+    13.937991266375546
+   ],
+   "inbox_peak_db_above_frame_median_coherent_vs_other": [
+    21.618637084960938,
+    21.626068115234375
+   ],
+   "centre_to_peak_median_coherent_vs_other": [
+    1.0,
+    1.0
+   ]
+  },
+  "car": {
+   "matched": 2457,
+   "identical_box": 1.0,
+   "centre_shift_mean": 0.0,
+   "centre_shift_median": 0.0,
+   "centre_shift_p95": 0.0,
+   "share_shift_gt1": 0.0,
+   "share_shift_gt2": 0.0,
+   "extent_median_rxd_coherent": [
+    22.0,
+    4.0
+   ],
+   "extent_median_rxd_other": [
+    22.0,
+    4.0
+   ],
+   "extent_mean_rxd_coherent": [
+    17.657712657712658,
+    4.93976393976394
+   ],
+   "extent_mean_rxd_other": [
+    17.657712657712658,
+    4.93976393976394
+   ],
+   "inbox_peak_db_above_frame_median_coherent_vs_other": [
+    26.86250877380371,
+    26.858983993530273
+   ],
+   "centre_to_peak_median_coherent_vs_other": [
+    7.5,
+    7.516648189186454
+   ]
+  }
+ },
+ "train:coherent_vs_eng_objects": {
+  "keys_equal": true,
+  "sample_idx_equal": true,
+  "n_obj_equal": false,
+  "objects_coherent_by_class": [
+   1726,
+   1145,
+   2457
+  ],
+  "objects_eng_objects_by_class": [
+   1994,
+   1245,
+   2537
+  ],
+  "labels_dropped_by_class": [
+   2,
+   1,
+   827
+  ],
+  "labels_added_by_class": [
+   270,
+   101,
+   907
+  ],
+  "added_pedestrian_labels": {
+   "n": 270,
+   "inbox_peak_db_above_frame_median_median": 6.0947816371917725,
+   "inbox_peak_db_p10_p90": [
+    2.817521095275879,
+    11.019944477081298
+   ],
+   "extent_median_rxd": [
+    3.0,
+    3.0
+   ]
+  },
+  "pedestrian": {
+   "matched": 1724,
+   "identical_box": 0.1334106728538283,
+   "centre_shift_mean": 0.5905758606324664,
+   "centre_shift_median": 0.5,
+   "centre_shift_p95": 2.5,
+   "share_shift_gt1": 0.10614849187935035,
+   "share_shift_gt2": 0.0574245939675174,
+   "extent_median_rxd_coherent": [
+    5.0,
+    7.0
+   ],
+   "extent_median_rxd_other": [
+    4.0,
+    5.0
+   ],
+   "extent_mean_rxd_coherent": [
+    5.240139211136891,
+    10.826566125290023
+   ],
+   "extent_mean_rxd_other": [
+    4.8683294663573085,
+    7.592227378190255
+   ],
+   "inbox_peak_db_above_frame_median_coherent_vs_other": [
+    23.0297908782959,
+    23.319944381713867
+   ],
+   "centre_to_peak_median_coherent_vs_other": [
+    0.7071067811865476,
+    0.5
+   ]
+  },
+  "cyclist": {
+   "matched": 1144,
+   "identical_box": 0.0979020979020979,
+   "centre_shift_mean": 0.6718614587940266,
+   "centre_shift_median": 0.5,
+   "centre_shift_p95": 2.0,
+   "share_shift_gt1": 0.16171328671328672,
+   "share_shift_gt2": 0.045454545454545456,
+   "extent_median_rxd_coherent": [
+    8.0,
+    10.0
+   ],
+   "extent_median_rxd_other": [
+    9.0,
+    13.0
+   ],
+   "extent_mean_rxd_coherent": [
+    7.754370629370629,
+    13.947552447552448
+   ],
+   "extent_mean_rxd_other": [
+    8.297202797202797,
+    15.081293706293707
+   ],
+   "inbox_peak_db_above_frame_median_coherent_vs_other": [
+    21.629344940185547,
+    25.879549026489258
+   ],
+   "centre_to_peak_median_coherent_vs_other": [
+    1.0,
+    0.7071067811865476
+   ]
+  },
+  "car": {
+   "matched": 1630,
+   "identical_box": 0.1325153374233129,
+   "centre_shift_mean": 2.138910780350045,
+   "centre_shift_median": 2.0,
+   "centre_shift_p95": 5.512474279726495,
+   "share_shift_gt1": 0.5969325153374233,
+   "share_shift_gt2": 0.4736196319018405,
+   "extent_median_rxd_coherent": [
+    16.0,
+    5.0
+   ],
+   "extent_median_rxd_other": [
+    9.0,
+    5.0
+   ],
+   "extent_mean_rxd_coherent": [
+    14.924539877300614,
+    5.434355828220859
+   ],
+   "extent_mean_rxd_other": [
+    12.04478527607362,
+    6.428834355828221
+   ],
+   "inbox_peak_db_above_frame_median_coherent_vs_other": [
+    26.029970169067383,
+    31.298480987548828
+   ],
+   "centre_to_peak_median_coherent_vs_other": [
+    4.5,
+    1.5
+   ]
+  }
+ },
+ "val:coherent_vs_eng_obj_ped": {
+  "keys_equal": true,
+  "sample_idx_equal": true,
+  "n_obj_equal": false,
+  "objects_coherent_by_class": [
+   192,
+   96,
+   336
+  ],
+  "objects_eng_obj_ped_by_class": [
+   240,
+   96,
+   336
+  ],
+  "labels_dropped_by_class": [
+   0,
+   0,
+   0
+  ],
+  "labels_added_by_class": [
+   48,
+   0,
+   0
+  ],
+  "added_pedestrian_labels": {
+   "n": 48,
+   "inbox_peak_db_above_frame_median_median": 6.635502815246582,
+   "inbox_peak_db_p10_p90": [
+    3.1619107484817506,
+    9.560720825195313
+   ],
+   "extent_median_rxd": [
+    2.0,
+    2.0
+   ]
+  },
+  "pedestrian": {
+   "matched": 192,
+   "identical_box": 0.11979166666666667,
+   "centre_shift_mean": 0.3992863475011668,
+   "centre_shift_median": 0.5,
+   "centre_shift_p95": 1.5,
+   "share_shift_gt1": 0.08854166666666667,
+   "share_shift_gt2": 0.020833333333333332,
+   "extent_median_rxd_coherent": [
+    6.0,
+    6.5
+   ],
+   "extent_median_rxd_other": [
+    5.0,
+    5.0
+   ],
+   "extent_mean_rxd_coherent": [
+    5.40625,
+    10.536458333333334
+   ],
+   "extent_mean_rxd_other": [
+    5.03125,
+    7.427083333333333
+   ],
+   "inbox_peak_db_above_frame_median_coherent_vs_other": [
+    22.912248611450195,
+    23.905606269836426
+   ],
+   "centre_to_peak_median_coherent_vs_other": [
+    0.7071067811865476,
+    0.5
+   ]
+  },
+  "cyclist": {
+   "matched": 96,
+   "identical_box": 1.0,
+   "centre_shift_mean": 0.0,
+   "centre_shift_median": 0.0,
+   "centre_shift_p95": 0.0,
+   "share_shift_gt1": 0.0,
+   "share_shift_gt2": 0.0,
+   "extent_median_rxd_coherent": [
+    8.0,
+    8.5
+   ],
+   "extent_median_rxd_other": [
+    8.0,
+    8.5
+   ],
+   "extent_mean_rxd_coherent": [
+    8.416666666666666,
+    16.0
+   ],
+   "extent_mean_rxd_other": [
+    8.416666666666666,
+    16.0
+   ],
+   "inbox_peak_db_above_frame_median_coherent_vs_other": [
+    20.673112869262695,
+    20.70411205291748
+   ],
+   "centre_to_peak_median_coherent_vs_other": [
+    1.0,
+    1.0
+   ]
+  },
+  "car": {
+   "matched": 336,
+   "identical_box": 1.0,
+   "centre_shift_mean": 0.0,
+   "centre_shift_median": 0.0,
+   "centre_shift_p95": 0.0,
+   "share_shift_gt1": 0.0,
+   "share_shift_gt2": 0.0,
+   "extent_median_rxd_coherent": [
+    21.0,
+    4.0
+   ],
+   "extent_median_rxd_other": [
+    21.0,
+    4.0
+   ],
+   "extent_mean_rxd_coherent": [
+    17.19345238095238,
+    4.413690476190476
+   ],
+   "extent_mean_rxd_other": [
+    17.19345238095238,
+    4.413690476190476
+   ],
+   "inbox_peak_db_above_frame_median_coherent_vs_other": [
+    24.018714904785156,
+    24.050745010375977
+   ],
+   "centre_to_peak_median_coherent_vs_other": [
+    6.576473218982953,
+    6.576473218982953
+   ]
+  }
+ },
+ "val:coherent_vs_eng_objects": {
+  "keys_equal": true,
+  "sample_idx_equal": true,
+  "n_obj_equal": false,
+  "objects_coherent_by_class": [
+   192,
+   96,
+   336
+  ],
+  "objects_eng_objects_by_class": [
+   240,
+   108,
+   344
+  ],
+  "labels_dropped_by_class": [
+   0,
+   0,
+   120
+  ],
+  "labels_added_by_class": [
+   48,
+   12,
+   128
+  ],
+  "added_pedestrian_labels": {
+   "n": 48,
+   "inbox_peak_db_above_frame_median_median": 6.639163494110107,
+   "inbox_peak_db_p10_p90": [
+    3.1664758205413817,
+    9.56590633392334
+   ],
+   "extent_median_rxd": [
+    2.0,
+    2.0
+   ]
+  },
+  "pedestrian": {
+   "matched": 192,
+   "identical_box": 0.11979166666666667,
+   "centre_shift_mean": 0.3992863475011668,
+   "centre_shift_median": 0.5,
+   "centre_shift_p95": 1.5,
+   "share_shift_gt1": 0.08854166666666667,
+   "share_shift_gt2": 0.020833333333333332,
+   "extent_median_rxd_coherent": [
+    6.0,
+    6.5
+   ],
+   "extent_median_rxd_other": [
+    5.0,
+    5.0
+   ],
+   "extent_mean_rxd_coherent": [
+    5.40625,
+    10.536458333333334
+   ],
+   "extent_mean_rxd_other": [
+    5.03125,
+    7.427083333333333
+   ],
+   "inbox_peak_db_above_frame_median_coherent_vs_other": [
+    22.912248611450195,
+    23.91905689239502
+   ],
+   "centre_to_peak_median_coherent_vs_other": [
+    0.7071067811865476,
+    0.5
+   ]
+  },
+  "cyclist": {
+   "matched": 96,
+   "identical_box": 0.125,
+   "centre_shift_mean": 0.7628184792392966,
+   "centre_shift_median": 0.5,
+   "centre_shift_p95": 2.3065099258939004,
+   "share_shift_gt1": 0.20833333333333334,
+   "share_shift_gt2": 0.0625,
+   "extent_median_rxd_coherent": [
+    8.0,
+    8.5
+   ],
+   "extent_median_rxd_other": [
+    9.0,
+    16.0
+   ],
+   "extent_mean_rxd_coherent": [
+    8.416666666666666,
+    16.0
+   ],
+   "extent_mean_rxd_other": [
+    9.65625,
+    17.875
+   ],
+   "inbox_peak_db_above_frame_median_coherent_vs_other": [
+    20.673112869262695,
+    24.94873332977295
+   ],
+   "centre_to_peak_median_coherent_vs_other": [
+    1.0,
+    1.3495864094170424
+   ]
+  },
+  "car": {
+   "matched": 216,
+   "identical_box": 0.13425925925925927,
+   "centre_shift_mean": 2.459025567196142,
+   "centre_shift_median": 2.5,
+   "centre_shift_p95": 6.0,
+   "share_shift_gt1": 0.5925925925925926,
+   "share_shift_gt2": 0.5277777777777778,
+   "extent_median_rxd_coherent": [
+    14.0,
+    5.0
+   ],
+   "extent_median_rxd_other": [
+    6.0,
+    5.0
+   ],
+   "extent_mean_rxd_coherent": [
+    14.087962962962964,
+    4.805555555555555
+   ],
+   "extent_mean_rxd_other": [
+    9.916666666666666,
+    5.097222222222222
+   ],
+   "inbox_peak_db_above_frame_median_coherent_vs_other": [
+    22.091157913208008,
+    27.884718894958496
+   ],
+   "centre_to_peak_median_coherent_vs_other": [
+    4.123105625617661,
+    1.0590169943749475
+   ]
+  }
+ }
+}

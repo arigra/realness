@@ -1056,3 +1056,24 @@ Run from the repo root with `/truenas/home/arigra/.venv/bin/python audit/scripts
 | `a8_stats.py` | AUDIT A8: independent statistics from the stored per-seed val primaries (results/*/val/*.json). |
 | `a9_rescore.py` | AUDIT A9: rescore audit detections (a4_infer.py, top-200; Part 3 used the GPU-bf16 set in out/dets_gpu) with the INDEPENDENT metric. |
 | `audit_metric.py` | AUDIT: independent class-aware centre AP (no project imports). |
+
+---
+
+## Addendum (2026-12-26, after the PI's post-audit plan, step E)
+
+- **F6.3 Holm correction [corrects this report]:** `a8_stats.py` applied Holm over the 12 *testable* contrasts while
+  the text said 16. The new `audit/scripts/a8b_stats_holm16.py` counts all 16 (untestable = p 1).
+  - On the original inputs, coherent → eng_obj_ped has Holm p = **0.058** (was 0.043): **suggestive, not established**.
+  - bg_patch_all → real stays established (0.021).
+  - With the current results (real_bg_simobj s3 arrived), bg_simobj → bg_patch_all is +0.184, Holm 0.011 (n 2/3).
+  - Output: `audit/out/a8b_stats_holm16.json`.
+- **F6.6 (new, MEDIUM, CONFIRMED): the pedestrian scatterer swap also changes supervision** (`a19_engped_boxes.py`; `docs/notes/eng_obj_ped_supervision.md`).
+  - It adds 15.6% more pedestrian labels (weak objects, median 6 dB).
+  - Only 13% of matched pedestrian boxes are identical.
+  - Doppler extent narrows by about 30%.
+  - Centre shifts are small (median 0.5 cell).
+  - The −0.10 drop occurs at every radius, so it is not a localisation artefact. But it belongs to "point model + its
+    labels", not to appearance alone.
+- **The 0.044 rule is withdrawn** from figures (fig8 band, fig9 pass line), captions and notes (dated amendments).
+  `scripts/rd_final_test.py` and the frozen `results/final_test/plan.json` still carry it. The final test is deferred,
+  and its rule must be re-registered before it runs (see `docs/notes/second_detector_amendment.md`).
