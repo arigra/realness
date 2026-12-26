@@ -1,0 +1,336 @@
+{
+ "simobj": {
+  "samples": 2000,
+  "objects": 2429,
+  "pedestrian": {
+   "n": 672,
+   "dist_median": 0.7071067811865476,
+   "dist_mean": 1.6941268514667116,
+   "dist_p90": 4.301162633521313,
+   "energy_in_box_median": 0.29483220707382973,
+   "energy_in_box_mean": 0.35432278857282573,
+   "peak_outside_share": 0.3958333333333333,
+   "box_median_range_x_doppler": [
+    6.0,
+    12.0
+   ]
+  },
+  "cyclist": {
+   "n": 597,
+   "dist_median": 1.0,
+   "dist_mean": 1.787127147762823,
+   "dist_p90": 4.272001872658765,
+   "energy_in_box_median": 0.5610372245975098,
+   "energy_in_box_mean": 0.5281744640620074,
+   "peak_outside_share": 0.1708542713567839,
+   "box_median_range_x_doppler": [
+    7.0,
+    11.0
+   ]
+  },
+  "car": {
+   "n": 1160,
+   "dist_median": 6.0,
+   "dist_mean": 5.630565688398659,
+   "dist_p90": 9.5,
+   "energy_in_box_median": 0.9320140503563904,
+   "energy_in_box_mean": 0.7783751993994327,
+   "peak_outside_share": 0.05086206896551724,
+   "box_median_range_x_doppler": [
+    21.0,
+    6.0
+   ]
+  }
+ },
+ "patch": {
+  "samples": 2000,
+  "objects": 2429,
+  "pedestrian": {
+   "n": 672,
+   "dist_median": 0.7071067811865476,
+   "dist_mean": 1.7240557076077667,
+   "dist_p90": 4.455038622851749,
+   "energy_in_box_median": 0.29515363793808314,
+   "energy_in_box_mean": 0.355495565153633,
+   "peak_outside_share": 0.3943452380952381,
+   "box_median_range_x_doppler": [
+    6.0,
+    12.0
+   ]
+  },
+  "cyclist": {
+   "n": 597,
+   "dist_median": 1.5,
+   "dist_mean": 2.4492510812432844,
+   "dist_p90": 5.906890052665635,
+   "energy_in_box_median": 0.3216066685591077,
+   "energy_in_box_mean": 0.4082872146181999,
+   "peak_outside_share": 0.3417085427135678,
+   "box_median_range_x_doppler": [
+    7.0,
+    7.0
+   ]
+  },
+  "car": {
+   "n": 1160,
+   "dist_median": 4.527692569068709,
+   "dist_mean": 5.06216629428775,
+   "dist_p90": 9.626747219699498,
+   "energy_in_box_median": 0.9388921514404244,
+   "energy_in_box_mean": 0.8378485055544179,
+   "peak_outside_share": 0.08189655172413793,
+   "box_median_range_x_doppler": [
+    16.0,
+    9.0
+   ]
+  }
+ },
+ "patch_all": {
+  "samples": 2000,
+  "objects": 2429,
+  "pedestrian": {
+   "n": 672,
+   "dist_median": 1.5,
+   "dist_mean": 2.0246142245484977,
+   "dist_p90": 4.123105625617661,
+   "energy_in_box_median": 0.21405309181400756,
+   "energy_in_box_mean": 0.27844314609932336,
+   "peak_outside_share": 0.49107142857142855,
+   "box_median_range_x_doppler": [
+    5.0,
+    6.0
+   ]
+  },
+  "cyclist": {
+   "n": 597,
+   "dist_median": 1.5,
+   "dist_mean": 2.4161277903298983,
+   "dist_p90": 5.752907033235531,
+   "energy_in_box_median": 0.31706962781584175,
+   "energy_in_box_mean": 0.40398022371783787,
+   "peak_outside_share": 0.3500837520938023,
+   "box_median_range_x_doppler": [
+    7.0,
+    7.0
+   ]
+  },
+  "car": {
+   "n": 1160,
+   "dist_median": 4.527692569068709,
+   "dist_mean": 5.06216629428775,
+   "dist_p90": 9.626747219699498,
+   "energy_in_box_median": 0.9387720394796827,
+   "energy_in_box_mean": 0.8373726704860052,
+   "peak_outside_share": 0.08189655172413793,
+   "box_median_range_x_doppler": [
+    16.0,
+    9.0
+   ]
+  }
+ },
+ "E1": {
+  "samples": 2000,
+  "objects": 2429,
+  "pedestrian": {
+   "n": 672,
+   "dist_median": 1.5811388300841898,
+   "dist_mean": 1.9768289699776758,
+   "dist_p90": 4.0,
+   "energy_in_box_median": 0.15947487895610912,
+   "energy_in_box_mean": 0.26940077073093616,
+   "peak_outside_share": 0.4523809523809524,
+   "box_median_range_x_doppler": [
+    5.0,
+    6.0
+   ]
+  },
+  "cyclist": {
+   "n": 597,
+   "dist_median": 1.5811388300841898,
+   "dist_mean": 2.156145410719185,
+   "dist_p90": 4.483281572999747,
+   "energy_in_box_median": 0.49169088218288753,
+   "energy_in_box_mean": 0.49623110992861275,
+   "peak_outside_share": 0.20938023450586266,
+   "box_median_range_x_doppler": [
+    7.0,
+    7.0
+   ]
+  },
+  "car": {
+   "n": 1160,
+   "dist_median": 5.024937810560445,
+   "dist_mean": 5.923805535314737,
+   "dist_p90": 11.597413504743201,
+   "energy_in_box_median": 0.6745982032553337,
+   "energy_in_box_mean": 0.6422699076562352,
+   "peak_outside_share": 0.28448275862068967,
+   "box_median_range_x_doppler": [
+    16.0,
+    9.0
+   ]
+  }
+ },
+ "E2": {
+  "samples": 2000,
+  "objects": 2429,
+  "pedestrian": {
+   "n": 672,
+   "dist_median": 1.0,
+   "dist_mean": 1.9174097494525835,
+   "dist_p90": 4.6097722286464435,
+   "energy_in_box_median": 0.29010920539733587,
+   "energy_in_box_mean": 0.32020898605348747,
+   "peak_outside_share": 0.4270833333333333,
+   "box_median_range_x_doppler": [
+    6.0,
+    12.0
+   ]
+  },
+  "cyclist": {
+   "n": 597,
+   "dist_median": 1.118033988749895,
+   "dist_mean": 3.483991210913027,
+   "dist_p90": 9.754322892561976,
+   "energy_in_box_median": 0.38220545304094145,
+   "energy_in_box_mean": 0.4056813292950626,
+   "peak_outside_share": 0.2830820770519263,
+   "box_median_range_x_doppler": [
+    7.0,
+    11.0
+   ]
+  },
+  "car": {
+   "n": 1160,
+   "dist_median": 3.5355339059327378,
+   "dist_mean": 3.6392559202140697,
+   "dist_p90": 6.5,
+   "energy_in_box_median": 0.8997470304839655,
+   "energy_in_box_mean": 0.7883360929229913,
+   "peak_outside_share": 0.09310344827586207,
+   "box_median_range_x_doppler": [
+    21.0,
+    6.0
+   ]
+  }
+ },
+ "patch_simboxes": {
+  "samples": 2000,
+  "objects": 2429,
+  "pedestrian": {
+   "n": 672,
+   "dist_median": 0.7071067811865476,
+   "dist_mean": 1.7240557076077667,
+   "dist_p90": 4.455038622851749,
+   "energy_in_box_median": 0.29515363793808314,
+   "energy_in_box_mean": 0.355495565153633,
+   "peak_outside_share": 0.3943452380952381,
+   "box_median_range_x_doppler": [
+    6.0,
+    12.0
+   ]
+  },
+  "cyclist": {
+   "n": 597,
+   "dist_median": 1.118033988749895,
+   "dist_mean": 3.4862294144187,
+   "dist_p90": 9.754322892561976,
+   "energy_in_box_median": 0.390762783055291,
+   "energy_in_box_mean": 0.4101401077597258,
+   "peak_outside_share": 0.27638190954773867,
+   "box_median_range_x_doppler": [
+    7.0,
+    11.0
+   ]
+  },
+  "car": {
+   "n": 1160,
+   "dist_median": 3.5355339059327378,
+   "dist_mean": 3.6339416428136695,
+   "dist_p90": 6.5,
+   "energy_in_box_median": 0.9004589155425804,
+   "energy_in_box_mean": 0.7889508227037528,
+   "peak_outside_share": 0.09137931034482759,
+   "box_median_range_x_doppler": [
+    21.0,
+    6.0
+   ]
+  }
+ },
+ "real_train": {
+  "samples": 2000,
+  "objects": 2450,
+  "pedestrian": {
+   "n": 661,
+   "dist_median": 1.118033988749895,
+   "dist_mean": 1.5809923260866157,
+   "dist_p90": 3.3541019662496847,
+   "energy_in_box_median": 0.2898099869099397,
+   "energy_in_box_mean": 0.32351422423247134,
+   "peak_outside_share": 0.367624810892587,
+   "box_median_range_x_doppler": [
+    5.0,
+    5.0
+   ]
+  },
+  "cyclist": {
+   "n": 571,
+   "dist_median": 1.4142135623730951,
+   "dist_mean": 1.9305958943524264,
+   "dist_p90": 4.301162633521313,
+   "energy_in_box_median": 0.360371701401613,
+   "energy_in_box_mean": 0.3800581311998875,
+   "peak_outside_share": 0.35901926444833626,
+   "box_median_range_x_doppler": [
+    7.0,
+    7.0
+   ]
+  },
+  "car": {
+   "n": 1218,
+   "dist_median": 3.640054944640259,
+   "dist_mean": 4.9613619931212565,
+   "dist_p90": 10.04987562112089,
+   "energy_in_box_median": 0.9399343365135779,
+   "energy_in_box_mean": 0.8249275631068782,
+   "peak_outside_share": 0.048440065681444995,
+   "box_median_range_x_doppler": [
+    15.0,
+    9.0
+   ]
+  }
+ },
+ "flags_systematic_misalignment": [
+  {
+   "condition": "simobj",
+   "class": "car",
+   "dist_median_minus_real": 2.36,
+   "outside_share_minus_real": 0.0024
+  },
+  {
+   "condition": "patch_all",
+   "class": "pedestrian",
+   "dist_median_minus_real": 0.382,
+   "outside_share_minus_real": 0.1234
+  },
+  {
+   "condition": "E1",
+   "class": "pedestrian",
+   "dist_median_minus_real": 0.463,
+   "outside_share_minus_real": 0.0848
+  },
+  {
+   "condition": "E1",
+   "class": "car",
+   "dist_median_minus_real": 1.385,
+   "outside_share_minus_real": 0.236
+  },
+  {
+   "condition": "E2",
+   "class": "pedestrian",
+   "dist_median_minus_real": -0.118,
+   "outside_share_minus_real": 0.0595
+  }
+ ],
+ "rule": "median dist > real train + 1 cell, or peak-outside share > real train + 5 points (pre-registered)"
+}

@@ -1,0 +1,366 @@
+{
+ "abl_E1": {
+  "maps_from": "real_scene_simobj",
+  "boxes_from": "real_scene_patch_all",
+  "info_matches_intent": true,
+  "train": {
+   "rd_bitwise_equal_maps_source": true,
+   "rd_differs_from_box_source": true,
+   "boxes_equal_box_source": true,
+   "classes_equal_both_sources": true,
+   "n_obj_equal_both": true,
+   "sample_order_equal_both": true,
+   "keys_equal_both": true,
+   "scene_ids_equal_both": true,
+   "key_prefix_is_set_name": true,
+   "object_correspondence": {
+    "frames_with_2plus_objects": 809,
+    "identity_assignment": 809,
+    "identity_share": 1.0,
+    "box_centre_shift_map_source_vs_box_source": {
+     "pedestrian": {
+      "n": 1292,
+      "median": 1.5,
+      "p95": 4.255853220612052,
+      "max": 9.82344135219425
+     },
+     "cyclist": {
+      "n": 1142,
+      "median": 1.5811388300841898,
+      "p95": 5.5901699437494745,
+      "max": 14.577379737113251
+     },
+     "car": {
+      "n": 2240,
+      "median": 3.5,
+      "p95": 8.5,
+      "max": 16.56804152578089
+     }
+    }
+   },
+   "fingerprints": {
+    "rd": "09fb5053a3e594fe7f88a66e614ea145",
+    "objs": "8d6d6b054b48a4e410675334ef2305e3",
+    "keys": "028cbbe10d27eac6f9a146a5e3896e30",
+    "sample_idx": "4336650063ee3be45a35d03993296b14",
+    "n_obj": "d3452d6fc94bf11ef381e8a7023d2d08"
+   },
+   "fingerprints_match_info_json": true,
+   "samples": 8016,
+   "objects": 4674,
+   "objects_by_class": [
+    1292,
+    1142,
+    2240
+   ],
+   "box_cols_changed_vs_maps_source_share": 0.998502353444587,
+   "box_cols_changed_by_class": {
+    "pedestrian": 0.9969040247678018,
+    "cyclist": 0.9973730297723292,
+    "car": 1.0
+   },
+   "ALL_PASS": true
+  },
+  "val": {
+   "rd_bitwise_equal_maps_source": true,
+   "rd_differs_from_box_source": true,
+   "boxes_equal_box_source": true,
+   "classes_equal_both_sources": true,
+   "n_obj_equal_both": true,
+   "sample_order_equal_both": true,
+   "keys_equal_both": true,
+   "scene_ids_equal_both": true,
+   "key_prefix_is_set_name": true,
+   "object_correspondence": {
+    "frames_with_2plus_objects": 78,
+    "identity_assignment": 78,
+    "identity_share": 1.0,
+    "box_centre_shift_map_source_vs_box_source": {
+     "pedestrian": {
+      "n": 96,
+      "median": 1.540569415042095,
+      "p95": 5.2071525046537515,
+      "max": 6.519202405202649
+     },
+     "cyclist": {
+      "n": 110,
+      "median": 1.6919572339080922,
+      "p95": 4.842973316107584,
+      "max": 6.5
+     },
+     "car": {
+      "n": 253,
+      "median": 3.5,
+      "p95": 7.819530069046383,
+      "max": 12.257650672131263
+     }
+    }
+   },
+   "fingerprints": {
+    "rd": "c0a54fd69d40e8edaf64db93f307cf3a",
+    "objs": "2335efdcf4956c9ee5c9f1abe4657489",
+    "keys": "3222ee723c2e3b7adb6f88c8e232e6a1",
+    "sample_idx": "8d88a65d08ee5407e86376bdb547311d",
+    "n_obj": "c889842d6ee85e3ae8d03dd9e0c5fcb7"
+   },
+   "fingerprints_match_info_json": true,
+   "samples": 800,
+   "objects": 459,
+   "objects_by_class": [
+    96,
+    110,
+    253
+   ],
+   "box_cols_changed_vs_maps_source_share": 1.0,
+   "box_cols_changed_by_class": {
+    "pedestrian": 1.0,
+    "cyclist": 1.0,
+    "car": 1.0
+   },
+   "ALL_PASS": true
+  }
+ },
+ "abl_E2": {
+  "maps_from": "real_scene_patch_all",
+  "boxes_from": "real_scene_simobj",
+  "info_matches_intent": true,
+  "train": {
+   "rd_bitwise_equal_maps_source": true,
+   "rd_differs_from_box_source": true,
+   "boxes_equal_box_source": true,
+   "classes_equal_both_sources": true,
+   "n_obj_equal_both": true,
+   "sample_order_equal_both": true,
+   "keys_equal_both": true,
+   "scene_ids_equal_both": true,
+   "key_prefix_is_set_name": true,
+   "object_correspondence": {
+    "frames_with_2plus_objects": 809,
+    "identity_assignment": 809,
+    "identity_share": 1.0,
+    "box_centre_shift_map_source_vs_box_source": {
+     "pedestrian": {
+      "n": 1292,
+      "median": 1.5,
+      "p95": 4.255853220612052,
+      "max": 9.82344135219425
+     },
+     "cyclist": {
+      "n": 1142,
+      "median": 1.5811388300841898,
+      "p95": 5.5901699437494745,
+      "max": 14.577379737113251
+     },
+     "car": {
+      "n": 2240,
+      "median": 3.5,
+      "p95": 8.5,
+      "max": 16.56804152578089
+     }
+    }
+   },
+   "fingerprints": {
+    "rd": "0a88add614d2003777c3072f4d32b8f3",
+    "objs": "f6863febcdc03fedf47100bd1c05155c",
+    "keys": "9a72329f2a4c341cb701229a6267ebc5",
+    "sample_idx": "4336650063ee3be45a35d03993296b14",
+    "n_obj": "d3452d6fc94bf11ef381e8a7023d2d08"
+   },
+   "fingerprints_match_info_json": true,
+   "samples": 8016,
+   "objects": 4674,
+   "objects_by_class": [
+    1292,
+    1142,
+    2240
+   ],
+   "box_cols_changed_vs_maps_source_share": 0.998502353444587,
+   "box_cols_changed_by_class": {
+    "pedestrian": 0.9969040247678018,
+    "cyclist": 0.9973730297723292,
+    "car": 1.0
+   },
+   "ALL_PASS": true
+  },
+  "val": {
+   "rd_bitwise_equal_maps_source": true,
+   "rd_differs_from_box_source": true,
+   "boxes_equal_box_source": true,
+   "classes_equal_both_sources": true,
+   "n_obj_equal_both": true,
+   "sample_order_equal_both": true,
+   "keys_equal_both": true,
+   "scene_ids_equal_both": true,
+   "key_prefix_is_set_name": true,
+   "object_correspondence": {
+    "frames_with_2plus_objects": 78,
+    "identity_assignment": 78,
+    "identity_share": 1.0,
+    "box_centre_shift_map_source_vs_box_source": {
+     "pedestrian": {
+      "n": 96,
+      "median": 1.540569415042095,
+      "p95": 5.2071525046537515,
+      "max": 6.519202405202649
+     },
+     "cyclist": {
+      "n": 110,
+      "median": 1.6919572339080922,
+      "p95": 4.842973316107584,
+      "max": 6.5
+     },
+     "car": {
+      "n": 253,
+      "median": 3.5,
+      "p95": 7.819530069046383,
+      "max": 12.257650672131263
+     }
+    }
+   },
+   "fingerprints": {
+    "rd": "33dc8cc44d3cb94ad95b8d0042586cfb",
+    "objs": "d9098c885fd6cafda5b33a678dd976c3",
+    "keys": "b61a456f61bc6724e6912b7e1b39c5f1",
+    "sample_idx": "8d88a65d08ee5407e86376bdb547311d",
+    "n_obj": "c889842d6ee85e3ae8d03dd9e0c5fcb7"
+   },
+   "fingerprints_match_info_json": true,
+   "samples": 800,
+   "objects": 459,
+   "objects_by_class": [
+    96,
+    110,
+    253
+   ],
+   "box_cols_changed_vs_maps_source_share": 1.0,
+   "box_cols_changed_by_class": {
+    "pedestrian": 1.0,
+    "cyclist": 1.0,
+    "car": 1.0
+   },
+   "ALL_PASS": true
+  }
+ },
+ "abl_patch_simboxes": {
+  "maps_from": "real_scene_patch",
+  "boxes_from": "real_scene_simobj",
+  "info_matches_intent": true,
+  "train": {
+   "rd_bitwise_equal_maps_source": true,
+   "rd_differs_from_box_source": true,
+   "boxes_equal_box_source": true,
+   "classes_equal_both_sources": true,
+   "n_obj_equal_both": true,
+   "sample_order_equal_both": true,
+   "keys_equal_both": true,
+   "scene_ids_equal_both": true,
+   "key_prefix_is_set_name": true,
+   "object_correspondence": {
+    "frames_with_2plus_objects": 809,
+    "identity_assignment": 809,
+    "identity_share": 1.0,
+    "box_centre_shift_map_source_vs_box_source": {
+     "pedestrian": {
+      "n": 1292,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     },
+     "cyclist": {
+      "n": 1142,
+      "median": 1.5811388300841898,
+      "p95": 5.5901699437494745,
+      "max": 14.577379737113251
+     },
+     "car": {
+      "n": 2240,
+      "median": 3.5,
+      "p95": 8.5,
+      "max": 16.56804152578089
+     }
+    }
+   },
+   "fingerprints": {
+    "rd": "c50d85430eab520e30295fc46a5e2675",
+    "objs": "f6863febcdc03fedf47100bd1c05155c",
+    "keys": "2e0f746a6376e90bcaa1e0240842b5fe",
+    "sample_idx": "4336650063ee3be45a35d03993296b14",
+    "n_obj": "d3452d6fc94bf11ef381e8a7023d2d08"
+   },
+   "fingerprints_match_info_json": true,
+   "samples": 8016,
+   "objects": 4674,
+   "objects_by_class": [
+    1292,
+    1142,
+    2240
+   ],
+   "box_cols_changed_vs_maps_source_share": 0.7229353872486093,
+   "box_cols_changed_by_class": {
+    "pedestrian": 0.0,
+    "cyclist": 0.9973730297723292,
+    "car": 1.0
+   },
+   "ALL_PASS": true
+  },
+  "val": {
+   "rd_bitwise_equal_maps_source": true,
+   "rd_differs_from_box_source": true,
+   "boxes_equal_box_source": true,
+   "classes_equal_both_sources": true,
+   "n_obj_equal_both": true,
+   "sample_order_equal_both": true,
+   "keys_equal_both": true,
+   "scene_ids_equal_both": true,
+   "key_prefix_is_set_name": true,
+   "object_correspondence": {
+    "frames_with_2plus_objects": 78,
+    "identity_assignment": 78,
+    "identity_share": 1.0,
+    "box_centre_shift_map_source_vs_box_source": {
+     "pedestrian": {
+      "n": 96,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     },
+     "cyclist": {
+      "n": 110,
+      "median": 1.6919572339080922,
+      "p95": 4.842973316107584,
+      "max": 6.5
+     },
+     "car": {
+      "n": 253,
+      "median": 3.5,
+      "p95": 7.819530069046383,
+      "max": 12.257650672131263
+     }
+    }
+   },
+   "fingerprints": {
+    "rd": "987c04a4d1488be1e36b64bccdc88a4c",
+    "objs": "d9098c885fd6cafda5b33a678dd976c3",
+    "keys": "1b98b4ff80640500933bcf12f9aa5c34",
+    "sample_idx": "8d88a65d08ee5407e86376bdb547311d",
+    "n_obj": "c889842d6ee85e3ae8d03dd9e0c5fcb7"
+   },
+   "fingerprints_match_info_json": true,
+   "samples": 800,
+   "objects": 459,
+   "objects_by_class": [
+    96,
+    110,
+    253
+   ],
+   "box_cols_changed_vs_maps_source_share": 0.7908496732026143,
+   "box_cols_changed_by_class": {
+    "pedestrian": 0.0,
+    "cyclist": 1.0,
+    "car": 1.0
+   },
+   "ALL_PASS": true
+  }
+ },
+ "ALL_SETS_PASS": true
+}
