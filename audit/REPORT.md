@@ -234,3 +234,83 @@ match the summary values in the earlier notes (0.473, 0.362, 0.326, 0.264, 0.228
 only its "pooled p" is wrong (F6.1).
 
 LORO and the six validation recordings: see Part 2/3 (recording-cluster bootstrap on the audit's own detections).
+
+---
+
+## Part 5. Realism metrics and the correlation analysis
+
+Scripts: `a10_fid_corr.py` (correlations from `results/rd_realism/<set>.json` + audit truth means; own Spearman with
+ties, 2,000 bootstrap resamples over sets, leave-one-out, seed-noise redraws, pairwise ranking, min-FID regret) and
+`a11_fid_formula.py` (formula check). Outputs `audit/out/a10_fid_corr.json`, `a11_fid_formula.json`.
+
+### F5.1 Implementation: CONFIRMED correct
+
+- **FID formula.** `scripts/rd_realism.py:116-123` agrees with an independent eigendecomposition FID to 1e-12. On
+  Gaussian data with a known FID (analytic 63.990), both give 64.002, a difference of sampling error only.
+- **KID.** `rd_realism.py:126-135` is the unbiased MMD² with the cubic kernel. Two samples from the same distribution
+  give 0.0004 ± 0.0013.
+- **Inputs.**
+  - Inception: the last frame of each 5-frame sample, scaled with the real-train 0.5/99.9 percentiles and clipped,
+    copied to 3 channels, bilinearly resized 256×64 → 299×299 (the Doppler axis is stretched ≈ 4.7×), standard
+    pt_inception-2015-12-05 weights, 2,048-d pool3.
+  - Radar features: the real-trained gate detector (seed 1), global-average-pooled bottleneck.
+  - All sets n = 8,016 against the real **train** split. The real-vs-real reference (two 9-recording halves) gives
+    FID 3.93.
+- These are standard choices. The issues below concern meaning, not arithmetic.
+
+### F5.2 HIGH, CONFIRMED: Inception FID is nearly blind to the object-level interventions it is used to judge
+
+Fifteen coherent-renderer variants have Inception FID 188.0–189.3 while their truth spans 0.064–0.228:
+eng_obj_ped 0.064, eng_objects 0.079, recipe_R4 0.139, real_cyc_patch 0.142, eng_obj_car 0.144, cyc_fixed 0.145,
+swap_labels 0.147, recipe_R3 0.153, eng_obj_cyc 0.154, coherent 0.165, swap_scenes 0.172, recipe_R2 0.181,
+eng_temporal 0.188, recipe_R1 0.189, real_scene_simobj 0.228.
+
+These sets change objects, labels or scenes, which are a few percent of the cells; FID is dominated by the
+background and noise texture. The flat band therefore shows that **FID does not measure object realism on RD maps**.
+It does not show that "realism does not matter".
+
+The domain classifier is saturated: AUC values are {0.76, 0.9998, 1.0}, and almost every set gives 1.0. It cannot
+rank the sets.
+
+**Band presentation (selection):** the earlier note lists 8 "original" sets (188.3–189.1), defined post hoc as the
+coherent-engine sets. Seven more sets fall in or next to the band (cyc_fixed, real_cyc_patch, R1–R4,
+real_scene_simobj), and they extend the truth range to 0.228. Presenting 8 is not misleading in direction, but the
+band must be defined by a stated FID interval and list every set inside it.
+
+### F5.3 HIGH, CONFIRMED: the correlations reproduce, but their CIs do not support a general "realism is not utility"
+
+| Sets | n | Inception FID ρ [boot 95% CI] | Radar FID ρ [CI] | Pairwise accuracy (Inception / radar) |
+|---|---|---|---|---|
+| all | 44 | −0.13 [−0.43, +0.21] | **−0.36** [−0.61, −0.06] | 0.54 / 0.63 |
+| planned 16 (confirmatory) | 16 | +0.31 [−0.25, +0.71] | −0.03 [−0.54, +0.59] | 0.41 / 0.51 |
+| no generators | 37 | +0.08 [−0.23, +0.40] | −0.11 [−0.42, +0.21] | 0.47 / 0.54 |
+| DiT family | 7 | **−0.96** [−1.00, −0.57] | **−0.93** [−1.00, −0.41] | 0.95 / 0.90 |
+| coherent family | 28 | −0.27 [−0.56, +0.09] | −0.30 [−0.57, +0.03] | 0.58 / 0.61 |
+| tuned family | 7 | −0.21 [−0.96, +0.81] | +0.14 [−1.00, +0.96] | 0.57 / 0.48 |
+
+(A negative ρ means lower FID goes with higher utility, the "realism helps" direction.)
+
+- The headline values reproduce: −0.13, −0.36 and −0.11 (no generators). Leave-one-out ranges are narrow, and
+  seed-noise redraws are in the JSON.
+- The **confirmatory** planned-16 test is uninformative: CI [−0.25, +0.71]. It neither shows nor excludes a moderate
+  realism→utility relation in either direction.
+- **Within the DiT family, FID predicts utility almost perfectly** (ρ −0.96; picking the lowest FID loses nothing).
+  The generators vary in real fine-tuning data, so this is a dose-response that FID does capture.
+- The across-family "no relation" mainly reflects the simulator families (F5.2), where FID is blind to objects.
+- **Variants are not independent:** 27–28 sets share the coherent parent and differ by one swap. The effective n is
+  far below 44, so pooled p-values (0.018 for radar FID) overstate the evidence.
+- **Multiple comparisons:** 6 groups × 4 metrics are reported. Only the DiT-family correlations would survive any
+  correction.
+- **Min-FID selection regret:** 0.154 of utility (all sets and no-generator sets), 0.067 (planned 16), 0 (DiT family).
+
+**Verdict on the central claim:** "Image-realism metrics (FID/KID/domain AUC) do not rank synthetic RD training
+sets by detector utility across simulator families, and are insensitive to object-level changes" is supported.
+"Realism is not utility" as a general statement is **overstated**. Within the generator family the metric and
+utility agree, and the planned test has no power to exclude a realism effect.
+
+### F5.4 MEDIUM, CONFIRMED: generator FID is measured against the generator's own training data
+
+gen_real_scenes' DiT was fine-tuned on all 1,005 real train windows (radSeq `data/carrada_seq` train = official
+Train, 18 recordings; verified from its meta), and FID is computed against the same real train split. Its FID of 14.6
+therefore partly rewards fitting the training set. A val-split reference would be the fair one for the generator
+(the earlier memorisation check found no copying; see Part 7).
