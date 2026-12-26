@@ -1,0 +1,150 @@
+{
+ "reference": "real CARRADA train, all 8,088 frames (18 recordings)",
+ "n_per_set": 300,
+ "pad": 2,
+ "margin": 0.1,
+ "sets": {
+  "real_null": {
+   "n": 300,
+   "median_best_other_recording": {
+    "whole_map": 0.7805567681789398,
+    "object_region": 0.7315821349620819
+   }
+  },
+  "gen_real_scenes": {
+   "n": 300,
+   "summary": {
+    "whole_map": {
+     "median_best": 0.802525520324707,
+     "median_source": 0.7429581880569458,
+     "median_real_next_frame": 0.78682741522789,
+     "share_best_is_source": 0.05333333333333334,
+     "share_best_within_3_frames_of_source": 0.17333333333333334,
+     "share_best_same_recording": 0.25666666666666665,
+     "median_source_rank": 1112.5,
+     "median_best_other_recording": 0.7990164160728455,
+     "share_best_above_real_next_frame_plus_0.10": 0.07666666666666666
+    },
+    "object_region": {
+     "median_best": 0.7732682228088379,
+     "median_source": 0.5777192115783691,
+     "median_real_next_frame": 0.6973281800746918,
+     "share_best_is_source": 0.08666666666666667,
+     "share_best_within_3_frames_of_source": 0.22333333333333333,
+     "share_best_same_recording": 0.3433333333333333,
+     "median_source_rank": 31.5,
+     "median_best_other_recording": 0.7517660856246948,
+     "share_best_above_real_next_frame_plus_0.10": 0.4266666666666667
+    }
+   }
+  },
+  "gen_n25": {
+   "n": 300,
+   "summary": {
+    "whole_map": {
+     "median_best": 0.517123818397522,
+     "median_source": 0.4021105319261551,
+     "median_real_next_frame": 0.7681533098220825,
+     "share_best_is_source": 0.0,
+     "share_best_within_3_frames_of_source": 0.0,
+     "share_best_same_recording": 0.0033333333333333335,
+     "median_source_rank": 3574.0,
+     "median_best_other_recording": 0.517123818397522,
+     "share_best_above_real_next_frame_plus_0.10": 0.05333333333333334
+    },
+    "object_region": {
+     "median_best": 0.6940605938434601,
+     "median_source": 0.3171023279428482,
+     "median_real_next_frame": 0.6673858165740967,
+     "share_best_is_source": 0.03333333333333333,
+     "share_best_within_3_frames_of_source": 0.08333333333333333,
+     "share_best_same_recording": 0.11666666666666667,
+     "median_source_rank": 2456.0,
+     "median_best_other_recording": 0.6929990649223328,
+     "share_best_above_real_next_frame_plus_0.10": 0.2966666666666667
+    }
+   }
+  },
+  "gen_n50": {
+   "n": 300,
+   "summary": {
+    "whole_map": {
+     "median_best": 0.7082870602607727,
+     "median_source": 0.659887820482254,
+     "median_real_next_frame": 0.7794601917266846,
+     "share_best_is_source": 0.016666666666666666,
+     "share_best_within_3_frames_of_source": 0.08333333333333333,
+     "share_best_same_recording": 0.18666666666666668,
+     "median_source_rank": 2654.0,
+     "median_best_other_recording": 0.7074104249477386,
+     "share_best_above_real_next_frame_plus_0.10": 0.06
+    },
+    "object_region": {
+     "median_best": 0.692776083946228,
+     "median_source": 0.4202659875154495,
+     "median_real_next_frame": 0.6652407050132751,
+     "share_best_is_source": 0.04666666666666667,
+     "share_best_within_3_frames_of_source": 0.11666666666666667,
+     "share_best_same_recording": 0.19666666666666666,
+     "median_source_rank": 383.5,
+     "median_best_other_recording": 0.6877821385860443,
+     "share_best_above_real_next_frame_plus_0.10": 0.27
+    }
+   }
+  },
+  "gen_n100": {
+   "n": 300,
+   "summary": {
+    "whole_map": {
+     "median_best": 0.7849330902099609,
+     "median_source": 0.7499088048934937,
+     "median_real_next_frame": 0.779536247253418,
+     "share_best_is_source": 0.09,
+     "share_best_within_3_frames_of_source": 0.22333333333333333,
+     "share_best_same_recording": 0.36333333333333334,
+     "median_source_rank": 525.0,
+     "median_best_other_recording": 0.7783525288105011,
+     "share_best_above_real_next_frame_plus_0.10": 0.06666666666666667
+    },
+    "object_region": {
+     "median_best": 0.7301619648933411,
+     "median_source": 0.5926493406295776,
+     "median_real_next_frame": 0.6639417409896851,
+     "share_best_is_source": 0.16,
+     "share_best_within_3_frames_of_source": 0.3566666666666667,
+     "share_best_same_recording": 0.4533333333333333,
+     "median_source_rank": 8.0,
+     "median_best_other_recording": 0.6973861455917358,
+     "share_best_above_real_next_frame_plus_0.10": 0.43666666666666665
+    }
+   }
+  },
+  "gen_n250": {
+   "n": 300,
+   "summary": {
+    "whole_map": {
+     "median_best": 0.8011024594306946,
+     "median_source": 0.7831379473209381,
+     "median_real_next_frame": 0.7829799652099609,
+     "share_best_is_source": 0.18666666666666668,
+     "share_best_within_3_frames_of_source": 0.41,
+     "share_best_same_recording": 0.56,
+     "median_source_rank": 25.0,
+     "median_best_other_recording": 0.7940902411937714,
+     "share_best_above_real_next_frame_plus_0.10": 0.06333333333333334
+    },
+    "object_region": {
+     "median_best": 0.7930472493171692,
+     "median_source": 0.7276598811149597,
+     "median_real_next_frame": 0.703212559223175,
+     "share_best_is_source": 0.23666666666666666,
+     "share_best_within_3_frames_of_source": 0.53,
+     "share_best_same_recording": 0.59,
+     "median_source_rank": 3.0,
+     "median_best_other_recording": 0.7467561066150665,
+     "share_best_above_real_next_frame_plus_0.10": 0.43666666666666665
+    }
+   }
+  }
+ }
+}

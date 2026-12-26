@@ -1,0 +1,3331 @@
+{
+ "definition": "found = any-class detection with score >= thr within radius cells of the box centre (Doppler circular); called = nearest such detection's class; published: thr 0.1, radius 4, seed 1",
+ "per_model": {
+  "real": {
+   "1": {
+    "thr0.05_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 635,
+      "called_pedestrian": 517,
+      "called_cyclist": 117,
+      "called_car": 1
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 239,
+      "called_pedestrian": 26,
+      "called_cyclist": 204,
+      "called_car": 9
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 317,
+      "called_pedestrian": 0,
+      "called_cyclist": 0,
+      "called_car": 317
+     },
+     "ped_to_cyclist_share": 0.18425196850393702
+    },
+    "thr0.05_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 718,
+      "called_pedestrian": 590,
+      "called_cyclist": 126,
+      "called_car": 2
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 288,
+      "called_pedestrian": 37,
+      "called_cyclist": 239,
+      "called_car": 12
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 398,
+      "called_pedestrian": 0,
+      "called_cyclist": 0,
+      "called_car": 398
+     },
+     "ped_to_cyclist_share": 0.17548746518105848
+    },
+    "thr0.1_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 605,
+      "called_pedestrian": 492,
+      "called_cyclist": 112,
+      "called_car": 1
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 225,
+      "called_pedestrian": 23,
+      "called_cyclist": 194,
+      "called_car": 8
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 304,
+      "called_pedestrian": 0,
+      "called_cyclist": 0,
+      "called_car": 304
+     },
+     "ped_to_cyclist_share": 0.18512396694214875
+    },
+    "thr0.1_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 685,
+      "called_pedestrian": 562,
+      "called_cyclist": 121,
+      "called_car": 2
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 269,
+      "called_pedestrian": 34,
+      "called_cyclist": 224,
+      "called_car": 11
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 374,
+      "called_pedestrian": 0,
+      "called_cyclist": 0,
+      "called_car": 374
+     },
+     "ped_to_cyclist_share": 0.17664233576642335
+    },
+    "thr0.3_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 500,
+      "called_pedestrian": 414,
+      "called_cyclist": 86,
+      "called_car": 0
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 185,
+      "called_pedestrian": 18,
+      "called_cyclist": 160,
+      "called_car": 7
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 267,
+      "called_pedestrian": 0,
+      "called_cyclist": 0,
+      "called_car": 267
+     },
+     "ped_to_cyclist_share": 0.172
+    },
+    "thr0.3_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 563,
+      "called_pedestrian": 472,
+      "called_cyclist": 91,
+      "called_car": 0
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 222,
+      "called_pedestrian": 28,
+      "called_cyclist": 185,
+      "called_car": 9
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 329,
+      "called_pedestrian": 0,
+      "called_cyclist": 0,
+      "called_car": 329
+     },
+     "ped_to_cyclist_share": 0.16163410301953818
+    }
+   },
+   "2": {
+    "thr0.05_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 617,
+      "called_pedestrian": 529,
+      "called_cyclist": 86,
+      "called_car": 2
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 227,
+      "called_pedestrian": 23,
+      "called_cyclist": 187,
+      "called_car": 17
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 335,
+      "called_pedestrian": 0,
+      "called_cyclist": 0,
+      "called_car": 335
+     },
+     "ped_to_cyclist_share": 0.1393841166936791
+    },
+    "thr0.05_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 702,
+      "called_pedestrian": 596,
+      "called_cyclist": 104,
+      "called_car": 2
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 271,
+      "called_pedestrian": 28,
+      "called_cyclist": 225,
+      "called_car": 18
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 412,
+      "called_pedestrian": 0,
+      "called_cyclist": 0,
+      "called_car": 412
+     },
+     "ped_to_cyclist_share": 0.14814814814814814
+    },
+    "thr0.1_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 577,
+      "called_pedestrian": 494,
+      "called_cyclist": 82,
+      "called_car": 1
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 212,
+      "called_pedestrian": 24,
+      "called_cyclist": 177,
+      "called_car": 11
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 313,
+      "called_pedestrian": 0,
+      "called_cyclist": 0,
+      "called_car": 313
+     },
+     "ped_to_cyclist_share": 0.14211438474870017
+    },
+    "thr0.1_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 657,
+      "called_pedestrian": 559,
+      "called_cyclist": 97,
+      "called_car": 1
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 254,
+      "called_pedestrian": 29,
+      "called_cyclist": 213,
+      "called_car": 12
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 387,
+      "called_pedestrian": 0,
+      "called_cyclist": 0,
+      "called_car": 387
+     },
+     "ped_to_cyclist_share": 0.1476407914764079
+    },
+    "thr0.3_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 471,
+      "called_pedestrian": 411,
+      "called_cyclist": 60,
+      "called_car": 0
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 173,
+      "called_pedestrian": 17,
+      "called_cyclist": 151,
+      "called_car": 5
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 275,
+      "called_pedestrian": 0,
+      "called_cyclist": 0,
+      "called_car": 275
+     },
+     "ped_to_cyclist_share": 0.12738853503184713
+    },
+    "thr0.3_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 530,
+      "called_pedestrian": 466,
+      "called_cyclist": 64,
+      "called_car": 0
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 207,
+      "called_pedestrian": 21,
+      "called_cyclist": 180,
+      "called_car": 6
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 338,
+      "called_pedestrian": 0,
+      "called_cyclist": 0,
+      "called_car": 338
+     },
+     "ped_to_cyclist_share": 0.12075471698113208
+    }
+   },
+   "3": {
+    "thr0.05_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 602,
+      "called_pedestrian": 501,
+      "called_cyclist": 101,
+      "called_car": 0
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 248,
+      "called_pedestrian": 20,
+      "called_cyclist": 222,
+      "called_car": 6
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 331,
+      "called_pedestrian": 1,
+      "called_cyclist": 2,
+      "called_car": 328
+     },
+     "ped_to_cyclist_share": 0.16777408637873753
+    },
+    "thr0.05_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 682,
+      "called_pedestrian": 566,
+      "called_cyclist": 115,
+      "called_car": 1
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 290,
+      "called_pedestrian": 28,
+      "called_cyclist": 255,
+      "called_car": 7
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 416,
+      "called_pedestrian": 1,
+      "called_cyclist": 2,
+      "called_car": 413
+     },
+     "ped_to_cyclist_share": 0.16862170087976538
+    },
+    "thr0.1_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 553,
+      "called_pedestrian": 468,
+      "called_cyclist": 85,
+      "called_car": 0
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 236,
+      "called_pedestrian": 19,
+      "called_cyclist": 211,
+      "called_car": 6
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 315,
+      "called_pedestrian": 1,
+      "called_cyclist": 2,
+      "called_car": 312
+     },
+     "ped_to_cyclist_share": 0.15370705244122965
+    },
+    "thr0.1_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 633,
+      "called_pedestrian": 532,
+      "called_cyclist": 100,
+      "called_car": 1
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 275,
+      "called_pedestrian": 26,
+      "called_cyclist": 243,
+      "called_car": 6
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 392,
+      "called_pedestrian": 1,
+      "called_cyclist": 2,
+      "called_car": 389
+     },
+     "ped_to_cyclist_share": 0.1579778830963665
+    },
+    "thr0.3_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 462,
+      "called_pedestrian": 399,
+      "called_cyclist": 63,
+      "called_car": 0
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 201,
+      "called_pedestrian": 15,
+      "called_cyclist": 181,
+      "called_car": 5
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 273,
+      "called_pedestrian": 1,
+      "called_cyclist": 1,
+      "called_car": 271
+     },
+     "ped_to_cyclist_share": 0.13636363636363635
+    },
+    "thr0.3_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 533,
+      "called_pedestrian": 457,
+      "called_cyclist": 75,
+      "called_car": 1
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 230,
+      "called_pedestrian": 21,
+      "called_cyclist": 204,
+      "called_car": 5
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 335,
+      "called_pedestrian": 1,
+      "called_cyclist": 1,
+      "called_car": 333
+     },
+     "ped_to_cyclist_share": 0.14071294559099437
+    }
+   }
+  },
+  "coherent": {
+   "1": {
+    "thr0.05_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 307,
+      "called_pedestrian": 261,
+      "called_cyclist": 34,
+      "called_car": 12
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 93,
+      "called_pedestrian": 11,
+      "called_cyclist": 58,
+      "called_car": 24
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 99,
+      "called_pedestrian": 0,
+      "called_cyclist": 51,
+      "called_car": 48
+     },
+     "ped_to_cyclist_share": 0.11074918566775244
+    },
+    "thr0.05_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 376,
+      "called_pedestrian": 307,
+      "called_cyclist": 56,
+      "called_car": 13
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 106,
+      "called_pedestrian": 15,
+      "called_cyclist": 66,
+      "called_car": 25
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 128,
+      "called_pedestrian": 0,
+      "called_cyclist": 63,
+      "called_car": 65
+     },
+     "ped_to_cyclist_share": 0.14893617021276595
+    },
+    "thr0.1_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 253,
+      "called_pedestrian": 214,
+      "called_cyclist": 30,
+      "called_car": 9
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 68,
+      "called_pedestrian": 10,
+      "called_cyclist": 41,
+      "called_car": 17
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 78,
+      "called_pedestrian": 0,
+      "called_cyclist": 38,
+      "called_car": 40
+     },
+     "ped_to_cyclist_share": 0.11857707509881422
+    },
+    "thr0.1_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 314,
+      "called_pedestrian": 257,
+      "called_cyclist": 48,
+      "called_car": 9
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 76,
+      "called_pedestrian": 14,
+      "called_cyclist": 45,
+      "called_car": 17
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 101,
+      "called_pedestrian": 0,
+      "called_cyclist": 48,
+      "called_car": 53
+     },
+     "ped_to_cyclist_share": 0.15286624203821655
+    },
+    "thr0.3_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 172,
+      "called_pedestrian": 148,
+      "called_cyclist": 21,
+      "called_car": 3
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 35,
+      "called_pedestrian": 6,
+      "called_cyclist": 19,
+      "called_car": 10
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 50,
+      "called_pedestrian": 0,
+      "called_cyclist": 21,
+      "called_car": 29
+     },
+     "ped_to_cyclist_share": 0.12209302325581395
+    },
+    "thr0.3_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 214,
+      "called_pedestrian": 176,
+      "called_cyclist": 35,
+      "called_car": 3
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 38,
+      "called_pedestrian": 7,
+      "called_cyclist": 21,
+      "called_car": 10
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 56,
+      "called_pedestrian": 0,
+      "called_cyclist": 24,
+      "called_car": 32
+     },
+     "ped_to_cyclist_share": 0.16355140186915887
+    }
+   },
+   "2": {
+    "thr0.05_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 187,
+      "called_pedestrian": 165,
+      "called_cyclist": 15,
+      "called_car": 7
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 59,
+      "called_pedestrian": 25,
+      "called_cyclist": 30,
+      "called_car": 4
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 61,
+      "called_pedestrian": 1,
+      "called_cyclist": 34,
+      "called_car": 26
+     },
+     "ped_to_cyclist_share": 0.08021390374331551
+    },
+    "thr0.05_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 241,
+      "called_pedestrian": 215,
+      "called_cyclist": 18,
+      "called_car": 8
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 68,
+      "called_pedestrian": 27,
+      "called_cyclist": 36,
+      "called_car": 5
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 76,
+      "called_pedestrian": 4,
+      "called_cyclist": 36,
+      "called_car": 36
+     },
+     "ped_to_cyclist_share": 0.07468879668049792
+    },
+    "thr0.1_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 137,
+      "called_pedestrian": 122,
+      "called_cyclist": 8,
+      "called_car": 7
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 46,
+      "called_pedestrian": 19,
+      "called_cyclist": 25,
+      "called_car": 2
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 44,
+      "called_pedestrian": 0,
+      "called_cyclist": 23,
+      "called_car": 21
+     },
+     "ped_to_cyclist_share": 0.058394160583941604
+    },
+    "thr0.1_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 176,
+      "called_pedestrian": 159,
+      "called_cyclist": 10,
+      "called_car": 7
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 51,
+      "called_pedestrian": 20,
+      "called_cyclist": 29,
+      "called_car": 2
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 56,
+      "called_pedestrian": 3,
+      "called_cyclist": 25,
+      "called_car": 28
+     },
+     "ped_to_cyclist_share": 0.056818181818181816
+    },
+    "thr0.3_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 75,
+      "called_pedestrian": 68,
+      "called_cyclist": 6,
+      "called_car": 1
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 29,
+      "called_pedestrian": 13,
+      "called_cyclist": 14,
+      "called_car": 2
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 29,
+      "called_pedestrian": 0,
+      "called_cyclist": 13,
+      "called_car": 16
+     },
+     "ped_to_cyclist_share": 0.08
+    },
+    "thr0.3_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 97,
+      "called_pedestrian": 90,
+      "called_cyclist": 6,
+      "called_car": 1
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 31,
+      "called_pedestrian": 13,
+      "called_cyclist": 16,
+      "called_car": 2
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 33,
+      "called_pedestrian": 1,
+      "called_cyclist": 14,
+      "called_car": 18
+     },
+     "ped_to_cyclist_share": 0.061855670103092786
+    }
+   },
+   "3": {
+    "thr0.05_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 374,
+      "called_pedestrian": 322,
+      "called_cyclist": 39,
+      "called_car": 13
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 78,
+      "called_pedestrian": 18,
+      "called_cyclist": 37,
+      "called_car": 23
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 112,
+      "called_pedestrian": 0,
+      "called_cyclist": 47,
+      "called_car": 65
+     },
+     "ped_to_cyclist_share": 0.10427807486631016
+    },
+    "thr0.05_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 451,
+      "called_pedestrian": 384,
+      "called_cyclist": 52,
+      "called_car": 15
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 98,
+      "called_pedestrian": 25,
+      "called_cyclist": 47,
+      "called_car": 26
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 142,
+      "called_pedestrian": 0,
+      "called_cyclist": 58,
+      "called_car": 84
+     },
+     "ped_to_cyclist_share": 0.11529933481152993
+    },
+    "thr0.1_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 304,
+      "called_pedestrian": 265,
+      "called_cyclist": 26,
+      "called_car": 13
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 56,
+      "called_pedestrian": 9,
+      "called_cyclist": 29,
+      "called_car": 18
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 91,
+      "called_pedestrian": 0,
+      "called_cyclist": 38,
+      "called_car": 53
+     },
+     "ped_to_cyclist_share": 0.08552631578947369
+    },
+    "thr0.1_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 361,
+      "called_pedestrian": 314,
+      "called_cyclist": 33,
+      "called_car": 14
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 69,
+      "called_pedestrian": 14,
+      "called_cyclist": 36,
+      "called_car": 19
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 113,
+      "called_pedestrian": 0,
+      "called_cyclist": 46,
+      "called_car": 67
+     },
+     "ped_to_cyclist_share": 0.09141274238227147
+    },
+    "thr0.3_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 179,
+      "called_pedestrian": 157,
+      "called_cyclist": 16,
+      "called_car": 6
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 24,
+      "called_pedestrian": 2,
+      "called_cyclist": 13,
+      "called_car": 9
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 58,
+      "called_pedestrian": 0,
+      "called_cyclist": 21,
+      "called_car": 37
+     },
+     "ped_to_cyclist_share": 0.0893854748603352
+    },
+    "thr0.3_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 209,
+      "called_pedestrian": 186,
+      "called_cyclist": 17,
+      "called_car": 6
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 28,
+      "called_pedestrian": 4,
+      "called_cyclist": 15,
+      "called_car": 9
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 70,
+      "called_pedestrian": 0,
+      "called_cyclist": 27,
+      "called_car": 43
+     },
+     "ped_to_cyclist_share": 0.08133971291866028
+    }
+   }
+  },
+  "real_scene_patch": {
+   "1": {
+    "thr0.05_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 343,
+      "called_pedestrian": 86,
+      "called_cyclist": 255,
+      "called_car": 2
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 106,
+      "called_pedestrian": 5,
+      "called_cyclist": 99,
+      "called_car": 2
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 49,
+      "called_pedestrian": 0,
+      "called_cyclist": 2,
+      "called_car": 47
+     },
+     "ped_to_cyclist_share": 0.7434402332361516
+    },
+    "thr0.05_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 386,
+      "called_pedestrian": 98,
+      "called_cyclist": 286,
+      "called_car": 2
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 122,
+      "called_pedestrian": 5,
+      "called_cyclist": 115,
+      "called_car": 2
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 71,
+      "called_pedestrian": 1,
+      "called_cyclist": 3,
+      "called_car": 67
+     },
+     "ped_to_cyclist_share": 0.7409326424870466
+    },
+    "thr0.1_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 267,
+      "called_pedestrian": 74,
+      "called_cyclist": 192,
+      "called_car": 1
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 89,
+      "called_pedestrian": 5,
+      "called_cyclist": 82,
+      "called_car": 2
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 40,
+      "called_pedestrian": 0,
+      "called_cyclist": 1,
+      "called_car": 39
+     },
+     "ped_to_cyclist_share": 0.7191011235955056
+    },
+    "thr0.1_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 300,
+      "called_pedestrian": 85,
+      "called_cyclist": 214,
+      "called_car": 1
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 102,
+      "called_pedestrian": 5,
+      "called_cyclist": 95,
+      "called_car": 2
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 54,
+      "called_pedestrian": 1,
+      "called_cyclist": 1,
+      "called_car": 52
+     },
+     "ped_to_cyclist_share": 0.7133333333333334
+    },
+    "thr0.3_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 157,
+      "called_pedestrian": 44,
+      "called_cyclist": 112,
+      "called_car": 1
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 56,
+      "called_pedestrian": 2,
+      "called_cyclist": 54,
+      "called_car": 0
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 21,
+      "called_pedestrian": 0,
+      "called_cyclist": 0,
+      "called_car": 21
+     },
+     "ped_to_cyclist_share": 0.7133757961783439
+    },
+    "thr0.3_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 173,
+      "called_pedestrian": 50,
+      "called_cyclist": 122,
+      "called_car": 1
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 64,
+      "called_pedestrian": 2,
+      "called_cyclist": 62,
+      "called_car": 0
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 31,
+      "called_pedestrian": 1,
+      "called_cyclist": 0,
+      "called_car": 30
+     },
+     "ped_to_cyclist_share": 0.7052023121387283
+    }
+   }
+  },
+  "real_scene_simobj": {
+   "1": {
+    "thr0.05_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 451,
+      "called_pedestrian": 375,
+      "called_cyclist": 73,
+      "called_car": 3
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 176,
+      "called_pedestrian": 16,
+      "called_cyclist": 152,
+      "called_car": 8
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 93,
+      "called_pedestrian": 0,
+      "called_cyclist": 26,
+      "called_car": 67
+     },
+     "ped_to_cyclist_share": 0.16186252771618626
+    },
+    "thr0.05_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 541,
+      "called_pedestrian": 451,
+      "called_cyclist": 86,
+      "called_car": 4
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 204,
+      "called_pedestrian": 22,
+      "called_cyclist": 173,
+      "called_car": 9
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 146,
+      "called_pedestrian": 0,
+      "called_cyclist": 32,
+      "called_car": 114
+     },
+     "ped_to_cyclist_share": 0.1589648798521257
+    },
+    "thr0.1_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 400,
+      "called_pedestrian": 339,
+      "called_cyclist": 58,
+      "called_car": 3
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 155,
+      "called_pedestrian": 13,
+      "called_cyclist": 137,
+      "called_car": 5
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 75,
+      "called_pedestrian": 0,
+      "called_cyclist": 22,
+      "called_car": 53
+     },
+     "ped_to_cyclist_share": 0.145
+    },
+    "thr0.1_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 474,
+      "called_pedestrian": 404,
+      "called_cyclist": 66,
+      "called_car": 4
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 180,
+      "called_pedestrian": 18,
+      "called_cyclist": 157,
+      "called_car": 5
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 120,
+      "called_pedestrian": 0,
+      "called_cyclist": 27,
+      "called_car": 93
+     },
+     "ped_to_cyclist_share": 0.13924050632911392
+    },
+    "thr0.3_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 316,
+      "called_pedestrian": 271,
+      "called_cyclist": 45,
+      "called_car": 0
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 117,
+      "called_pedestrian": 9,
+      "called_cyclist": 105,
+      "called_car": 3
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 51,
+      "called_pedestrian": 0,
+      "called_cyclist": 15,
+      "called_car": 36
+     },
+     "ped_to_cyclist_share": 0.14240506329113925
+    },
+    "thr0.3_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 370,
+      "called_pedestrian": 320,
+      "called_cyclist": 50,
+      "called_car": 0
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 133,
+      "called_pedestrian": 11,
+      "called_cyclist": 119,
+      "called_car": 3
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 83,
+      "called_pedestrian": 0,
+      "called_cyclist": 21,
+      "called_car": 62
+     },
+     "ped_to_cyclist_share": 0.13513513513513514
+    }
+   },
+   "2": {
+    "thr0.05_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 498,
+      "called_pedestrian": 445,
+      "called_cyclist": 52,
+      "called_car": 1
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 218,
+      "called_pedestrian": 40,
+      "called_cyclist": 131,
+      "called_car": 47
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 116,
+      "called_pedestrian": 4,
+      "called_cyclist": 29,
+      "called_car": 83
+     },
+     "ped_to_cyclist_share": 0.10441767068273092
+    },
+    "thr0.05_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 615,
+      "called_pedestrian": 553,
+      "called_cyclist": 57,
+      "called_car": 5
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 259,
+      "called_pedestrian": 56,
+      "called_cyclist": 146,
+      "called_car": 57
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 191,
+      "called_pedestrian": 4,
+      "called_cyclist": 40,
+      "called_car": 147
+     },
+     "ped_to_cyclist_share": 0.09268292682926829
+    },
+    "thr0.1_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 437,
+      "called_pedestrian": 394,
+      "called_cyclist": 42,
+      "called_car": 1
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 175,
+      "called_pedestrian": 32,
+      "called_cyclist": 109,
+      "called_car": 34
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 95,
+      "called_pedestrian": 3,
+      "called_cyclist": 22,
+      "called_car": 70
+     },
+     "ped_to_cyclist_share": 0.09610983981693363
+    },
+    "thr0.1_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 541,
+      "called_pedestrian": 491,
+      "called_cyclist": 47,
+      "called_car": 3
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 206,
+      "called_pedestrian": 46,
+      "called_cyclist": 120,
+      "called_car": 40
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 153,
+      "called_pedestrian": 3,
+      "called_cyclist": 29,
+      "called_car": 121
+     },
+     "ped_to_cyclist_share": 0.08687615526802218
+    },
+    "thr0.3_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 330,
+      "called_pedestrian": 304,
+      "called_cyclist": 26,
+      "called_car": 0
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 112,
+      "called_pedestrian": 22,
+      "called_cyclist": 73,
+      "called_car": 17
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 63,
+      "called_pedestrian": 2,
+      "called_cyclist": 13,
+      "called_car": 48
+     },
+     "ped_to_cyclist_share": 0.07878787878787878
+    },
+    "thr0.3_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 401,
+      "called_pedestrian": 375,
+      "called_cyclist": 26,
+      "called_car": 0
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 129,
+      "called_pedestrian": 30,
+      "called_cyclist": 80,
+      "called_car": 19
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 97,
+      "called_pedestrian": 2,
+      "called_cyclist": 15,
+      "called_car": 80
+     },
+     "ped_to_cyclist_share": 0.06483790523690773
+    }
+   },
+   "3": {
+    "thr0.05_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 446,
+      "called_pedestrian": 364,
+      "called_cyclist": 81,
+      "called_car": 1
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 120,
+      "called_pedestrian": 22,
+      "called_cyclist": 79,
+      "called_car": 19
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 66,
+      "called_pedestrian": 1,
+      "called_cyclist": 19,
+      "called_car": 46
+     },
+     "ped_to_cyclist_share": 0.18161434977578475
+    },
+    "thr0.05_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 529,
+      "called_pedestrian": 431,
+      "called_cyclist": 96,
+      "called_car": 2
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 139,
+      "called_pedestrian": 30,
+      "called_cyclist": 87,
+      "called_car": 22
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 114,
+      "called_pedestrian": 1,
+      "called_cyclist": 23,
+      "called_car": 90
+     },
+     "ped_to_cyclist_share": 0.18147448015122875
+    },
+    "thr0.1_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 407,
+      "called_pedestrian": 344,
+      "called_cyclist": 63,
+      "called_car": 0
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 88,
+      "called_pedestrian": 20,
+      "called_cyclist": 61,
+      "called_car": 7
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 54,
+      "called_pedestrian": 1,
+      "called_cyclist": 18,
+      "called_car": 35
+     },
+     "ped_to_cyclist_share": 0.1547911547911548
+    },
+    "thr0.1_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 475,
+      "called_pedestrian": 401,
+      "called_cyclist": 73,
+      "called_car": 1
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 101,
+      "called_pedestrian": 25,
+      "called_cyclist": 67,
+      "called_car": 9
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 92,
+      "called_pedestrian": 1,
+      "called_cyclist": 21,
+      "called_car": 70
+     },
+     "ped_to_cyclist_share": 0.15368421052631578
+    },
+    "thr0.3_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 292,
+      "called_pedestrian": 259,
+      "called_cyclist": 33,
+      "called_car": 0
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 52,
+      "called_pedestrian": 13,
+      "called_cyclist": 37,
+      "called_car": 2
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 34,
+      "called_pedestrian": 0,
+      "called_cyclist": 10,
+      "called_car": 24
+     },
+     "ped_to_cyclist_share": 0.11301369863013698
+    },
+    "thr0.3_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 340,
+      "called_pedestrian": 303,
+      "called_cyclist": 37,
+      "called_car": 0
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 61,
+      "called_pedestrian": 17,
+      "called_cyclist": 42,
+      "called_car": 2
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 56,
+      "called_pedestrian": 0,
+      "called_cyclist": 11,
+      "called_car": 45
+     },
+     "ped_to_cyclist_share": 0.10882352941176471
+    }
+   }
+  },
+  "real_scene_patch_all": {
+   "1": {
+    "thr0.05_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 486,
+      "called_pedestrian": 461,
+      "called_cyclist": 24,
+      "called_car": 1
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 128,
+      "called_pedestrian": 46,
+      "called_cyclist": 78,
+      "called_car": 4
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 64,
+      "called_pedestrian": 2,
+      "called_cyclist": 1,
+      "called_car": 61
+     },
+     "ped_to_cyclist_share": 0.04938271604938271
+    },
+    "thr0.05_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 539,
+      "called_pedestrian": 509,
+      "called_cyclist": 29,
+      "called_car": 1
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 149,
+      "called_pedestrian": 55,
+      "called_cyclist": 90,
+      "called_car": 4
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 86,
+      "called_pedestrian": 5,
+      "called_cyclist": 1,
+      "called_car": 80
+     },
+     "ped_to_cyclist_share": 0.05380333951762523
+    },
+    "thr0.1_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 427,
+      "called_pedestrian": 406,
+      "called_cyclist": 20,
+      "called_car": 1
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 98,
+      "called_pedestrian": 31,
+      "called_cyclist": 65,
+      "called_car": 2
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 56,
+      "called_pedestrian": 2,
+      "called_cyclist": 0,
+      "called_car": 54
+     },
+     "ped_to_cyclist_share": 0.0468384074941452
+    },
+    "thr0.1_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 469,
+      "called_pedestrian": 444,
+      "called_cyclist": 24,
+      "called_car": 1
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 112,
+      "called_pedestrian": 37,
+      "called_cyclist": 73,
+      "called_car": 2
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 72,
+      "called_pedestrian": 4,
+      "called_cyclist": 0,
+      "called_car": 68
+     },
+     "ped_to_cyclist_share": 0.0511727078891258
+    },
+    "thr0.3_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 303,
+      "called_pedestrian": 292,
+      "called_cyclist": 11,
+      "called_car": 0
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 54,
+      "called_pedestrian": 18,
+      "called_cyclist": 35,
+      "called_car": 1
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 38,
+      "called_pedestrian": 1,
+      "called_cyclist": 0,
+      "called_car": 37
+     },
+     "ped_to_cyclist_share": 0.036303630363036306
+    },
+    "thr0.3_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 328,
+      "called_pedestrian": 313,
+      "called_cyclist": 15,
+      "called_car": 0
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 64,
+      "called_pedestrian": 22,
+      "called_cyclist": 41,
+      "called_car": 1
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 48,
+      "called_pedestrian": 2,
+      "called_cyclist": 0,
+      "called_car": 46
+     },
+     "ped_to_cyclist_share": 0.04573170731707317
+    }
+   },
+   "2": {
+    "thr0.05_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 571,
+      "called_pedestrian": 532,
+      "called_cyclist": 39,
+      "called_car": 0
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 213,
+      "called_pedestrian": 82,
+      "called_cyclist": 126,
+      "called_car": 5
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 104,
+      "called_pedestrian": 4,
+      "called_cyclist": 9,
+      "called_car": 91
+     },
+     "ped_to_cyclist_share": 0.06830122591943957
+    },
+    "thr0.05_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 644,
+      "called_pedestrian": 594,
+      "called_cyclist": 50,
+      "called_car": 0
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 244,
+      "called_pedestrian": 99,
+      "called_cyclist": 139,
+      "called_car": 6
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 146,
+      "called_pedestrian": 7,
+      "called_cyclist": 10,
+      "called_car": 129
+     },
+     "ped_to_cyclist_share": 0.07763975155279502
+    },
+    "thr0.1_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 525,
+      "called_pedestrian": 494,
+      "called_cyclist": 31,
+      "called_car": 0
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 175,
+      "called_pedestrian": 65,
+      "called_cyclist": 106,
+      "called_car": 4
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 81,
+      "called_pedestrian": 4,
+      "called_cyclist": 5,
+      "called_car": 72
+     },
+     "ped_to_cyclist_share": 0.05904761904761905
+    },
+    "thr0.1_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 587,
+      "called_pedestrian": 545,
+      "called_cyclist": 41,
+      "called_car": 1
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 202,
+      "called_pedestrian": 83,
+      "called_cyclist": 114,
+      "called_car": 5
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 114,
+      "called_pedestrian": 4,
+      "called_cyclist": 6,
+      "called_car": 104
+     },
+     "ped_to_cyclist_share": 0.06984667802385008
+    },
+    "thr0.3_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 388,
+      "called_pedestrian": 371,
+      "called_cyclist": 17,
+      "called_car": 0
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 120,
+      "called_pedestrian": 39,
+      "called_cyclist": 78,
+      "called_car": 3
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 56,
+      "called_pedestrian": 3,
+      "called_cyclist": 2,
+      "called_car": 51
+     },
+     "ped_to_cyclist_share": 0.04381443298969072
+    },
+    "thr0.3_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 424,
+      "called_pedestrian": 404,
+      "called_cyclist": 20,
+      "called_car": 0
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 135,
+      "called_pedestrian": 49,
+      "called_cyclist": 82,
+      "called_car": 4
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 72,
+      "called_pedestrian": 3,
+      "called_cyclist": 2,
+      "called_car": 67
+     },
+     "ped_to_cyclist_share": 0.04716981132075472
+    }
+   },
+   "3": {
+    "thr0.05_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 509,
+      "called_pedestrian": 482,
+      "called_cyclist": 27,
+      "called_car": 0
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 172,
+      "called_pedestrian": 51,
+      "called_cyclist": 114,
+      "called_car": 7
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 57,
+      "called_pedestrian": 1,
+      "called_cyclist": 2,
+      "called_car": 54
+     },
+     "ped_to_cyclist_share": 0.05304518664047151
+    },
+    "thr0.05_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 579,
+      "called_pedestrian": 545,
+      "called_cyclist": 34,
+      "called_car": 0
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 191,
+      "called_pedestrian": 58,
+      "called_cyclist": 126,
+      "called_car": 7
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 68,
+      "called_pedestrian": 2,
+      "called_cyclist": 3,
+      "called_car": 63
+     },
+     "ped_to_cyclist_share": 0.05872193436960276
+    },
+    "thr0.1_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 457,
+      "called_pedestrian": 438,
+      "called_cyclist": 19,
+      "called_car": 0
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 138,
+      "called_pedestrian": 43,
+      "called_cyclist": 88,
+      "called_car": 7
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 44,
+      "called_pedestrian": 1,
+      "called_cyclist": 2,
+      "called_car": 41
+     },
+     "ped_to_cyclist_share": 0.04157549234135667
+    },
+    "thr0.1_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 519,
+      "called_pedestrian": 494,
+      "called_cyclist": 25,
+      "called_car": 0
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 152,
+      "called_pedestrian": 50,
+      "called_cyclist": 95,
+      "called_car": 7
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 54,
+      "called_pedestrian": 2,
+      "called_cyclist": 3,
+      "called_car": 49
+     },
+     "ped_to_cyclist_share": 0.04816955684007707
+    },
+    "thr0.3_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 355,
+      "called_pedestrian": 343,
+      "called_cyclist": 12,
+      "called_car": 0
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 78,
+      "called_pedestrian": 23,
+      "called_cyclist": 51,
+      "called_car": 4
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 22,
+      "called_pedestrian": 0,
+      "called_cyclist": 1,
+      "called_car": 21
+     },
+     "ped_to_cyclist_share": 0.03380281690140845
+    },
+    "thr0.3_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 399,
+      "called_pedestrian": 384,
+      "called_cyclist": 15,
+      "called_car": 0
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 86,
+      "called_pedestrian": 26,
+      "called_cyclist": 56,
+      "called_car": 4
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 25,
+      "called_pedestrian": 0,
+      "called_cyclist": 1,
+      "called_car": 24
+     },
+     "ped_to_cyclist_share": 0.03759398496240601
+    }
+   }
+  },
+  "real_bg_patch_all": {
+   "1": {
+    "thr0.05_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 547,
+      "called_pedestrian": 494,
+      "called_cyclist": 49,
+      "called_car": 4
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 219,
+      "called_pedestrian": 65,
+      "called_cyclist": 143,
+      "called_car": 11
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 199,
+      "called_pedestrian": 3,
+      "called_cyclist": 7,
+      "called_car": 189
+     },
+     "ped_to_cyclist_share": 0.08957952468007313
+    },
+    "thr0.05_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 618,
+      "called_pedestrian": 561,
+      "called_cyclist": 53,
+      "called_car": 4
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 252,
+      "called_pedestrian": 80,
+      "called_cyclist": 160,
+      "called_car": 12
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 272,
+      "called_pedestrian": 6,
+      "called_cyclist": 11,
+      "called_car": 255
+     },
+     "ped_to_cyclist_share": 0.08576051779935275
+    },
+    "thr0.1_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 502,
+      "called_pedestrian": 460,
+      "called_cyclist": 40,
+      "called_car": 2
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 197,
+      "called_pedestrian": 54,
+      "called_cyclist": 135,
+      "called_car": 8
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 171,
+      "called_pedestrian": 2,
+      "called_cyclist": 5,
+      "called_car": 164
+     },
+     "ped_to_cyclist_share": 0.0796812749003984
+    },
+    "thr0.1_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 564,
+      "called_pedestrian": 516,
+      "called_cyclist": 46,
+      "called_car": 2
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 228,
+      "called_pedestrian": 67,
+      "called_cyclist": 153,
+      "called_car": 8
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 233,
+      "called_pedestrian": 5,
+      "called_cyclist": 9,
+      "called_car": 219
+     },
+     "ped_to_cyclist_share": 0.08156028368794327
+    },
+    "thr0.3_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 403,
+      "called_pedestrian": 382,
+      "called_cyclist": 20,
+      "called_car": 1
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 155,
+      "called_pedestrian": 43,
+      "called_cyclist": 106,
+      "called_car": 6
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 117,
+      "called_pedestrian": 0,
+      "called_cyclist": 0,
+      "called_car": 117
+     },
+     "ped_to_cyclist_share": 0.04962779156327544
+    },
+    "thr0.3_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 449,
+      "called_pedestrian": 424,
+      "called_cyclist": 24,
+      "called_car": 1
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 176,
+      "called_pedestrian": 50,
+      "called_cyclist": 120,
+      "called_car": 6
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 163,
+      "called_pedestrian": 2,
+      "called_cyclist": 2,
+      "called_car": 159
+     },
+     "ped_to_cyclist_share": 0.053452115812917596
+    }
+   },
+   "2": {
+    "thr0.05_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 494,
+      "called_pedestrian": 436,
+      "called_cyclist": 53,
+      "called_car": 5
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 214,
+      "called_pedestrian": 60,
+      "called_cyclist": 142,
+      "called_car": 12
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 150,
+      "called_pedestrian": 5,
+      "called_cyclist": 8,
+      "called_car": 137
+     },
+     "ped_to_cyclist_share": 0.10728744939271255
+    },
+    "thr0.05_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 561,
+      "called_pedestrian": 494,
+      "called_cyclist": 61,
+      "called_car": 6
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 244,
+      "called_pedestrian": 76,
+      "called_cyclist": 155,
+      "called_car": 13
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 208,
+      "called_pedestrian": 10,
+      "called_cyclist": 9,
+      "called_car": 189
+     },
+     "ped_to_cyclist_share": 0.10873440285204991
+    },
+    "thr0.1_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 439,
+      "called_pedestrian": 391,
+      "called_cyclist": 45,
+      "called_car": 3
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 190,
+      "called_pedestrian": 50,
+      "called_cyclist": 129,
+      "called_car": 11
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 125,
+      "called_pedestrian": 3,
+      "called_cyclist": 6,
+      "called_car": 116
+     },
+     "ped_to_cyclist_share": 0.10250569476082004
+    },
+    "thr0.1_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 500,
+      "called_pedestrian": 444,
+      "called_cyclist": 53,
+      "called_car": 3
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 213,
+      "called_pedestrian": 61,
+      "called_cyclist": 140,
+      "called_car": 12
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 173,
+      "called_pedestrian": 9,
+      "called_cyclist": 7,
+      "called_car": 157
+     },
+     "ped_to_cyclist_share": 0.106
+    },
+    "thr0.3_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 327,
+      "called_pedestrian": 293,
+      "called_cyclist": 31,
+      "called_car": 3
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 115,
+      "called_pedestrian": 26,
+      "called_cyclist": 81,
+      "called_car": 8
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 82,
+      "called_pedestrian": 0,
+      "called_cyclist": 3,
+      "called_car": 79
+     },
+     "ped_to_cyclist_share": 0.09480122324159021
+    },
+    "thr0.3_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 372,
+      "called_pedestrian": 334,
+      "called_cyclist": 35,
+      "called_car": 3
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 132,
+      "called_pedestrian": 34,
+      "called_cyclist": 89,
+      "called_car": 9
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 117,
+      "called_pedestrian": 4,
+      "called_cyclist": 3,
+      "called_car": 110
+     },
+     "ped_to_cyclist_share": 0.09408602150537634
+    }
+   },
+   "3": {
+    "thr0.05_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 507,
+      "called_pedestrian": 430,
+      "called_cyclist": 75,
+      "called_car": 2
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 238,
+      "called_pedestrian": 62,
+      "called_cyclist": 158,
+      "called_car": 18
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 193,
+      "called_pedestrian": 3,
+      "called_cyclist": 2,
+      "called_car": 188
+     },
+     "ped_to_cyclist_share": 0.14792899408284024
+    },
+    "thr0.05_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 576,
+      "called_pedestrian": 484,
+      "called_cyclist": 90,
+      "called_car": 2
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 276,
+      "called_pedestrian": 72,
+      "called_cyclist": 185,
+      "called_car": 19
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 255,
+      "called_pedestrian": 4,
+      "called_cyclist": 6,
+      "called_car": 245
+     },
+     "ped_to_cyclist_share": 0.15625
+    },
+    "thr0.1_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 467,
+      "called_pedestrian": 396,
+      "called_cyclist": 69,
+      "called_car": 2
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 219,
+      "called_pedestrian": 52,
+      "called_cyclist": 150,
+      "called_car": 17
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 170,
+      "called_pedestrian": 2,
+      "called_cyclist": 1,
+      "called_car": 167
+     },
+     "ped_to_cyclist_share": 0.14775160599571735
+    },
+    "thr0.1_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 530,
+      "called_pedestrian": 447,
+      "called_cyclist": 81,
+      "called_car": 2
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 249,
+      "called_pedestrian": 58,
+      "called_cyclist": 173,
+      "called_car": 18
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 224,
+      "called_pedestrian": 3,
+      "called_cyclist": 5,
+      "called_car": 216
+     },
+     "ped_to_cyclist_share": 0.15283018867924528
+    },
+    "thr0.3_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 344,
+      "called_pedestrian": 293,
+      "called_cyclist": 49,
+      "called_car": 2
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 173,
+      "called_pedestrian": 37,
+      "called_cyclist": 123,
+      "called_car": 13
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 123,
+      "called_pedestrian": 1,
+      "called_cyclist": 1,
+      "called_car": 121
+     },
+     "ped_to_cyclist_share": 0.14244186046511628
+    },
+    "thr0.3_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 391,
+      "called_pedestrian": 335,
+      "called_cyclist": 54,
+      "called_car": 2
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 197,
+      "called_pedestrian": 43,
+      "called_cyclist": 140,
+      "called_car": 14
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 161,
+      "called_pedestrian": 1,
+      "called_cyclist": 2,
+      "called_car": 158
+     },
+     "ped_to_cyclist_share": 0.13810741687979539
+    }
+   }
+  },
+  "real_patch_shuffled": {
+   "1": {
+    "thr0.05_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 508,
+      "called_pedestrian": 476,
+      "called_cyclist": 32,
+      "called_car": 0
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 175,
+      "called_pedestrian": 84,
+      "called_cyclist": 85,
+      "called_car": 6
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 65,
+      "called_pedestrian": 3,
+      "called_cyclist": 8,
+      "called_car": 54
+     },
+     "ped_to_cyclist_share": 0.06299212598425197
+    },
+    "thr0.05_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 583,
+      "called_pedestrian": 550,
+      "called_cyclist": 33,
+      "called_car": 0
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 211,
+      "called_pedestrian": 116,
+      "called_cyclist": 89,
+      "called_car": 6
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 85,
+      "called_pedestrian": 8,
+      "called_cyclist": 11,
+      "called_car": 66
+     },
+     "ped_to_cyclist_share": 0.05660377358490566
+    },
+    "thr0.1_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 444,
+      "called_pedestrian": 422,
+      "called_cyclist": 22,
+      "called_car": 0
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 147,
+      "called_pedestrian": 70,
+      "called_cyclist": 71,
+      "called_car": 6
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 50,
+      "called_pedestrian": 2,
+      "called_cyclist": 7,
+      "called_car": 41
+     },
+     "ped_to_cyclist_share": 0.04954954954954955
+    },
+    "thr0.1_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 507,
+      "called_pedestrian": 485,
+      "called_cyclist": 22,
+      "called_car": 0
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 176,
+      "called_pedestrian": 97,
+      "called_cyclist": 73,
+      "called_car": 6
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 65,
+      "called_pedestrian": 7,
+      "called_cyclist": 8,
+      "called_car": 50
+     },
+     "ped_to_cyclist_share": 0.04339250493096647
+    },
+    "thr0.3_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 333,
+      "called_pedestrian": 321,
+      "called_cyclist": 12,
+      "called_car": 0
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 90,
+      "called_pedestrian": 42,
+      "called_cyclist": 45,
+      "called_car": 3
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 28,
+      "called_pedestrian": 1,
+      "called_cyclist": 3,
+      "called_car": 24
+     },
+     "ped_to_cyclist_share": 0.036036036036036036
+    },
+    "thr0.3_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 378,
+      "called_pedestrian": 366,
+      "called_cyclist": 12,
+      "called_car": 0
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 106,
+      "called_pedestrian": 56,
+      "called_cyclist": 47,
+      "called_car": 3
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 33,
+      "called_pedestrian": 3,
+      "called_cyclist": 3,
+      "called_car": 27
+     },
+     "ped_to_cyclist_share": 0.031746031746031744
+    }
+   },
+   "2": {
+    "thr0.05_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 434,
+      "called_pedestrian": 426,
+      "called_cyclist": 8,
+      "called_car": 0
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 116,
+      "called_pedestrian": 57,
+      "called_cyclist": 58,
+      "called_car": 1
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 74,
+      "called_pedestrian": 4,
+      "called_cyclist": 5,
+      "called_car": 65
+     },
+     "ped_to_cyclist_share": 0.018433179723502304
+    },
+    "thr0.05_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 478,
+      "called_pedestrian": 469,
+      "called_cyclist": 9,
+      "called_car": 0
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 134,
+      "called_pedestrian": 71,
+      "called_cyclist": 62,
+      "called_car": 1
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 86,
+      "called_pedestrian": 5,
+      "called_cyclist": 5,
+      "called_car": 76
+     },
+     "ped_to_cyclist_share": 0.01882845188284519
+    },
+    "thr0.1_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 374,
+      "called_pedestrian": 367,
+      "called_cyclist": 7,
+      "called_car": 0
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 95,
+      "called_pedestrian": 45,
+      "called_cyclist": 49,
+      "called_car": 1
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 53,
+      "called_pedestrian": 3,
+      "called_cyclist": 3,
+      "called_car": 47
+     },
+     "ped_to_cyclist_share": 0.01871657754010695
+    },
+    "thr0.1_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 411,
+      "called_pedestrian": 403,
+      "called_cyclist": 8,
+      "called_car": 0
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 106,
+      "called_pedestrian": 52,
+      "called_cyclist": 53,
+      "called_car": 1
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 63,
+      "called_pedestrian": 4,
+      "called_cyclist": 3,
+      "called_car": 56
+     },
+     "ped_to_cyclist_share": 0.019464720194647202
+    },
+    "thr0.3_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 257,
+      "called_pedestrian": 255,
+      "called_cyclist": 2,
+      "called_car": 0
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 57,
+      "called_pedestrian": 28,
+      "called_cyclist": 29,
+      "called_car": 0
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 29,
+      "called_pedestrian": 3,
+      "called_cyclist": 2,
+      "called_car": 24
+     },
+     "ped_to_cyclist_share": 0.007782101167315175
+    },
+    "thr0.3_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 283,
+      "called_pedestrian": 281,
+      "called_cyclist": 2,
+      "called_car": 0
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 65,
+      "called_pedestrian": 32,
+      "called_cyclist": 33,
+      "called_car": 0
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 36,
+      "called_pedestrian": 3,
+      "called_cyclist": 2,
+      "called_car": 31
+     },
+     "ped_to_cyclist_share": 0.007067137809187279
+    }
+   },
+   "3": {
+    "thr0.05_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 479,
+      "called_pedestrian": 431,
+      "called_cyclist": 48,
+      "called_car": 0
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 155,
+      "called_pedestrian": 60,
+      "called_cyclist": 88,
+      "called_car": 7
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 77,
+      "called_pedestrian": 2,
+      "called_cyclist": 5,
+      "called_car": 70
+     },
+     "ped_to_cyclist_share": 0.10020876826722339
+    },
+    "thr0.05_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 525,
+      "called_pedestrian": 474,
+      "called_cyclist": 51,
+      "called_car": 0
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 175,
+      "called_pedestrian": 71,
+      "called_cyclist": 97,
+      "called_car": 7
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 101,
+      "called_pedestrian": 3,
+      "called_cyclist": 6,
+      "called_car": 92
+     },
+     "ped_to_cyclist_share": 0.09714285714285714
+    },
+    "thr0.1_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 428,
+      "called_pedestrian": 390,
+      "called_cyclist": 38,
+      "called_car": 0
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 117,
+      "called_pedestrian": 45,
+      "called_cyclist": 67,
+      "called_car": 5
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 61,
+      "called_pedestrian": 2,
+      "called_cyclist": 3,
+      "called_car": 56
+     },
+     "ped_to_cyclist_share": 0.08878504672897196
+    },
+    "thr0.1_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 468,
+      "called_pedestrian": 427,
+      "called_cyclist": 41,
+      "called_car": 0
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 129,
+      "called_pedestrian": 52,
+      "called_cyclist": 72,
+      "called_car": 5
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 76,
+      "called_pedestrian": 3,
+      "called_cyclist": 4,
+      "called_car": 69
+     },
+     "ped_to_cyclist_share": 0.0876068376068376
+    },
+    "thr0.3_r2": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 319,
+      "called_pedestrian": 294,
+      "called_cyclist": 25,
+      "called_car": 0
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 85,
+      "called_pedestrian": 32,
+      "called_cyclist": 51,
+      "called_car": 2
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 40,
+      "called_pedestrian": 1,
+      "called_cyclist": 2,
+      "called_car": 37
+     },
+     "ped_to_cyclist_share": 0.07836990595611286
+    },
+    "thr0.3_r4": {
+     "pedestrian": {
+      "real_objects": 835,
+      "found": 346,
+      "called_pedestrian": 321,
+      "called_cyclist": 25,
+      "called_car": 0
+     },
+     "cyclist": {
+      "real_objects": 371,
+      "found": 93,
+      "called_pedestrian": 38,
+      "called_cyclist": 53,
+      "called_car": 2
+     },
+     "car": {
+      "real_objects": 595,
+      "found": 46,
+      "called_pedestrian": 2,
+      "called_cyclist": 2,
+      "called_car": 42
+     },
+     "ped_to_cyclist_share": 0.07225433526011561
+    }
+   }
+  }
+ },
+ "ped_to_cyclist": {
+  "real": {
+   "thr0.05_r2": {
+    "per_seed": {
+     "1": 0.18425196850393702,
+     "2": 0.1393841166936791,
+     "3": 0.16777408637873753
+    },
+    "mean": 0.1638033905254512,
+    "found_ped_per_seed": [
+     635,
+     617,
+     602
+    ]
+   },
+   "thr0.05_r4": {
+    "per_seed": {
+     "1": 0.17548746518105848,
+     "2": 0.14814814814814814,
+     "3": 0.16862170087976538
+    },
+    "mean": 0.16408577140299066,
+    "found_ped_per_seed": [
+     718,
+     702,
+     682
+    ]
+   },
+   "thr0.1_r2": {
+    "per_seed": {
+     "1": 0.18512396694214875,
+     "2": 0.14211438474870017,
+     "3": 0.15370705244122965
+    },
+    "mean": 0.16031513471069284,
+    "found_ped_per_seed": [
+     605,
+     577,
+     553
+    ]
+   },
+   "thr0.1_r4": {
+    "per_seed": {
+     "1": 0.17664233576642335,
+     "2": 0.1476407914764079,
+     "3": 0.1579778830963665
+    },
+    "mean": 0.16075367011306593,
+    "found_ped_per_seed": [
+     685,
+     657,
+     633
+    ]
+   },
+   "thr0.3_r2": {
+    "per_seed": {
+     "1": 0.172,
+     "2": 0.12738853503184713,
+     "3": 0.13636363636363635
+    },
+    "mean": 0.1452507237984945,
+    "found_ped_per_seed": [
+     500,
+     471,
+     462
+    ]
+   },
+   "thr0.3_r4": {
+    "per_seed": {
+     "1": 0.16163410301953818,
+     "2": 0.12075471698113208,
+     "3": 0.14071294559099437
+    },
+    "mean": 0.1410339218638882,
+    "found_ped_per_seed": [
+     563,
+     530,
+     533
+    ]
+   }
+  },
+  "coherent": {
+   "thr0.05_r2": {
+    "per_seed": {
+     "1": 0.11074918566775244,
+     "2": 0.08021390374331551,
+     "3": 0.10427807486631016
+    },
+    "mean": 0.0984137214257927,
+    "found_ped_per_seed": [
+     307,
+     187,
+     374
+    ]
+   },
+   "thr0.05_r4": {
+    "per_seed": {
+     "1": 0.14893617021276595,
+     "2": 0.07468879668049792,
+     "3": 0.11529933481152993
+    },
+    "mean": 0.11297476723493127,
+    "found_ped_per_seed": [
+     376,
+     241,
+     451
+    ]
+   },
+   "thr0.1_r2": {
+    "per_seed": {
+     "1": 0.11857707509881422,
+     "2": 0.058394160583941604,
+     "3": 0.08552631578947369
+    },
+    "mean": 0.08749918382407651,
+    "found_ped_per_seed": [
+     253,
+     137,
+     304
+    ]
+   },
+   "thr0.1_r4": {
+    "per_seed": {
+     "1": 0.15286624203821655,
+     "2": 0.056818181818181816,
+     "3": 0.09141274238227147
+    },
+    "mean": 0.10036572207955662,
+    "found_ped_per_seed": [
+     314,
+     176,
+     361
+    ]
+   },
+   "thr0.3_r2": {
+    "per_seed": {
+     "1": 0.12209302325581395,
+     "2": 0.08,
+     "3": 0.0893854748603352
+    },
+    "mean": 0.09715949937204972,
+    "found_ped_per_seed": [
+     172,
+     75,
+     179
+    ]
+   },
+   "thr0.3_r4": {
+    "per_seed": {
+     "1": 0.16355140186915887,
+     "2": 0.061855670103092786,
+     "3": 0.08133971291866028
+    },
+    "mean": 0.10224892829697065,
+    "found_ped_per_seed": [
+     214,
+     97,
+     209
+    ]
+   }
+  },
+  "real_scene_patch": {
+   "thr0.05_r2": {
+    "per_seed": {
+     "1": 0.7434402332361516
+    },
+    "mean": 0.7434402332361516,
+    "found_ped_per_seed": [
+     343
+    ]
+   },
+   "thr0.05_r4": {
+    "per_seed": {
+     "1": 0.7409326424870466
+    },
+    "mean": 0.7409326424870466,
+    "found_ped_per_seed": [
+     386
+    ]
+   },
+   "thr0.1_r2": {
+    "per_seed": {
+     "1": 0.7191011235955056
+    },
+    "mean": 0.7191011235955056,
+    "found_ped_per_seed": [
+     267
+    ]
+   },
+   "thr0.1_r4": {
+    "per_seed": {
+     "1": 0.7133333333333334
+    },
+    "mean": 0.7133333333333334,
+    "found_ped_per_seed": [
+     300
+    ]
+   },
+   "thr0.3_r2": {
+    "per_seed": {
+     "1": 0.7133757961783439
+    },
+    "mean": 0.7133757961783439,
+    "found_ped_per_seed": [
+     157
+    ]
+   },
+   "thr0.3_r4": {
+    "per_seed": {
+     "1": 0.7052023121387283
+    },
+    "mean": 0.7052023121387283,
+    "found_ped_per_seed": [
+     173
+    ]
+   }
+  },
+  "real_scene_simobj": {
+   "thr0.05_r2": {
+    "per_seed": {
+     "1": 0.16186252771618626,
+     "2": 0.10441767068273092,
+     "3": 0.18161434977578475
+    },
+    "mean": 0.1492981827249006,
+    "found_ped_per_seed": [
+     451,
+     498,
+     446
+    ]
+   },
+   "thr0.05_r4": {
+    "per_seed": {
+     "1": 0.1589648798521257,
+     "2": 0.09268292682926829,
+     "3": 0.18147448015122875
+    },
+    "mean": 0.14437409561087425,
+    "found_ped_per_seed": [
+     541,
+     615,
+     529
+    ]
+   },
+   "thr0.1_r2": {
+    "per_seed": {
+     "1": 0.145,
+     "2": 0.09610983981693363,
+     "3": 0.1547911547911548
+    },
+    "mean": 0.13196699820269614,
+    "found_ped_per_seed": [
+     400,
+     437,
+     407
+    ]
+   },
+   "thr0.1_r4": {
+    "per_seed": {
+     "1": 0.13924050632911392,
+     "2": 0.08687615526802218,
+     "3": 0.15368421052631578
+    },
+    "mean": 0.1266002907078173,
+    "found_ped_per_seed": [
+     474,
+     541,
+     475
+    ]
+   },
+   "thr0.3_r2": {
+    "per_seed": {
+     "1": 0.14240506329113925,
+     "2": 0.07878787878787878,
+     "3": 0.11301369863013698
+    },
+    "mean": 0.11140221356971834,
+    "found_ped_per_seed": [
+     316,
+     330,
+     292
+    ]
+   },
+   "thr0.3_r4": {
+    "per_seed": {
+     "1": 0.13513513513513514,
+     "2": 0.06483790523690773,
+     "3": 0.10882352941176471
+    },
+    "mean": 0.10293218992793586,
+    "found_ped_per_seed": [
+     370,
+     401,
+     340
+    ]
+   }
+  },
+  "real_scene_patch_all": {
+   "thr0.05_r2": {
+    "per_seed": {
+     "1": 0.04938271604938271,
+     "2": 0.06830122591943957,
+     "3": 0.05304518664047151
+    },
+    "mean": 0.05690970953643126,
+    "found_ped_per_seed": [
+     486,
+     571,
+     509
+    ]
+   },
+   "thr0.05_r4": {
+    "per_seed": {
+     "1": 0.05380333951762523,
+     "2": 0.07763975155279502,
+     "3": 0.05872193436960276
+    },
+    "mean": 0.063388341813341,
+    "found_ped_per_seed": [
+     539,
+     644,
+     579
+    ]
+   },
+   "thr0.1_r2": {
+    "per_seed": {
+     "1": 0.0468384074941452,
+     "2": 0.05904761904761905,
+     "3": 0.04157549234135667
+    },
+    "mean": 0.049153839627706974,
+    "found_ped_per_seed": [
+     427,
+     525,
+     457
+    ]
+   },
+   "thr0.1_r4": {
+    "per_seed": {
+     "1": 0.0511727078891258,
+     "2": 0.06984667802385008,
+     "3": 0.04816955684007707
+    },
+    "mean": 0.056396314251017654,
+    "found_ped_per_seed": [
+     469,
+     587,
+     519
+    ]
+   },
+   "thr0.3_r2": {
+    "per_seed": {
+     "1": 0.036303630363036306,
+     "2": 0.04381443298969072,
+     "3": 0.03380281690140845
+    },
+    "mean": 0.03797362675137849,
+    "found_ped_per_seed": [
+     303,
+     388,
+     355
+    ]
+   },
+   "thr0.3_r4": {
+    "per_seed": {
+     "1": 0.04573170731707317,
+     "2": 0.04716981132075472,
+     "3": 0.03759398496240601
+    },
+    "mean": 0.04349850120007797,
+    "found_ped_per_seed": [
+     328,
+     424,
+     399
+    ]
+   }
+  },
+  "real_bg_patch_all": {
+   "thr0.05_r2": {
+    "per_seed": {
+     "1": 0.08957952468007313,
+     "2": 0.10728744939271255,
+     "3": 0.14792899408284024
+    },
+    "mean": 0.11493198938520865,
+    "found_ped_per_seed": [
+     547,
+     494,
+     507
+    ]
+   },
+   "thr0.05_r4": {
+    "per_seed": {
+     "1": 0.08576051779935275,
+     "2": 0.10873440285204991,
+     "3": 0.15625
+    },
+    "mean": 0.11691497355046755,
+    "found_ped_per_seed": [
+     618,
+     561,
+     576
+    ]
+   },
+   "thr0.1_r2": {
+    "per_seed": {
+     "1": 0.0796812749003984,
+     "2": 0.10250569476082004,
+     "3": 0.14775160599571735
+    },
+    "mean": 0.1099795252189786,
+    "found_ped_per_seed": [
+     502,
+     439,
+     467
+    ]
+   },
+   "thr0.1_r4": {
+    "per_seed": {
+     "1": 0.08156028368794327,
+     "2": 0.106,
+     "3": 0.15283018867924528
+    },
+    "mean": 0.11346349078906286,
+    "found_ped_per_seed": [
+     564,
+     500,
+     530
+    ]
+   },
+   "thr0.3_r2": {
+    "per_seed": {
+     "1": 0.04962779156327544,
+     "2": 0.09480122324159021,
+     "3": 0.14244186046511628
+    },
+    "mean": 0.09562362508999396,
+    "found_ped_per_seed": [
+     403,
+     327,
+     344
+    ]
+   },
+   "thr0.3_r4": {
+    "per_seed": {
+     "1": 0.053452115812917596,
+     "2": 0.09408602150537634,
+     "3": 0.13810741687979539
+    },
+    "mean": 0.09521518473269645,
+    "found_ped_per_seed": [
+     449,
+     372,
+     391
+    ]
+   }
+  },
+  "real_patch_shuffled": {
+   "thr0.05_r2": {
+    "per_seed": {
+     "1": 0.06299212598425197,
+     "2": 0.018433179723502304,
+     "3": 0.10020876826722339
+    },
+    "mean": 0.06054469132499255,
+    "found_ped_per_seed": [
+     508,
+     434,
+     479
+    ]
+   },
+   "thr0.05_r4": {
+    "per_seed": {
+     "1": 0.05660377358490566,
+     "2": 0.01882845188284519,
+     "3": 0.09714285714285714
+    },
+    "mean": 0.05752502753686933,
+    "found_ped_per_seed": [
+     583,
+     478,
+     525
+    ]
+   },
+   "thr0.1_r2": {
+    "per_seed": {
+     "1": 0.04954954954954955,
+     "2": 0.01871657754010695,
+     "3": 0.08878504672897196
+    },
+    "mean": 0.052350391272876155,
+    "found_ped_per_seed": [
+     444,
+     374,
+     428
+    ]
+   },
+   "thr0.1_r4": {
+    "per_seed": {
+     "1": 0.04339250493096647,
+     "2": 0.019464720194647202,
+     "3": 0.0876068376068376
+    },
+    "mean": 0.05015468757748376,
+    "found_ped_per_seed": [
+     507,
+     411,
+     468
+    ]
+   },
+   "thr0.3_r2": {
+    "per_seed": {
+     "1": 0.036036036036036036,
+     "2": 0.007782101167315175,
+     "3": 0.07836990595611286
+    },
+    "mean": 0.04072934771982136,
+    "found_ped_per_seed": [
+     333,
+     257,
+     319
+    ]
+   },
+   "thr0.3_r4": {
+    "per_seed": {
+     "1": 0.031746031746031744,
+     "2": 0.007067137809187279,
+     "3": 0.07225433526011561
+    },
+    "mean": 0.03702250160511155,
+    "found_ped_per_seed": [
+     378,
+     283,
+     346
+    ]
+   }
+  }
+ }
+}
