@@ -1,0 +1,1313 @@
+{
+ "rule": "confirmed on test if sign(B - A) == the val sign AND |B - A| >= 0.044 (3-seed means); Welch 95% CI reported, not gated",
+ "threshold": 0.044,
+ "contrasts": [
+  {
+   "B": "tuned",
+   "A": "coherent",
+   "val_sign": -1
+  },
+  {
+   "B": "gen_real_scenes",
+   "A": "coherent",
+   "val_sign": 1
+  },
+  {
+   "B": "real_scene_simobj",
+   "A": "coherent",
+   "val_sign": 1
+  },
+  {
+   "B": "real_scene_patch_all",
+   "A": "real_scene_simobj",
+   "val_sign": 1
+  },
+  {
+   "B": "real_bg_patch_all",
+   "A": "real_scene_patch_all",
+   "val_sign": 1
+  },
+  {
+   "B": "real",
+   "A": "real_bg_patch_all",
+   "val_sign": 1
+  },
+  {
+   "B": "real_patch_shuffled",
+   "A": "real_scene_patch_all",
+   "val_sign": -1
+  },
+  {
+   "B": "eng_obj_ped",
+   "A": "coherent",
+   "val_sign": -1
+  },
+  {
+   "B": "eng_objects",
+   "A": "coherent",
+   "val_sign": -1
+  },
+  {
+   "B": "blobs",
+   "A": "coherent",
+   "val_sign": -1
+  },
+  {
+   "B": "spec",
+   "A": "coherent",
+   "val_sign": -1
+  },
+  {
+   "B": "ft_b_n25",
+   "A": "ft_a_n25",
+   "val_sign": 1
+  },
+  {
+   "B": "ft_b_n50",
+   "A": "ft_a_n50",
+   "val_sign": 1
+  },
+  {
+   "B": "ft_b_n100",
+   "A": "ft_a_n100",
+   "val_sign": 1
+  },
+  {
+   "B": "ft_b_n250",
+   "A": "ft_a_n250",
+   "val_sign": 1
+  },
+  {
+   "B": "ft_c_n25",
+   "A": "ft_a_n25",
+   "val_sign": -1
+  },
+  {
+   "B": "ft_c_n50",
+   "A": "ft_a_n50",
+   "val_sign": -1
+  },
+  {
+   "B": "ft_c_n100",
+   "A": "ft_a_n100",
+   "val_sign": -1
+  },
+  {
+   "B": "ft_c_n250",
+   "A": "ft_a_n250",
+   "val_sign": -1
+  },
+  {
+   "B": "ft_b_n25_pooled_draws",
+   "A": "ft_a_n25_pooled_draws",
+   "val_sign": 1
+  },
+  {
+   "B": "ft_b_n50_pooled_draws",
+   "A": "ft_a_n50_pooled_draws",
+   "val_sign": 1
+  },
+  {
+   "B": "ft_b_n25",
+   "A": "ft_a55k_n25",
+   "val_sign": 1
+  },
+  {
+   "B": "ft_b_n50",
+   "A": "ft_a55k_n50",
+   "val_sign": 1
+  },
+  {
+   "B": "det2:tuned",
+   "A": "det2:coherent",
+   "val_sign": -1
+  },
+  {
+   "B": "det2:real_scene_simobj",
+   "A": "det2:coherent",
+   "val_sign": 1
+  },
+  {
+   "B": "det2:real_scene_patch_all",
+   "A": "det2:real_scene_simobj",
+   "val_sign": 1
+  },
+  {
+   "B": "det2:eng_obj_ped",
+   "A": "det2:coherent",
+   "val_sign": -1
+  },
+  {
+   "B": "det2:gen_real_scenes",
+   "A": "det2:coherent",
+   "val_sign": 1
+  }
+ ],
+ "runs": [
+  {
+   "condition": "real",
+   "seed": 1,
+   "val_json": "results/rd_gate/val/unet_lr0.001_e200_s1.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "real",
+   "seed": 2,
+   "val_json": "results/rd_gate/val/unet_lr0.001_e200_s2.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "real",
+   "seed": 3,
+   "val_json": "results/rd_gate/val/unet_lr0.001_e200_s3.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "coherent",
+   "seed": 1,
+   "val_json": "results/rd_truth/val/coherent_unet_lr0.001_e200_s1.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "coherent",
+   "seed": 2,
+   "val_json": "results/rd_truth/val/coherent_unet_lr0.001_e200_s2.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "coherent",
+   "seed": 3,
+   "val_json": "results/rd_truth/val/coherent_unet_lr0.001_e200_s3.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "tuned",
+   "seed": 1,
+   "val_json": "results/rd_truth/val/tuned_unet_lr0.001_e200_s1.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "tuned",
+   "seed": 2,
+   "val_json": "results/rd_truth/val/tuned_unet_lr0.001_e200_s2.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "tuned",
+   "seed": 3,
+   "val_json": "results/rd_truth/val/tuned_unet_lr0.001_e200_s3.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "spec",
+   "seed": 1,
+   "val_json": "results/rd_truth/val/spec_unet_lr0.001_e200_s1.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "spec",
+   "seed": 2,
+   "val_json": "results/rd_truth/val/spec_unet_lr0.001_e200_s2.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "spec",
+   "seed": 3,
+   "val_json": "results/rd_truth/val/spec_unet_lr0.001_e200_s3.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "blobs",
+   "seed": 1,
+   "val_json": "results/rd_truth/val/blobs_unet_lr0.001_e200_s1.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "blobs",
+   "seed": 2,
+   "val_json": "results/rd_truth/val/blobs_unet_lr0.001_e200_s2.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "blobs",
+   "seed": 3,
+   "val_json": "results/rd_truth/val/blobs_unet_lr0.001_e200_s3.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "gen_real_scenes",
+   "seed": 1,
+   "val_json": "results/rd_gen/val/gen_real_scenes_unet_lr0.001_e200_s1.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "gen_real_scenes",
+   "seed": 2,
+   "val_json": "results/rd_gen/val/gen_real_scenes_unet_lr0.001_e200_s2.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "gen_real_scenes",
+   "seed": 3,
+   "val_json": "results/rd_gen/val/gen_real_scenes_unet_lr0.001_e200_s3.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "eng_objects",
+   "seed": 1,
+   "val_json": "results/rd_swap/val/eng_objects_unet_lr0.001_e200_s1.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "eng_objects",
+   "seed": 2,
+   "val_json": "results/rd_swap/val/eng_objects_unet_lr0.001_e200_s2.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "eng_objects",
+   "seed": 3,
+   "val_json": "results/rd_swap/val/eng_objects_unet_lr0.001_e200_s3.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "eng_obj_ped",
+   "seed": 1,
+   "val_json": "results/rd_swap/val/eng_obj_ped_unet_lr0.001_e200_s1.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "eng_obj_ped",
+   "seed": 2,
+   "val_json": "results/rd_swap/val/eng_obj_ped_unet_lr0.001_e200_s2.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "eng_obj_ped",
+   "seed": 3,
+   "val_json": "results/rd_swap/val/eng_obj_ped_unet_lr0.001_e200_s3.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "eng_obj_cyc",
+   "seed": 1,
+   "val_json": "results/rd_swap/val/eng_obj_cyc_unet_lr0.001_e200_s1.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "eng_obj_cyc",
+   "seed": 2,
+   "val_json": "results/rd_swap/val/eng_obj_cyc_unet_lr0.001_e200_s2.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "eng_obj_cyc",
+   "seed": 3,
+   "val_json": "results/rd_swap/val/eng_obj_cyc_unet_lr0.001_e200_s3.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "eng_obj_car",
+   "seed": 1,
+   "val_json": "results/rd_swap/val/eng_obj_car_unet_lr0.001_e200_s1.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "eng_obj_car",
+   "seed": 2,
+   "val_json": "results/rd_swap/val/eng_obj_car_unet_lr0.001_e200_s2.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "eng_obj_car",
+   "seed": 3,
+   "val_json": "results/rd_swap/val/eng_obj_car_unet_lr0.001_e200_s3.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "swap_scenes",
+   "seed": 1,
+   "val_json": "results/rd_swap/val/swap_scenes_unet_lr0.001_e200_s1.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "swap_scenes",
+   "seed": 2,
+   "val_json": "results/rd_swap/val/swap_scenes_unet_lr0.001_e200_s2.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "swap_scenes",
+   "seed": 3,
+   "val_json": "results/rd_swap/val/swap_scenes_unet_lr0.001_e200_s3.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "swap_strength",
+   "seed": 1,
+   "val_json": "results/rd_swap/val/swap_strength_unet_lr0.001_e200_s1.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "swap_strength",
+   "seed": 2,
+   "val_json": "results/rd_swap/val/swap_strength_unet_lr0.001_e200_s2.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "swap_strength",
+   "seed": 3,
+   "val_json": "results/rd_swap/val/swap_strength_unet_lr0.001_e200_s3.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "swap_background",
+   "seed": 1,
+   "val_json": "results/rd_swap/val/swap_background_unet_lr0.001_e200_s1.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "swap_background",
+   "seed": 2,
+   "val_json": "results/rd_swap/val/swap_background_unet_lr0.001_e200_s2.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "swap_background",
+   "seed": 3,
+   "val_json": "results/rd_swap/val/swap_background_unet_lr0.001_e200_s3.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "swap_snr",
+   "seed": 1,
+   "val_json": "results/rd_swap/val/swap_snr_unet_lr0.001_e200_s1.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "swap_snr",
+   "seed": 2,
+   "val_json": "results/rd_swap/val/swap_snr_unet_lr0.001_e200_s2.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "swap_snr",
+   "seed": 3,
+   "val_json": "results/rd_swap/val/swap_snr_unet_lr0.001_e200_s3.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "swap_windows",
+   "seed": 1,
+   "val_json": "results/rd_swap/val/swap_windows_unet_lr0.001_e200_s1.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "swap_windows",
+   "seed": 2,
+   "val_json": "results/rd_swap/val/swap_windows_unet_lr0.001_e200_s2.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "swap_windows",
+   "seed": 3,
+   "val_json": "results/rd_swap/val/swap_windows_unet_lr0.001_e200_s3.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "swap_labels",
+   "seed": 1,
+   "val_json": "results/rd_swap/val/swap_labels_unet_lr0.001_e200_s1.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "swap_labels",
+   "seed": 2,
+   "val_json": "results/rd_swap/val/swap_labels_unet_lr0.001_e200_s2.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "swap_labels",
+   "seed": 3,
+   "val_json": "results/rd_swap/val/swap_labels_unet_lr0.001_e200_s3.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "real_scene_patch",
+   "seed": 1,
+   "val_json": "results/rd_step6/val/real_scene_patch_unet_lr0.001_e200_s1.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "real_scene_patch",
+   "seed": 2,
+   "val_json": "results/rd_step6/val/real_scene_patch_unet_lr0.001_e200_s2.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "real_scene_patch",
+   "seed": 3,
+   "val_json": "results/rd_step6/val/real_scene_patch_unet_lr0.001_e200_s3.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "real_scene_simobj",
+   "seed": 1,
+   "val_json": "results/rd_step7/val/real_scene_simobj_unet_lr0.001_e200_s1.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "real_scene_simobj",
+   "seed": 2,
+   "val_json": "results/rd_step7/val/real_scene_simobj_unet_lr0.001_e200_s2.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "real_scene_simobj",
+   "seed": 3,
+   "val_json": "results/rd_step7/val/real_scene_simobj_unet_lr0.001_e200_s3.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "real_scene_patch_all",
+   "seed": 1,
+   "val_json": "results/rd_step7/val/real_scene_patch_all_unet_lr0.001_e200_s1.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "real_scene_patch_all",
+   "seed": 2,
+   "val_json": "results/rd_step7/val/real_scene_patch_all_unet_lr0.001_e200_s2.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "real_scene_patch_all",
+   "seed": 3,
+   "val_json": "results/rd_step7/val/real_scene_patch_all_unet_lr0.001_e200_s3.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "real_bg_simobj",
+   "seed": 1,
+   "val_json": "results/rd_step8/val/real_bg_simobj_unet_lr0.001_e200_s1.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "real_bg_simobj",
+   "seed": 2,
+   "val_json": "results/rd_step8/val/real_bg_simobj_unet_lr0.001_e200_s2.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "real_bg_simobj",
+   "seed": 3,
+   "val_json": "results/rd_step8/val/real_bg_simobj_unet_lr0.001_e200_s3.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "real_bg_patch_all",
+   "seed": 1,
+   "val_json": "results/rd_gapladder/val/real_bg_patch_all_unet_lr0.001_e200_s1.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "real_bg_patch_all",
+   "seed": 2,
+   "val_json": "results/rd_gapladder/val/real_bg_patch_all_unet_lr0.001_e200_s2.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "real_bg_patch_all",
+   "seed": 3,
+   "val_json": "results/rd_gapladder/val/real_bg_patch_all_unet_lr0.001_e200_s3.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "real_patch_shuffled",
+   "seed": 1,
+   "val_json": "results/rd_gapladder/val/real_patch_shuffled_unet_lr0.001_e200_s1.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "real_patch_shuffled",
+   "seed": 2,
+   "val_json": "results/rd_gapladder/val/real_patch_shuffled_unet_lr0.001_e200_s2.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "real_patch_shuffled",
+   "seed": 3,
+   "val_json": "results/rd_gapladder/val/real_patch_shuffled_unet_lr0.001_e200_s3.json",
+   "backbone": "unet"
+  },
+  {
+   "condition": "ft_a_n25",
+   "seed": 1,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_a_n25_unet_lr0.001_e20_s1.json"
+  },
+  {
+   "condition": "ft_a_n25",
+   "seed": 2,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_a_n25_unet_lr0.001_e20_s2.json"
+  },
+  {
+   "condition": "ft_a_n25",
+   "seed": 3,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_a_n25_unet_lr0.001_e20_s3.json"
+  },
+  {
+   "condition": "ft_a_n50",
+   "seed": 1,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_a_n50_unet_lr0.001_e20_s1.json"
+  },
+  {
+   "condition": "ft_a_n50",
+   "seed": 2,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_a_n50_unet_lr0.001_e20_s2.json"
+  },
+  {
+   "condition": "ft_a_n50",
+   "seed": 3,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_a_n50_unet_lr0.001_e20_s3.json"
+  },
+  {
+   "condition": "ft_a_n100",
+   "seed": 1,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_a_n100_unet_lr0.001_e20_s1.json"
+  },
+  {
+   "condition": "ft_a_n100",
+   "seed": 2,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_a_n100_unet_lr0.001_e20_s2.json"
+  },
+  {
+   "condition": "ft_a_n100",
+   "seed": 3,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_a_n100_unet_lr0.001_e20_s3.json"
+  },
+  {
+   "condition": "ft_a_n250",
+   "seed": 1,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_a_n250_unet_lr0.001_e20_s1.json"
+  },
+  {
+   "condition": "ft_a_n250",
+   "seed": 2,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_a_n250_unet_lr0.001_e20_s2.json"
+  },
+  {
+   "condition": "ft_a_n250",
+   "seed": 3,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_a_n250_unet_lr0.001_e20_s3.json"
+  },
+  {
+   "condition": "ft_b_n25",
+   "seed": 1,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_b_n25_unet_lr0.001_e20_s1.json"
+  },
+  {
+   "condition": "ft_b_n25",
+   "seed": 2,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_b_n25_unet_lr0.001_e20_s2.json"
+  },
+  {
+   "condition": "ft_b_n25",
+   "seed": 3,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_b_n25_unet_lr0.001_e20_s3.json"
+  },
+  {
+   "condition": "ft_b_n50",
+   "seed": 1,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_b_n50_unet_lr0.001_e20_s1.json"
+  },
+  {
+   "condition": "ft_b_n50",
+   "seed": 2,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_b_n50_unet_lr0.001_e20_s2.json"
+  },
+  {
+   "condition": "ft_b_n50",
+   "seed": 3,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_b_n50_unet_lr0.001_e20_s3.json"
+  },
+  {
+   "condition": "ft_b_n100",
+   "seed": 1,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_b_n100_unet_lr0.001_e20_s1.json"
+  },
+  {
+   "condition": "ft_b_n100",
+   "seed": 2,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_b_n100_unet_lr0.001_e20_s2.json"
+  },
+  {
+   "condition": "ft_b_n100",
+   "seed": 3,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_b_n100_unet_lr0.001_e20_s3.json"
+  },
+  {
+   "condition": "ft_b_n250",
+   "seed": 1,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_b_n250_unet_lr0.001_e20_s1.json"
+  },
+  {
+   "condition": "ft_b_n250",
+   "seed": 2,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_b_n250_unet_lr0.001_e20_s2.json"
+  },
+  {
+   "condition": "ft_b_n250",
+   "seed": 3,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_b_n250_unet_lr0.001_e20_s3.json"
+  },
+  {
+   "condition": "ft_c_n25",
+   "seed": 1,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_c_n25_unet_lr0.001_e20_s1.json"
+  },
+  {
+   "condition": "ft_c_n25",
+   "seed": 2,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_c_n25_unet_lr0.001_e20_s2.json"
+  },
+  {
+   "condition": "ft_c_n25",
+   "seed": 3,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_c_n25_unet_lr0.001_e20_s3.json"
+  },
+  {
+   "condition": "ft_c_n50",
+   "seed": 1,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_c_n50_unet_lr0.001_e20_s1.json"
+  },
+  {
+   "condition": "ft_c_n50",
+   "seed": 2,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_c_n50_unet_lr0.001_e20_s2.json"
+  },
+  {
+   "condition": "ft_c_n50",
+   "seed": 3,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_c_n50_unet_lr0.001_e20_s3.json"
+  },
+  {
+   "condition": "ft_c_n100",
+   "seed": 1,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_c_n100_unet_lr0.001_e20_s1.json"
+  },
+  {
+   "condition": "ft_c_n100",
+   "seed": 2,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_c_n100_unet_lr0.001_e20_s2.json"
+  },
+  {
+   "condition": "ft_c_n100",
+   "seed": 3,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_c_n100_unet_lr0.001_e20_s3.json"
+  },
+  {
+   "condition": "ft_c_n250",
+   "seed": 1,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_c_n250_unet_lr0.001_e20_s1.json"
+  },
+  {
+   "condition": "ft_c_n250",
+   "seed": 2,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_c_n250_unet_lr0.001_e20_s2.json"
+  },
+  {
+   "condition": "ft_c_n250",
+   "seed": 3,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_c_n250_unet_lr0.001_e20_s3.json"
+  },
+  {
+   "condition": "ft_d_n50",
+   "seed": 1,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_d_n50_unet_lr0.001_e20_s1.json"
+  },
+  {
+   "condition": "ft_d_n50",
+   "seed": 2,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_d_n50_unet_lr0.001_e20_s2.json"
+  },
+  {
+   "condition": "ft_d_n50",
+   "seed": 3,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_d_n50_unet_lr0.001_e20_s3.json"
+  },
+  {
+   "condition": "ft_d_n100",
+   "seed": 1,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_d_n100_unet_lr0.001_e20_s1.json"
+  },
+  {
+   "condition": "ft_d_n100",
+   "seed": 2,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_d_n100_unet_lr0.001_e20_s2.json"
+  },
+  {
+   "condition": "ft_d_n100",
+   "seed": 3,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_d_n100_unet_lr0.001_e20_s3.json"
+  },
+  {
+   "condition": "ft_e_n25",
+   "seed": 1,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_e_n25_unet_lr0.001_e20_s1.json"
+  },
+  {
+   "condition": "ft_e_n25",
+   "seed": 2,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_e_n25_unet_lr0.001_e20_s2.json"
+  },
+  {
+   "condition": "ft_e_n25",
+   "seed": 3,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_e_n25_unet_lr0.001_e20_s3.json"
+  },
+  {
+   "condition": "ft_e_n100",
+   "seed": 1,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_e_n100_unet_lr0.001_e20_s1.json"
+  },
+  {
+   "condition": "ft_e_n100",
+   "seed": 2,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_e_n100_unet_lr0.001_e20_s2.json"
+  },
+  {
+   "condition": "ft_e_n100",
+   "seed": 3,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_e_n100_unet_lr0.001_e20_s3.json"
+  },
+  {
+   "condition": "ft_a_n25_pooled_draws",
+   "seed": 1,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_a_n25_d1_unet_lr0.001_e20_s1.json"
+  },
+  {
+   "condition": "ft_a_n25_pooled_draws",
+   "seed": 1,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_a_n25_unet_lr0.001_e20_s1.json"
+  },
+  {
+   "condition": "ft_a_n25_pooled_draws",
+   "seed": 2,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_a_n25_d1_unet_lr0.001_e20_s2.json"
+  },
+  {
+   "condition": "ft_a_n25_pooled_draws",
+   "seed": 2,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_a_n25_unet_lr0.001_e20_s2.json"
+  },
+  {
+   "condition": "ft_a_n25_pooled_draws",
+   "seed": 3,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_a_n25_d1_unet_lr0.001_e20_s3.json"
+  },
+  {
+   "condition": "ft_a_n25_pooled_draws",
+   "seed": 3,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_a_n25_unet_lr0.001_e20_s3.json"
+  },
+  {
+   "condition": "ft_a_n25_pooled_draws",
+   "seed": 1,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_a_n25_d2_unet_lr0.001_e20_s1.json"
+  },
+  {
+   "condition": "ft_a_n25_pooled_draws",
+   "seed": 2,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_a_n25_d2_unet_lr0.001_e20_s2.json"
+  },
+  {
+   "condition": "ft_a_n25_pooled_draws",
+   "seed": 3,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_a_n25_d2_unet_lr0.001_e20_s3.json"
+  },
+  {
+   "condition": "ft_a_n50_pooled_draws",
+   "seed": 1,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_a_n50_d1_unet_lr0.001_e20_s1.json"
+  },
+  {
+   "condition": "ft_a_n50_pooled_draws",
+   "seed": 1,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_a_n50_unet_lr0.001_e20_s1.json"
+  },
+  {
+   "condition": "ft_a_n50_pooled_draws",
+   "seed": 2,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_a_n50_d1_unet_lr0.001_e20_s2.json"
+  },
+  {
+   "condition": "ft_a_n50_pooled_draws",
+   "seed": 2,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_a_n50_unet_lr0.001_e20_s2.json"
+  },
+  {
+   "condition": "ft_a_n50_pooled_draws",
+   "seed": 3,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_a_n50_d1_unet_lr0.001_e20_s3.json"
+  },
+  {
+   "condition": "ft_a_n50_pooled_draws",
+   "seed": 3,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_a_n50_unet_lr0.001_e20_s3.json"
+  },
+  {
+   "condition": "ft_a_n50_pooled_draws",
+   "seed": 1,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_a_n50_d2_unet_lr0.001_e20_s1.json"
+  },
+  {
+   "condition": "ft_a_n50_pooled_draws",
+   "seed": 2,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_a_n50_d2_unet_lr0.001_e20_s2.json"
+  },
+  {
+   "condition": "ft_a_n50_pooled_draws",
+   "seed": 3,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_a_n50_d2_unet_lr0.001_e20_s3.json"
+  },
+  {
+   "condition": "ft_b_n25_pooled_draws",
+   "seed": 1,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_b_n25_d1_unet_lr0.001_e20_s1.json"
+  },
+  {
+   "condition": "ft_b_n25_pooled_draws",
+   "seed": 1,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_b_n25_unet_lr0.001_e20_s1.json"
+  },
+  {
+   "condition": "ft_b_n25_pooled_draws",
+   "seed": 2,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_b_n25_d1_unet_lr0.001_e20_s2.json"
+  },
+  {
+   "condition": "ft_b_n25_pooled_draws",
+   "seed": 2,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_b_n25_unet_lr0.001_e20_s2.json"
+  },
+  {
+   "condition": "ft_b_n25_pooled_draws",
+   "seed": 3,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_b_n25_d1_unet_lr0.001_e20_s3.json"
+  },
+  {
+   "condition": "ft_b_n25_pooled_draws",
+   "seed": 3,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_b_n25_unet_lr0.001_e20_s3.json"
+  },
+  {
+   "condition": "ft_b_n25_pooled_draws",
+   "seed": 1,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_b_n25_d2_unet_lr0.001_e20_s1.json"
+  },
+  {
+   "condition": "ft_b_n25_pooled_draws",
+   "seed": 2,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_b_n25_d2_unet_lr0.001_e20_s2.json"
+  },
+  {
+   "condition": "ft_b_n25_pooled_draws",
+   "seed": 3,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_b_n25_d2_unet_lr0.001_e20_s3.json"
+  },
+  {
+   "condition": "ft_b_n50_pooled_draws",
+   "seed": 1,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_b_n50_d1_unet_lr0.001_e20_s1.json"
+  },
+  {
+   "condition": "ft_b_n50_pooled_draws",
+   "seed": 1,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_b_n50_unet_lr0.001_e20_s1.json"
+  },
+  {
+   "condition": "ft_b_n50_pooled_draws",
+   "seed": 2,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_b_n50_d1_unet_lr0.001_e20_s2.json"
+  },
+  {
+   "condition": "ft_b_n50_pooled_draws",
+   "seed": 2,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_b_n50_unet_lr0.001_e20_s2.json"
+  },
+  {
+   "condition": "ft_b_n50_pooled_draws",
+   "seed": 3,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_b_n50_d1_unet_lr0.001_e20_s3.json"
+  },
+  {
+   "condition": "ft_b_n50_pooled_draws",
+   "seed": 3,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_b_n50_unet_lr0.001_e20_s3.json"
+  },
+  {
+   "condition": "ft_b_n50_pooled_draws",
+   "seed": 1,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_b_n50_d2_unet_lr0.001_e20_s1.json"
+  },
+  {
+   "condition": "ft_b_n50_pooled_draws",
+   "seed": 2,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_b_n50_d2_unet_lr0.001_e20_s2.json"
+  },
+  {
+   "condition": "ft_b_n50_pooled_draws",
+   "seed": 3,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_b_n50_d2_unet_lr0.001_e20_s3.json"
+  },
+  {
+   "condition": "ft_R1_n25",
+   "seed": 1,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_R1_n25_unet_lr0.001_e20_s1.json"
+  },
+  {
+   "condition": "ft_R1_n25",
+   "seed": 2,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_R1_n25_unet_lr0.001_e20_s2.json"
+  },
+  {
+   "condition": "ft_R1_n25",
+   "seed": 3,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_R1_n25_unet_lr0.001_e20_s3.json"
+  },
+  {
+   "condition": "ft_R2_n25",
+   "seed": 1,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_R2_n25_unet_lr0.001_e20_s1.json"
+  },
+  {
+   "condition": "ft_R2_n25",
+   "seed": 2,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_R2_n25_unet_lr0.001_e20_s2.json"
+  },
+  {
+   "condition": "ft_R2_n25",
+   "seed": 3,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_R2_n25_unet_lr0.001_e20_s3.json"
+  },
+  {
+   "condition": "ft_a55k_n25",
+   "seed": 1,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_a55k_n25_unet_lr0.001_e220_s1.json"
+  },
+  {
+   "condition": "ft_a55k_n25",
+   "seed": 2,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_a55k_n25_unet_lr0.001_e220_s2.json"
+  },
+  {
+   "condition": "ft_a55k_n25",
+   "seed": 3,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_a55k_n25_unet_lr0.001_e220_s3.json"
+  },
+  {
+   "condition": "ft_a55k_n50",
+   "seed": 1,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_a55k_n50_unet_lr0.001_e220_s1.json"
+  },
+  {
+   "condition": "ft_a55k_n50",
+   "seed": 2,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_a55k_n50_unet_lr0.001_e220_s2.json"
+  },
+  {
+   "condition": "ft_a55k_n50",
+   "seed": 3,
+   "backbone": "unet",
+   "val_json": "results/rd_gencurve/val/ft_a55k_n50_unet_lr0.001_e220_s3.json"
+  },
+  {
+   "condition": "det2:real",
+   "seed": 1,
+   "backbone": "resnet18",
+   "val_json": null,
+   "det2_source": "real",
+   "only_if": "results/rd_det2/gate.json decision == PASS"
+  },
+  {
+   "condition": "det2:real",
+   "seed": 2,
+   "backbone": "resnet18",
+   "val_json": null,
+   "det2_source": "real",
+   "only_if": "results/rd_det2/gate.json decision == PASS"
+  },
+  {
+   "condition": "det2:real",
+   "seed": 3,
+   "backbone": "resnet18",
+   "val_json": null,
+   "det2_source": "real",
+   "only_if": "results/rd_det2/gate.json decision == PASS"
+  },
+  {
+   "condition": "det2:coherent",
+   "seed": 1,
+   "backbone": "resnet18",
+   "val_json": null,
+   "det2_source": "coherent",
+   "only_if": "results/rd_det2/gate.json decision == PASS"
+  },
+  {
+   "condition": "det2:coherent",
+   "seed": 2,
+   "backbone": "resnet18",
+   "val_json": null,
+   "det2_source": "coherent",
+   "only_if": "results/rd_det2/gate.json decision == PASS"
+  },
+  {
+   "condition": "det2:coherent",
+   "seed": 3,
+   "backbone": "resnet18",
+   "val_json": null,
+   "det2_source": "coherent",
+   "only_if": "results/rd_det2/gate.json decision == PASS"
+  },
+  {
+   "condition": "det2:tuned",
+   "seed": 1,
+   "backbone": "resnet18",
+   "val_json": null,
+   "det2_source": "tuned",
+   "only_if": "results/rd_det2/gate.json decision == PASS"
+  },
+  {
+   "condition": "det2:tuned",
+   "seed": 2,
+   "backbone": "resnet18",
+   "val_json": null,
+   "det2_source": "tuned",
+   "only_if": "results/rd_det2/gate.json decision == PASS"
+  },
+  {
+   "condition": "det2:tuned",
+   "seed": 3,
+   "backbone": "resnet18",
+   "val_json": null,
+   "det2_source": "tuned",
+   "only_if": "results/rd_det2/gate.json decision == PASS"
+  },
+  {
+   "condition": "det2:eng_obj_ped",
+   "seed": 1,
+   "backbone": "resnet18",
+   "val_json": null,
+   "det2_source": "eng_obj_ped",
+   "only_if": "results/rd_det2/gate.json decision == PASS"
+  },
+  {
+   "condition": "det2:eng_obj_ped",
+   "seed": 2,
+   "backbone": "resnet18",
+   "val_json": null,
+   "det2_source": "eng_obj_ped",
+   "only_if": "results/rd_det2/gate.json decision == PASS"
+  },
+  {
+   "condition": "det2:eng_obj_ped",
+   "seed": 3,
+   "backbone": "resnet18",
+   "val_json": null,
+   "det2_source": "eng_obj_ped",
+   "only_if": "results/rd_det2/gate.json decision == PASS"
+  },
+  {
+   "condition": "det2:real_scene_simobj",
+   "seed": 1,
+   "backbone": "resnet18",
+   "val_json": null,
+   "det2_source": "real_scene_simobj",
+   "only_if": "results/rd_det2/gate.json decision == PASS"
+  },
+  {
+   "condition": "det2:real_scene_simobj",
+   "seed": 2,
+   "backbone": "resnet18",
+   "val_json": null,
+   "det2_source": "real_scene_simobj",
+   "only_if": "results/rd_det2/gate.json decision == PASS"
+  },
+  {
+   "condition": "det2:real_scene_simobj",
+   "seed": 3,
+   "backbone": "resnet18",
+   "val_json": null,
+   "det2_source": "real_scene_simobj",
+   "only_if": "results/rd_det2/gate.json decision == PASS"
+  },
+  {
+   "condition": "det2:real_scene_patch_all",
+   "seed": 1,
+   "backbone": "resnet18",
+   "val_json": null,
+   "det2_source": "real_scene_patch_all",
+   "only_if": "results/rd_det2/gate.json decision == PASS"
+  },
+  {
+   "condition": "det2:real_scene_patch_all",
+   "seed": 2,
+   "backbone": "resnet18",
+   "val_json": null,
+   "det2_source": "real_scene_patch_all",
+   "only_if": "results/rd_det2/gate.json decision == PASS"
+  },
+  {
+   "condition": "det2:real_scene_patch_all",
+   "seed": 3,
+   "backbone": "resnet18",
+   "val_json": null,
+   "det2_source": "real_scene_patch_all",
+   "only_if": "results/rd_det2/gate.json decision == PASS"
+  },
+  {
+   "condition": "det2:real_scene_patch",
+   "seed": 1,
+   "backbone": "resnet18",
+   "val_json": null,
+   "det2_source": "real_scene_patch",
+   "only_if": "results/rd_det2/gate.json decision == PASS"
+  },
+  {
+   "condition": "det2:real_scene_patch",
+   "seed": 2,
+   "backbone": "resnet18",
+   "val_json": null,
+   "det2_source": "real_scene_patch",
+   "only_if": "results/rd_det2/gate.json decision == PASS"
+  },
+  {
+   "condition": "det2:real_scene_patch",
+   "seed": 3,
+   "backbone": "resnet18",
+   "val_json": null,
+   "det2_source": "real_scene_patch",
+   "only_if": "results/rd_det2/gate.json decision == PASS"
+  },
+  {
+   "condition": "det2:gen_real_scenes",
+   "seed": 1,
+   "backbone": "resnet18",
+   "val_json": null,
+   "det2_source": "gen_real_scenes",
+   "only_if": "results/rd_det2/gate.json decision == PASS"
+  },
+  {
+   "condition": "det2:gen_real_scenes",
+   "seed": 2,
+   "backbone": "resnet18",
+   "val_json": null,
+   "det2_source": "gen_real_scenes",
+   "only_if": "results/rd_det2/gate.json decision == PASS"
+  },
+  {
+   "condition": "det2:gen_real_scenes",
+   "seed": 3,
+   "backbone": "resnet18",
+   "val_json": null,
+   "det2_source": "gen_real_scenes",
+   "only_if": "results/rd_det2/gate.json decision == PASS"
+  }
+ ],
+ "earlier_test_use": "rd_gate one-time test, 2026-12-02, commit 205bc10: U-Net seeds 1-2 and TMVA-Net"
+}
