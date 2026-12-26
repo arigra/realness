@@ -4,9 +4,11 @@ Branch `audit`, forked from `benchmarks` @ 82da40a (2026-12-26). The auditor is 
 the pipeline in earlier sessions, so **every conclusion in that agent's earlier notes is treated as an unverified
 claim**; where this audit contradicts one, it says so (tag **[contradicts earlier conclusion]**).
 
-Rules followed: no existing code, data, result or manuscript file modified; CPU-only analysis (a GPU inference
-started before the CPU-only instruction was stopped after 7 checkpoints and its outputs deleted; everything is
-recomputed on CPU); no training, no dataset regeneration, test split never read; no job touched.
+Rules followed:
+- No existing code, data, result or manuscript file was modified.
+- Analysis ran on CPU. The session's own GPU was used for inference only (Part 3 re-detection of 26 val checkpoints),
+  after Ari allowed it; an earlier CPU-fp32 pass agreed to ≤ 0.0005.
+- No training, no dataset regeneration; the test split was never read; no job was touched.
 The 24 Dec manuscript is **not in the repository or home directory**, so manuscript claims are checked as quoted in
 the audit brief and against `results/paper/captions.md` and `docs/notes/*`.
 
@@ -225,6 +227,43 @@ with simulated objects and +0.036 with real patches. The interaction is about +0
 real background first, "background" would be negative and "signals" twice as large. Report the 2×2 (with
 bg_simobj seeds 2-3) or Shapley-style averages over orderings, not a single additive ladder.
 
+### F6.5 MEDIUM, CONFIRMED: recording-level uncertainty (6 val recordings) is comparable to seed uncertainty
+
+Scripts `a17_recording_bootstrap.py` and `a17b_bootstrap_real.py` (the gate runs are named without a set prefix, so
+a17 skipped that pair) → `out/a17_recording_bootstrap.json`, `out/a17b_recording_bootstrap_real.json`. Method:
+- Each detection's TP flag is fixed from the audit's own GPU detections (Part 3).
+- The val AP is recomputed with recordings re-weighted:
+  - a cluster bootstrap, 2,000 resamples of the 6 recordings
+  - leave-one-recording-out (LORO)
+- The unweighted values equal the stored primaries (e.g. real 0.4561 / 0.4746 / 0.4875).
+- This varies the **val recordings at fixed models**. Seed variance is in F6.3; neither analysis includes the other.
+
+| Contrast (B − A), seed means | seeds | Δ | Recording-bootstrap 95% CI | P(boot ≤ 0) | LORO range (6 folds) | Sign stable |
+|---|---|---|---|---|---|---|
+| bg_patch_all → real | 3/3 | +0.110 | [+0.080, +0.160] | 0.000 | +0.095 … +0.119 | yes |
+| simobj → patch_all | 3/3 | +0.099 | [+0.034, +0.152] | 0.001 | +0.078 … +0.122 | yes |
+| coherent → simobj | 3/3 | +0.063 | [+0.010, +0.101] | 0.013 | +0.049 … +0.081 | yes |
+| shuffled → patch_all | 3/3 | +0.062 | [+0.017, +0.115] | 0.001 | +0.044 … +0.100 | yes |
+| coherent → gen_real_scenes | 3/3 | +0.057 | [−0.008, +0.161] | 0.047 | +0.029 … +0.080 | yes |
+| tuned → coherent | 3/3 | +0.045 | [−0.098, +0.086] | 0.088 | +0.030 … +0.057 | yes |
+| patch_all → bg_patch_all | 3/3 | +0.036 | [−0.007, +0.078] | 0.084 | +0.005 … +0.044 | yes |
+| simobj → patch (step 6) | 3/1 | −0.063 | [−0.111, +0.137] | 0.915 | −0.084 … −0.040 | yes |
+
+**Reading:**
+- **LORO sign stability is a weak criterion.** Every pair keeps its sign in all 6 folds, including the three whose
+  recording-bootstrap CI spans zero. Dropping one of six recordings perturbs little, while resampling recordings
+  shows that tuned → coherent, coherent → gen_real_scenes and patch_all → bg_patch_all depend on which recordings
+  are in val.
+- **This does not contradict my earlier statement** ("every |Δ| ≥ 0.042 keeps its sign in all 6 LORO folds", `docs/notes/loro.md`).
+  It reproduces. But the conclusion drawn from it, that those contrasts are robust to recording choice, is too
+  strong for tuned → coherent and coherent → gen_real_scenes **[contradicts earlier conclusion]**.
+- **simobj → patch_all** is stable across recordings (CI excludes 0) but not across seeds (F6.3, patch_all SD 0.052).
+- **shuffled → patch_all** is in the same position.
+- So for both, the uncertainty is dominated by training seeds, and confounding (F1.1/F1.3) remains the larger issue.
+- **Caveats:** with 6 clusters the bootstrap has few distinct resamples, and percentile CIs are unstable (the
+  tuned → coherent CI is asymmetric for this reason). A combined seed × recording analysis (e.g. a mixed model on
+  per-recording APs) is the correct test. It needs no GPU: the per-recording APs are in `a9_rescore.json`.
+
 ### Table VI
 
 The manuscript is not available to the auditor, so Table VI cannot be checked cell by cell. Every 3-seed mean, SD,
@@ -233,7 +272,7 @@ match the summary values in the earlier notes (0.473, 0.362, 0.326, 0.264, 0.228
 0.096, 0.079, 0.064). The stored `results/stats/uncertainty.json` Welch values agree with this audit to rounding;
 only its "pooled p" is wrong (F6.1).
 
-LORO and the six validation recordings: see Part 2/3 (recording-cluster bootstrap on the audit's own detections).
+LORO and the six validation recordings: F6.5.
 
 ---
 
@@ -398,7 +437,7 @@ Script `audit/scripts/a16_staleness.py` → `audit/out/a16_staleness.json`; othe
 |---|---|---|
 | Stale caches | All 95 synthetic-source val JSONs map to a current cache whose `code_md5` equals the run's `synthetic_set_md5`. The matched cache's `train.npz` is older than the run's checkpoint in every case. Builder code md5 now equals every step-5/6/7/8 and gap-ladder cache's `code_md5`. | CONFIRMED, none stale |
 | Provenance strength | `synthetic_set_md5` is the builder **code** md5 (`scripts/rd_truth_train.py:159`), shared by every set from that builder (e.g. simobj and patch_all share 45b4f5e8…). It does not fingerprint the data. | MEDIUM: store a data hash (e.g. md5 of `objs` + `keys` + a strided `rd` sample) per run |
-| Stored scores vs recomputation | Recomputed primary = stored primary to 1e-9 for every 3-seed condition (`a3_per_radius.py`). Independent inference + metric reproduces stored primaries to ≤ 0.0005 (CPU fp32 vs GPU bf16; Part 3). | CONFIRMED |
+| Stored scores vs recomputation | Recomputed primary = stored primary to 1e-9 for every 3-seed condition (`a3_per_radius.py`). Independent inference + metric reproduces stored primaries exactly with GPU bf16 as the originals (max 2e-16), and to ≤ 0.0005 with CPU fp32 (Part 3). | CONFIRMED |
 | Seeds | `torch.manual_seed(seed)` and per-epoch data order `seed*100003+epoch` (`scripts/rd_train.py:137-138,169`); seed-1 vs seed-2 weights differ at the first checkpoint. **But each synthetic set is one simulator draw shared by all seeds**, so seed SD measures training noise only, not dataset-draw variance, and understates the uncertainty of "set A vs set B". | CONFIRMED (MEDIUM limitation) |
 | Hard-coded results | No numeric results hard-coded in `scripts/journal_pack.py`; captions are generated from result files. | CONFIRMED clean |
 | Silent exceptions | Only the W&B init (`rd_train.py:98,105`), which cannot affect results. | CONFIRMED clean |
