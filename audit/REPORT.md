@@ -314,3 +314,53 @@ gen_real_scenes' DiT was fine-tuned on all 1,005 real train windows (radSeq `dat
 Train, 18 recordings; verified from its meta), and FID is computed against the same real train split. Its FID of 14.6
 therefore partly rewards fitting the training set. A val-split reference would be the fair one for the generator
 (the earlier memorisation check found no copying; see Part 7).
+
+---
+
+## Part 4. Data leakage and experimental independence
+
+Script `audit/scripts/a12_leakage.py` → `audit/out/a12_leakage.json`, plus direct reading of the code and metadata
+cited below. The test split's **data** was never read; only its recording names and the existing result files were.
+
+| Item | Finding | Status / class |
+|---|---|---|
+| Recording-level split | 18 / 6 / 6 recordings, disjoint (CARRADA `data_seq_ref.json`). | CONFIRMED, harmless |
+| Temporal adjacency | Splits interleave in time on the same 2 days and scenes (e.g. val 2020-02-28-13-07-38 lies between train 13-06-53 and test 13-08-51). This is CARRADA's official split, so the claims are about new recordings of the same scenes and actors, not new environments. | CONFIRMED, limitation (MEDIUM, disclose) |
+| Duplicate frames | 0 identical frames between real train (8,088) and val (2,448). | CONFIRMED, none |
+| Input min/max scaling | MVRSS `rd_stats_all.json` max 119.08 dB is reached in neither train (117.99) nor val (117.71), so the constants include test frames. Fixed affine rescale, MVRSS convention, no label information. | CONFIRMED, harmless (LOW, disclose) |
+| Synthetic standardisation | Every synthetic set is mapped to the full real-train mean/std (`rd_synth.real_input_stats`), including low-data arms. Subset statistics differ by ≤ 0.024 SD in mean and ≤ 2.3% in SD (real_n25: +0.024 SD, ×1.016). Re-verifies the earlier budget audit. | CONFIRMED, harmless, outside the N budget (LOW, disclose) |
+| Low-data subsets | real_n25 ⊂ n50 ⊂ n100 ⊂ n250, all from official Train recordings (13, 15, 17, 18 recordings). | CONFIRMED |
+| Real scenes, patches, backgrounds | Scene table, patch donors and background windows all come from the real **Train** split (`rd_step6.scene_table`, `rd_step5.real_windows`, `rd_gapladder.bg_windows`). These are full-data arms, not low-data. | CONFIRMED, no leak |
+| Tuned simulator | `results/tuning/carrada.json` was fitted on `data/carrada_seq_n50` train: 50 windows from 15 official Train recordings (checked from its metadata). | CONFIRMED, disclosed calibration |
+| DiT generator | Pretrained on simulated `carrada_sim_engineer`, fine-tuned on all 1,005 Train windows (gen_real_scenes) or on N windows (gen_nN). Snapshot and EMA/raw choice made by radSeq's realism sweep on **real val half A** (hand-crafted statistics, gate on half B; `results/rd_gencurve/realism_n*.json`). gen_real_scenes uses EMA weights, gen_n50 raw: each was the sweep's choice. | CONFIRMED, disclosed val access (MEDIUM): generator selection is not val-blind |
+| Detector recipe | Grid of 4 configs chosen on val (rd_gate prereg). Final checkpoint, no early stopping (`scripts/rd_train.py`). | CONFIRMED, disclosed |
+| Recipe study (R1–R4) | R1 fitted on real_n25; grid chosen on val (earlier budget audit). | not re-verified beyond the earlier note |
+
+### F4.1 HIGH, CONFIRMED: the CARRADA test split was used many times, not "once" [contradicts earlier conclusion]
+
+- **The claim:** `docs/notes/journal_batch2_prereg.md:99` discloses only the gate's test use (2026-12-02, 205bc10:
+  U-Net 0.3716 / 0.3768, TMVA-Net 0.3286). That use did happen exactly once
+  (`results/rd_gate/test/*.json`, three files).
+- **What else happened:** the Oct–Nov phase evaluated every run on the official CARRADA Test recordings.
+  - `scripts/damage_study.py:78` loads `test`, and every run is scored on it (`:107-108`; "test is only reported").
+  - The same pattern appears in 11 more scripts: architecture_check, augment_study, classify_study,
+    classify_controls_v2, crop_controls, evaluate_utility_metric, prospective, prospective_v2, among others.
+  - The CARRADA result files hold **678 test-AP entries in 12 files** (`results/*carrada*`).
+  - `carrada_seq_n50` test = the 6 official Test recordings (verified from its metadata).
+  - The Oct–Nov realism-metric work targeted "real-test detector AP" by design
+    (`docs/notes/2026-10-27-damage-spread.md:4,40`).
+- **Consequences:**
+  1. "The test split was used only once" is false at the project level.
+  2. The Oct–Nov phase, now cited as supporting evidence, is test-based and adaptive.
+  3. The planned frozen final test (part E) reuses the same 6 recordings. It is still useful, but it is not a
+     pristine hold-out and must be described as "previously used in the exploratory phase". The RD study's own
+     choices were made on val; this audit found no RD-study decision taken on test.
+- **Correction:** disclose the full test history in the manuscript and the batch-2 prereg. Do not call the final test
+  "held out" without that qualifier.
+
+### F4.2 MEDIUM, CONFIRMED: two arms carry real annotation geometry, which the val metric rewards
+
+Not leakage, but a confound in the independence of comparisons. gen_real_scenes and gen_nN use **CARRADA's own
+boxes** (`scripts/rd_gen_real_scenes.py` docstring; `rd_gencurve_prereg.md:9`). The patch sets use donor real
+boxes (F1.1). coherent, tuned, spec and the swaps use simulator spread boxes. Any comparison across these groups
+("DiT vs coherent", "patches vs simulator objects") mixes data appearance with label convention.

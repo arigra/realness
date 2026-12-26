@@ -1,0 +1,70 @@
+{
+ "train_frames": 8088,
+ "train_unique_frames": 8088,
+ "val_frames": 2448,
+ "val_unique_frames": 2448,
+ "train_val_identical_frames": 0,
+ "full_train_mean_std": [
+  0.25712984800338745,
+  0.04538721218705177
+ ],
+ "real_n25": {
+  "windows": 25,
+  "recordings": 13,
+  "official_splits": [
+   "Train"
+  ],
+  "frames_mean_std": [
+   0.25822174549102783,
+   0.04610217735171318
+  ],
+  "mean_shift_in_full_sd": 0.024057381694658948,
+  "sd_ratio": 1.0157525684043969,
+  "nested_in_next": null
+ },
+ "real_n50": {
+  "windows": 50,
+  "recordings": 15,
+  "official_splits": [
+   "Train"
+  ],
+  "frames_mean_std": [
+   0.2581861615180969,
+   0.04556908458471298
+  ],
+  "mean_shift_in_full_sd": 0.023273372912972646,
+  "sd_ratio": 1.0040071286359618,
+  "nested_in_next": null,
+  "contains_previous_subset": true
+ },
+ "real_n100": {
+  "windows": 100,
+  "recordings": 17,
+  "official_splits": [
+   "Train"
+  ],
+  "frames_mean_std": [
+   0.25725680589675903,
+   0.04436178505420685
+  ],
+  "mean_shift_in_full_sd": 0.0027972172612928414,
+  "sd_ratio": 0.9774071355469269,
+  "nested_in_next": null,
+  "contains_previous_subset": true
+ },
+ "real_n250": {
+  "windows": 250,
+  "recordings": 18,
+  "official_splits": [
+   "Train"
+  ],
+  "frames_mean_std": [
+   0.2572500705718994,
+   0.04475637525320053
+  ],
+  "mean_shift_in_full_sd": 0.0026488202892148644,
+  "sd_ratio": 0.986100998421066,
+  "nested_in_next": null,
+  "contains_previous_subset": true
+ }
+}
