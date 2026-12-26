@@ -827,3 +827,232 @@ median), so it carries no separate information.
 
 **Retraining needed for the generator claims:** ≥ 3 seeds for arms a and c at two N values (fine-tunes only, 5,000 steps each,
 ≈ 0.2–0.5 GPU-h per run). No generator retraining is needed for the conclusions above.
+
+---
+
+# Final deliverables
+
+## A. Findings summary (most severe first)
+
+GPU-h estimates: ≈ 2.2 GPU-h per 50k-step truth run and ≈ 0.25 per 5k-step fine-tune (repo estimate,
+`docs/notes/budget_audit.md`).
+
+| ID | Sev. | Status | Where | Affected claims | Retrain? | Minimum correction |
+|---|---|---|---|---|---|---|
+| F1.1 | CRITICAL | CONFIRMED | `src/rd_step5.py:205-226,250-258`, `rd_step6.py:117-128`, `rd_step7.py:107-118`, `rd_gapladder.py:75-83` | "identical positions, only the factor differs"; signals +0.098; 0.228 → 0.326 from appearance; shortcut | yes: E1, E2 (3 seeds each, ≈ 13 GPU-h) | state that patch sets inherit donor boxes; run E1/E2; report the 2×2 |
+| F1.2 | HIGH | CONFIRMED | stored per-radius APs (`a3_per_radius.py`) | 0.228 → 0.326 from appearance | via E1/E2 | report per radius; pedestrian gain = localisation |
+| F1.3 | HIGH | CONFIRMED | `src/rd_gapladder.py:107-117` | "real signals must match their positions" | optional E3 (≈ 6.6 GPU-h) | withdraw, or rerun with fixed supervision |
+| F7.4 | HIGH | CONFIRMED | `a15`, `a15b`, `a10` | DiT-family ρ = −0.96 as evidence that FID measures usefulness | no | reframe as an N-driven (common-cause) association |
+| F7.2 | HIGH | CONFIRMED | `a14`, cached `dit_gen/*/train.npz` | "generator renders the requested objects"; label quality of gen sets | no (disclose) | report missing and displacement rates; car label offset |
+| F7.3 | HIGH | CONFIRMED (1 seed) | `results/rd_gencurve/val/ft_*` | low-data curve (fig7) | seeds 2–3 of a and c at 2 N (≈ 2 GPU-h) | add seeds; state the budget asymmetry |
+| F2.4 | HIGH | CONFIRMED (1 seed) | `a9_rescore.py`, `a18` | "partial realism creates a classification shortcut" | patch seeds 2–3 (queued) + a box-controlled patch (≈ 11 GPU-h) | use simobj as control; "suggests"; calibration-matched confusion |
+| F6.1 | HIGH | CONFIRMED | `scripts/rd_uncertainty.py:103` | every "pooled p" | no | Student t / Welch |
+| F6.2 | HIGH | CONFIRMED | `a8_stats.py` | 0.044 "matters" rule, fig8 band | no | per-contrast Welch CIs; drop the fixed band for 3-vs-3 |
+| F6.3 | HIGH | CONFIRMED | `a8_stats.py` | tuned < coherent, signals, shuffle, background effects | for the key contrasts, more seeds | report CIs + Holm; label the rest suggestive |
+| F6.4 | HIGH | CONFIRMED | `a8_stats.py` | additive gap ladder (fig3) | bg_simobj seeds 2–3 (≈ 4.4 GPU-h) | report the 2×2 or Shapley averages |
+| F5.2 | HIGH | CONFIRMED | `a10`, `a11` | FID as a judge of object-level changes | no | state FID's insensitivity |
+| F5.3 | HIGH | CONFIRMED | `a10_fid_corr.py` | fig2 "realism scores do not predict" | no | give CIs; radar FID −0.36 [−0.61, −0.06] is a weak *positive* realism–utility link, driven by the DiT sets |
+| F4.1 | HIGH | CONFIRMED | `scripts/damage_study.py:78` + 11 scripts | "test used once" | no | correct the statement; the RD claims themselves are val-only |
+| F3.2 | MEDIUM | CONFIRMED | `scripts/rd_shortcut_memo.py:51-71` | "15% of pedestrians called cyclist", fig5 counts | no | one-to-one, calibration-matched confusion (in `a9_rescore.json`) |
+| F6.5 | MEDIUM | CONFIRMED | `a17`, `a17b` | robustness to val recordings | no | seed × recording mixed model (CPU) |
+| F4.2 | MEDIUM | CONFIRMED | patch and gen sets | comparisons of real-box arms vs simulator-box arms | via E1/E2 | disclose |
+| F5.4 | MEDIUM | CONFIRMED | `rd_realism.py` usage | generator FID | no | FID against a disjoint real split |
+| F1.6 | MEDIUM | CONFIRMED | `src/rd_step5.py:271` | patch sets near the Doppler edge (1.2%) | no | disclose |
+| F9-a | MEDIUM | CONFIRMED | `scripts/rd_truth_train.py:159` | provenance | no | store a data hash per run |
+| F9-b | MEDIUM | CONFIRMED | every synthetic set | seed SD = training noise only | ideally a 2nd draw of key sets | disclose |
+| F7.1 | LOW | CONFIRMED | `rd_gen_real_scenes.py` (steps 100) vs `realism_n*.json` (steps 250) | generator snapshot choice | no | disclose |
+| F8-a/b | LOW | CONFIRMED | `scripts/rd_train.py:56-63`; slant vs ground range | none material | no | disclose |
+| F9-c | LOW | CONFIRMED | captions | eng_obj_cyc 2 seeds in caption | no | rebuild pack |
+
+Verified correct (no finding):
+- the metric (F3.1)
+- FID and KID (F5.1)
+- physics (Part 8)
+- caches, checkpoints and staleness (Part 9, F7.1)
+- background-swap isolation (F1.4)
+- Figure-6 example scene identity (F1.5)
+- the budget audit's 2-scalar leak
+
+## B. Reproduced results
+
+- All 26 val checkpoints: primary and all 234 per-class/radius APs, by independent decode + independent metric
+  (max |Δ| 2e-16, GPU bf16 as the originals).
+- 3-seed means: real 0.473, bg_patch_all 0.362, patch_all 0.326, shuffled 0.264, simobj 0.228,
+  gen_real_scenes 0.222, coherent 0.165, tuned 0.120, blobs 0.099, spec 0.096, eng_objects 0.079, eng_obj_ped 0.064.
+- FID/KID formulas; Spearman ρ for the 44 sets (−0.13 Inception, −0.36 radar), the 16 planned sets, and the DiT family (−0.96).
+- Shortcut seed-1 counts: simobj 474 / 66, patch 300 / 214, coherent 314 / 48.
+- LORO table (`docs/notes/loro.md`), reproduced from the audit's own detections.
+- Budget audit: standardisation shift ≤ 0.024 SD; real-N subsets are nested and train-only.
+- Generator checkpoint choice and conditioning lists.
+- Renderer physics: geometry, R⁴, noise, RCS, Doppler sign.
+
+## C. Not reproduced, contradicted, or not checkable
+
+- **Contradicted:**
+  - "pooled p" values (F6.1)
+  - "test used once" (F4.1)
+  - "identical positions, only the factor differs" (F1.1)
+  - "15% of pedestrians called cyclist" as a property of the set: it is seed-specific (coherent 15.6 / 5.8 / 9.3%) (Part 2)
+  - coherent as the shortcut control (Part 2)
+  - "0.044 = smallest trustworthy difference" for 3-vs-3 contrasts (F6.2)
+- **Not established as claimed:**
+  - tuned < coherent (F6.3, F6.5)
+  - signals > positions (F6.3)
+  - matched > shuffled as an appearance effect (F1.3)
+  - DiT FID predicts usefulness (F7.4)
+  - d helps at N = 50 (not val-blind, 1 seed)
+  - the budget audit's "val-informed snapshot can only help c" (F7.3)
+- **Traced but not re-inferred:** the low-data fine-tunes (`ft_*`), the swaps, eng_* and the recipe arms. Their stored JSONs were read; their checkpoints were not re-run.
+- **Not checkable:**
+  - the manuscript text and Table VI (24 Dec draft not on disk)
+  - the radSeq DiT sampler and parameterisation code (outside this repo)
+  - micro-Doppler kinematics of each class
+  - fig4 class footprints
+
+## D. Reruns needed (no reruns were done in this audit)
+
+| # | Run | Why | Seeds | ≈ GPU-h |
+|---|---|---|---|---|
+| 1 | E1: simobj maps + donor-convention boxes | isolate label geometry (F1.1) | 3 | 6.6 |
+| 2 | E2: patch_all maps + simulator boxes | isolate appearance (F1.1) | 3 | 6.6 |
+| 3 | real_scene_patch seeds 2–3 (already queued) | shortcut seed support (F2.4) | 2 | 4.4 |
+| 4 | real_scene_patch with simulator boxes for the pasted classes | remove the label-geometry cue from the shortcut | 3 | 6.6 |
+| 5 | real_bg_simobj seeds 2–3 | complete the 2×2 (F6.4) | 2 | 4.4 |
+| 6 | ft arms a and c, seeds 2–3, at N = 25 and 100 | low-data curve (F7.3) | 8 runs | 2 |
+| 7 | (optional) E3: shuffled with fixed supervision | position-match claim (F1.3) | 3 | 6.6 |
+| 8 | (optional) uninformative-pretraining control for arm b | budget asymmetry (F7.3) | 3 | 7 |
+| 9 | (optional) 3 DiT draws at fixed N (snapshots/steps) + truth tests | does FID rank at fixed N (F7.4) | 3 × 1 | 3 gen + 6.6 |
+
+Required (1–6): ≈ 31 GPU-h. With options: ≈ 55 GPU-h. All are new runs: no existing job or script needs editing,
+and E1/E2/#4 need only a labels rewrite of cached npz files plus a CPU repaste.
+
+## E. Prioritised low-GPU correction plan
+
+1. **CPU, now:** rewrite the statistics.
+   - Welch CIs with Holm correction; Student t instead of z.
+   - Drop the fixed 0.044 band for between-arm contrasts.
+   - Seed × recording mixed model from `a9_rescore.json`.
+   - Per-radius tables.
+   - The 2×2 instead of the additive ladder.
+2. **CPU, now:** correct the text.
+   - Supervision is inherited in patch sets (F1.1).
+   - Test-use history (F4.1).
+   - Single-seed status of patch, bg_simobj and all fine-tunes.
+   - The DiT FID correlation as N-driven (F7.4).
+   - Generator object fidelity (F7.2).
+   - Sampler step mismatch (F7.1).
+   - Single dataset draws.
+3. **CPU, now:** replace the shortcut confusion numbers with the one-to-one, calibration-matched version, and use simobj as the control (Part 2).
+4. **GPU, ≈ 13 h:** E1 + E2. This decides whether "signals" is appearance or labels, and it is the only rerun that can rescue
+   the headline gap-ladder claim.
+5. **GPU, ≈ 11 h:** patch seeds 2–3 + the box-controlled patch. This decides the shortcut claim.
+6. **GPU, ≈ 6 h:** bg_simobj seeds 2–3 + fine-tune seeds. These complete the 2×2 and the low-data curve.
+7. **Optional:** E3, the uninformative-pretraining control, and the fixed-N FID test.
+
+## F. Claim-by-claim assessment
+
+The abstract and conclusion text are not available (the manuscript is not on disk). The claims below are the brief's quoted
+conclusions and the headline sentences of `results/paper/captions.md`.
+
+| Claim | Assessment | Action |
+|---|---|---|
+| Title / thesis: "Realism is not utility" | Holds for whole-map Inception FID across 44 sets (ρ −0.13 [−0.43, +0.21]) and for FID's blindness to object-level changes (F5.2). Radar-feature FID shows a weak realism–utility association (−0.36 [−0.61, −0.06]), driven by the DiT sets (−0.11 without generators). Object-level realism (real patches) does associate with utility, though confounded (F1.1). | **Weaken** to "whole-map realism scores do not predict detection utility" |
+| fig1: "better-looking maps can train worse" (tuned FID 35 → 0.120 vs coherent FID 189 → 0.165) | The direction holds, but −0.045 [−0.093, +0.004] is not established (seed Welch p 0.058; recording CI spans 0) | **Weaken** or pick an established pair; show CIs |
+| fig2: "realism scores do not predict training value" | See the title row; within the DiT family FID tracks utility only through N (F7.4) | **Weaken**; add CIs; add the common-cause caveat |
+| fig3 gap ladder: positions +0.063, signals +0.098, background +0.036, rest +0.110 | Rest: established. Positions: suggestive (recording CI excludes 0; seed Holm p 0.13). Signals: confounded by labels (F1.1) and not established across seeds. Background: not established. The decomposition is order dependent (F6.4). | **Reframe** as a 2×2; rerun E1/E2 |
+| "Real object signals improve utility" | Plausible for cyclists and cars, confounded with supervision | **Weaken** until E1/E2 |
+| "Real signals must match their positions" | Shuffle changes the box statistics too (F1.3); not established | **Withdraw** or rerun E3 |
+| "0.228 → 0.326 is due to object appearance" | Pedestrian part = localisation; rest = appearance + labels jointly | **Withdraw** as stated |
+| fig5: "partial realism creates a classification shortcut" | Strongly suggested by seed 1 (detection intact, class assignment fails), but 1 seed, cue unidentified, wrong control | **Weaken** to "suggests"; rerun patch seeds + box control |
+| fig6: generators at N = 25…250 draw the requested trajectory | 12–45% of objects missing, car peaks displaced > 4 cells in 16–58% (F7.2) | **Add** fidelity numbers |
+| fig7: generator pretraining does not beat real-only; simulator pretraining helps at low N | Consistent sign at all 4 N, 1 seed each; budget asymmetry for b | **Keep with caveats**; add seeds |
+| fig8: grey band ±0.044 = "matters" | Post hoc; assumes homoscedasticity (F6.2) | **Replace** with per-contrast CIs |
+| fig9: scene recipe at N = 25 | Single-seed recipe arms vs a 3-seed b; not audited in depth | **Label exploratory** |
+| "Val only, test used once" | True for the RD study; false for the project (F4.1). Val also selected the recipe, the fine-tune length and the generator snapshots (shared, disclosed) | **Correct** the statement |
+
+## G. Answers to the seven questions
+
+1. **Is the central finding valid?**
+   - The negative half (whole-map realism scores do not predict detection utility) is valid in a weakened form:
+     - Inception FID shows no association over 44 sets and is blind to object-level interventions.
+     - Radar FID's weak association and the DiT family's strong one are explained by the amount of real data (F5.3, F7.4).
+   - The positive half (what makes synthetic data useful: positions, then signals, then background) is not established.
+     - The signal step changes supervision together with appearance (F1.1).
+     - Most ladder contrasts are within seed noise (F6.3).
+     - The decomposition is order dependent (F6.4).
+2. **Are the comparisons controlled?**
+   - Background swaps: yes.
+   - Object-patch steps: no; the boxes change with the patches (F1.1).
+   - Shuffled control: no; the box statistics change (F1.3).
+   - Shortcut: the published control is coherent, but the controlled one is simobj (Part 2).
+   - Generator and low-data arms: controlled in real-data budget, but not in optimisation budget or in val-blindness (F7.3).
+3. **Are there implementation errors that change results?**
+   - No error changes a stored truth score: the metric, inference, caches, checkpoints and physics are correct, and
+     every stored score reproduces exactly.
+   - Errors that change reported statistics or interpretation:
+     - the z-based pooled p (F6.1)
+     - the any-class, circular, fixed-threshold confusion count (F3.2)
+     - the undocumented label overwrite (a design choice, F1.1)
+4. **Which conclusions survive?**
+   - Real data remains far ahead: bg_patch_all → real +0.110, established across seeds and recordings.
+   - The engineered pedestrian change harms (−0.101).
+   - Inception FID does not rank the 44 sets and is blind to object-level edits.
+   - DiT pretraining did not beat real-only fine-tuning in this setup (consistent sign, 1 seed).
+   - Every stored number is computed correctly.
+5. **Which must be withdrawn or weakened?**
+   - **Withdraw:**
+     - "identical positions, only the factor differs"
+     - "0.228 → 0.326 due to appearance"
+     - "real signals must match their positions"
+     - "signals matter more than positions"
+     - the DiT FID–utility correlation as evidence for FID
+     - the pooled p-values
+     - the 0.044 rule for 3-vs-3 contrasts
+     - "test used once"
+   - **Weaken:**
+     - the shortcut (to "suggests")
+     - tuned-worse-than-coherent
+     - "realism does not predict utility" (to whole-map scores, with CIs)
+     - the additive ladder (to a 2×2)
+     - the low-data curve (single seed)
+6. **Can the existing results be trusted?**
+   - The numbers: yes. They reproduce exactly, and there are no stale caches and no wrong checkpoints.
+   - The interpretations: only where listed under 4.
+   - Every single-seed result (step 6 patch, bg_simobj, swaps, fine-tunes, n-curves) is exploratory.
+7. **What is the minimum additional work before submission?**
+   - CPU: the statistics and text corrections (plan items 1–3).
+   - GPU, ≈ 31 h:
+     - E1 + E2 (3 seeds each)
+     - real_scene_patch seeds 2–3 and a box-controlled patch
+     - bg_simobj seeds 2–3
+     - seeds 2–3 of fine-tune arms a and c at two N
+   - Without E1/E2, the paper should not attribute the patch gain to appearance.
+
+## H. Verification scripts
+
+Run from the repo root with `/truenas/home/arigra/.venv/bin/python audit/scripts/<name>.py`; outputs in `audit/out/`.
+
+| Script | Purpose |
+|---|---|
+| `a10_fid_corr.py` | AUDIT A10: FID/KID vs truth correlations, recomputed from results/rd_realism/<set>.json and the per-seed truth in |
+| `a11_fid_formula.py` | AUDIT A11: FID/KID formula check. Independent FID via eigendecomposition (sqrt of S1^1/2 S2 S1^1/2) vs the repo's |
+| `a12_leakage.py` | AUDIT A12: (1) exact duplicate frames between real train and val caches (hash of every frame); |
+| `a13_physics.py` | AUDIT A13: analytic checks of the coherent renderer (src/coherent_sim.py, CPU) and conventions. |
+| `a14_generator.py` | AUDIT A14: do DiT samples contain the requested objects? Signal-only (no detector). Each gen_real_scenes / gen_nN |
+| `a14b_copy_baseline.py` | AUDIT A14b: baselines for A14's copy check (whole-map Pearson r of a generated frame vs its source real frame). |
+| `a15_common_cause.py` | AUDIT A15 (Ari's common-cause hypothesis for the DiT-family FID-utility correlation). |
+| `a15b_distance_to_real.py` | AUDIT A15b (POST HOC, exploratory; chosen after seeing A15): object-signal DISTANCE to real (class-mean \|peak-above-floor |
+| `a16_staleness.py` | AUDIT A16: stale-cache / provenance checks. For every val JSON with synthetic_set_md5 (= the cache's code_md5 at |
+| `a17_recording_bootstrap.py` | AUDIT A17: recording-level uncertainty on real val (6 recordings) from the audit's own detections. |
+| `a17b_bootstrap_real.py` | AUDIT A17b (a17 for the one pair it skipped: the gate runs are named unet_lr0.001_e200_s*, no set prefix). A17: recording-level uncertainty on real va |
+| `a18_shortcut_tables.py` | AUDIT A18: Part 2 tables from audit/out/a9_rescore.json (GPU-bf16 detections, independent metric). |
+| `a1_box_compare.py` | AUDIT A1: compare cached TRAINING labels across the real-scene sets, object by object. |
+| `a2_peak_vs_box.py` | AUDIT A2: where is the signal peak relative to the supervised box, per set and class, vs REAL train/val labels? |
+| `a3_per_radius.py` | AUDIT A3: per-radius, per-class centre AP of the stored val JSONs (no recomputation; reads stored numbers). |
+| `a4_infer.py` | AUDIT A4: inference (val only) of stored final checkpoints; INDEPENDENT decode. CPU fp32 by default; `AUDIT_DEVICE=cuda` → GPU bf16 as the originals (used for Part 3). |
+| `a5_metric_unit.py` | AUDIT A5: analytic unit tests for the independent metric AND the original src/rd_metric.evaluate (black box). |
+| `a6_example_00005.py` | AUDIT A6: sequence 00005 frame 04 in every real-scene set (train and val): objects, box centres, peaks; figure. |
+| `a7_targets.py` | AUDIT A7: CenterNet training targets implied by the cached boxes (independent re-derivation of the |
+| `a8_stats.py` | AUDIT A8: independent statistics from the stored per-seed val primaries (results/*/val/*.json). |
+| `a9_rescore.py` | AUDIT A9: rescore audit detections (a4_infer.py, top-200; Part 3 used the GPU-bf16 set in out/dets_gpu) with the INDEPENDENT metric. |
+| `audit_metric.py` | AUDIT: independent class-aware centre AP (no project imports). |
