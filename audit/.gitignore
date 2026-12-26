@@ -1,2 +1,3 @@
 out/dets/
 *.log
+out/dets_gpu/

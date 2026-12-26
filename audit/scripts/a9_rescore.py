@@ -68,8 +68,7 @@ def offsets(dets, rad=4):
                     "median_abs": float(np.median(np.hypot(*np.array(v).T))) if v else None} for c, v in out.items()}
 
 
-res = {}
-for f in sorted(glob.glob(str(A / "out/dets/*.npz"))):
+def process(f):
     name = Path(f).stem; dz = np.load(f); D = list(dz["dets"])
     stored = json.load(open(RES / name.split("__")[0] / "val" / (name.split("__")[1] + ".json")))
     D50 = topk(D, 50)
@@ -97,6 +96,13 @@ for f in sorted(glob.glob(str(A / "out/dets/*.npz"))):
     r["gt_heat_r4_by_class"] = {CL[c]: {CL[k]: float(np.median(gm[gcls == c, k, 2])) for k in range(3)} for c in range(3)}
     # score distribution of top detections matched to pedestrians
     r["per_recording_primary"] = {s: primary([D50[i] for i in np.where(rec == s)[0]], [gts[i] for i in np.where(rec == s)[0]])[0] for s in sorted(set(rec))}
-    res[name] = r
     print(f"{name:55s} stored {stored['primary']:.4f} audit {p:.4f} |d|={abs(p-stored['primary']):.4f} agn@4 {r['agnostic_ap']['@4']:.3f} top200 {r['primary_top200']:.4f} circ {r['primary_circular_doppler']:.4f} any {r['primary_nearest_any']:.4f}")
-(A / "out/a9_rescore.json").write_text(json.dumps(res, indent=1))
+    return name, r
+
+
+if __name__ == "__main__":
+    from multiprocessing import Pool
+    files = sorted(glob.glob(str(A / "out/dets_gpu/*.npz")))
+    with Pool(4) as pool:
+        res = dict(pool.map(process, files))
+    (A / "out/a9_rescore.json").write_text(json.dumps(res, indent=1))

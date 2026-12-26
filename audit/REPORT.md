@@ -409,3 +409,55 @@ Script `audit/scripts/a16_staleness.py` → `audit/out/a16_staleness.json`; othe
 | "Identical positions, only the factor differs" | False for supervision (F1.1). | CONFIRMED documentation error |
 | Pre-registration timing | 0.042 band registered 2026-12-05 (12112c1) after the coherent seeds it uses, before the experiments it judges. 0.044 rule post hoc (9cb4690, 2026-12-24). FID "planned 16" fixed 2026-12-04 (cf5d0ed) before those runs; the 23/44-set expansions are post hoc and labelled exploratory in `docs/notes/fid_analysis.md`. Batch-2 prereg (ad5c482) committed before any batch-2 run. | CONFIRMED; labelling adequate except the shortcut claim (Part 2) |
 | Conclusions inherited across protocols | The Oct–Nov phase (test-split AP, class-agnostic AP within 2 bins, other detectors) is cited as supporting evidence for an RD-study claim measured differently (class-mean centre AP on val). | MEDIUM: describe it as a different protocol |
+
+---
+
+## Part 3. Independent detection-metric verification
+
+Scripts: `audit_metric.py` (independent centre AP, no project imports), `a5_metric_unit.py` (analytic cases),
+`a4_infer.py` (inference with an independent decoder; imports only the network class), `a9_rescore.py`.
+Detections: GPU bf16 autocast, as the originals (`scripts/rd_train.py:66-75`), in `audit/out/dets_gpu/`
+(git-ignored). An earlier CPU-fp32 pass matched the stored values to ≤ 0.0005. In `a9_rescore.json` the key
+`audit_primary_cpu_fp32` holds the GPU values; only the name is stale.
+
+### F3.1 CONFIRMED: the primary metric is correct, and the stored scores reproduce exactly
+
+- **Analytic cases** (`a5_metric_unit.py`, 24 checks; both implementations give the expected AP in all of them):
+  - perfect detection → 1
+  - 1.5-cell shift → 0 at r = 1, 1 at r = 2 and 4
+  - class swap → 0
+  - duplicate detection → 1 (second detection is an FP after recall 1)
+  - FP ranked first → 0.5
+  - two GTs one found plus an empty frame → 0.5
+  - Doppler wrap without a period → miss
+  - two close GTs → 1 with nearest-unmatched matching (0.5 under COCO-style nearest-any)
+- **Missing class:** gets NaN and is dropped from the class mean (`rd_metric.py:101`). This matches the
+  description; every val class is present, so it has no effect here.
+- **Protocol:** per-class, per-frame greedy matching in descending score order to the nearest still-unmatched
+  same-class GT within ρ (Euclidean, no Doppler wrap); global all-point VOC AP; class mean; mean over ρ ∈ {1, 2, 4}.
+  Top-K = 50 per frame over all classes; no score threshold (`rd_detector.decode`: 3×3 peak, sigmoid > 0).
+- **All 26 val checkpoints** (real 3, coherent 3, tuned 3, simobj 3, patch 1, patch_all 3, bg_simobj 1,
+  bg_patch_all 3, shuffled 3, gen_real_scenes 3): independent decode + independent metric reproduce every stored
+  `primary` and all 234 per-class/radius APs; max |Δ| = 2e-16.
+- **Seed averaging:** condition means are means of per-seed primaries (Part 6), verified.
+- **Sensitivity:**
+
+| Variant | max |Δ primary| over 26 checkpoints |
+|---|---|
+| circular Doppler distance | **0.0000** |
+| nearest-any (COCO-like) matching | 0.0010 |
+| top-200 instead of top-50 | 0.0011 |
+
+### F3.2 CONFIRMED: the confusion analysis uses a different protocol from the AP, but this does not explain the pedestrian discrepancy
+
+`scripts/rd_shortcut_memo.py:51-71` ("found / called") uses (i) **circular** Doppler distance, (ii) **any-class**
+detections, (iii) **no one-to-one matching** (one detection can "find" several objects), and (iv) a fixed score
+threshold (0.1). The AP uses Euclidean, same-class, one-to-one matching with no threshold.
+
+- (i) is immaterial: circular vs Euclidean changes no primary at all.
+- (iii) inflates "found" by 1–3% (repo vs one-to-one counts in Part 2).
+- (iv) matters: models trained on different data have **differently calibrated scores**, so a fixed 0.1 threshold
+  compares them at different operating points (Part 2, F2.2).
+
+The apparent "pedestrians are found but AP is low" discrepancy comes from class assignment, not from matching
+protocol: class-agnostic AP@4 of real_scene_patch is 0.580, the highest of the simulator-based sets on seed 1.

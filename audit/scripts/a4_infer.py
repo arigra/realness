@@ -13,13 +13,16 @@ REPO = Path("/truenas/home/arigra/permuter/ariGranevich/realness")
 sys.path.insert(0, str(REPO))
 from src.rd_detector import CenterNetRD   # architecture only
 
-OUT = REPO / "audit/out/dets"; OUT.mkdir(parents=True, exist_ok=True)
+import os as _os
+OUT = REPO / ("audit/out/dets_gpu" if _os.environ.get("AUDIT_DEVICE") == "cuda" else "audit/out/dets"); OUT.mkdir(parents=True, exist_ok=True)
 RES = REPO / "results"
 z = np.load(REPO / "data/rd_gate/cache/carrada_val.npz")
 rd, sidx, nobj = z["rd"], z["sample_idx"], z["n_obj"]
 b = np.concatenate([[0], np.cumsum(nobj)]); objs = z["objs"]
 gts = [objs[b[i]:b[i + 1]] for i in range(len(nobj))]
-dev = torch.device("cpu"); torch.set_num_threads(6)
+import os
+DEV = os.environ.get("AUDIT_DEVICE", "cpu")
+dev = torch.device(DEV); torch.set_num_threads(4)
 X = torch.from_numpy(rd).to(dev)
 T = torch.from_numpy(sidx).to(dev)
 OFFS = torch.arange(-4, 1, device=dev)
@@ -42,7 +45,11 @@ for pat in pats:
         with torch.no_grad():
             for s in range(0, len(sidx), 64):
                 x = X[T[s:s + 64].view(-1, 1) + OFFS]
-                h, sz, of = m(x)          # CPU fp32 (originals: GPU bf16 autocast)
+                if DEV == "cuda":
+                    with torch.autocast("cuda", dtype=torch.bfloat16):      # as the originals (rd_train.predict)
+                        h, sz, of = m(x)
+                else:
+                    h, sz, of = m(x)          # CPU fp32
                 p = torch.sigmoid(h.float()); sz = sz.float(); of = of.float()
                 pk = p * (p == F.max_pool2d(p, 3, 1, 1))
                 B, C, Ro, Do = p.shape
