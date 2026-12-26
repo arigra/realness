@@ -78,3 +78,9 @@ RADIal cells); all DDMA copies labelled (or folded into one detection before sco
 our range-only centre AP ≥ 0.90 × FFT-RadNet's range-only AP on val. Then truth test for coherent (a RADIal coherent set
 from specs) and real, and curve arms a and b at N = 25, 100 (250 if time), 3 seeds. RD grid ~8× CARRADA's, so a truth
 run is ~8–16 GPU-h; ~80 GPU-h total after ~1–2 days of code.
+
+## Amendment 2026-12-26: part e dropped
+
+Part (e), the RADIal RD replication, is **dropped** (Ari, 2026-12-26). No RADIal or RADDet replication now: the paper's
+claims are restricted to CARRADA, with the Oct–Nov three-dataset phase (protocols F and O, EXPERIMENT_INDEX.md
+sections B–C) cited as supporting evidence only. Parts a–d and the recipe stage are unchanged.
