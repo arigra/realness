@@ -364,3 +364,26 @@ Not leakage, but a confound in the independence of comparisons. gen_real_scenes 
 boxes** (`scripts/rd_gen_real_scenes.py` docstring; `rd_gencurve_prereg.md:9`). The patch sets use donor real
 boxes (F1.1). coherent, tuned, spec and the swaps use simulator spread boxes. Any comparison across these groups
 ("DiT vs coherent", "patches vs simulator objects") mixes data appearance with label convention.
+
+---
+
+## Part 8. Radar physics and simulator correctness (coherent renderer)
+
+Script `audit/scripts/a13_physics.py` → `audit/out/a13_physics.json`. CPU, the renderer imported as a black box.
+
+| Check | Result | Status |
+|---|---|---|
+| Single point scatterer, 5 positions (5–40 m, −3 to +5 m/s) | Peak cell = round(R/Δr), round(32 + v/Δv) in all 5, e.g. 10 m / +2 m/s: expected (51.2, 36.8), peak (51, 37) | CONFIRMED correct |
+| Two-way R⁴ power law | Peak drop 9.77 m → 19.53 m = 12.05 dB (40 log10 2 = 12.04); receiver gain flat (1.0) at both ranges | CONFIRMED correct |
+| Amplitude vs power | `amp = db_to_amplitude(snr_db)` (10^(dB/20)), power summed over 8 virtual channels, output 10·log10 | CONFIRMED (code `coherent_sim.py:1110-1118, 1304`) |
+| Phase | `−4πR/λ` (two-way) | CONFIRMED |
+| Noise only | Mean 8.76 dB, SD 1.59 dB vs χ²(16 dof) prediction 1.54 dB (8 channels × complex Gaussian) | CONFIRMED |
+| RCS split across scatterers | Pedestrian and cyclist: Σ linear scatterer RCS = object RCS exactly (`_normalize_rcs`). Car: 0 to −4.9 dB below the total, because shadowed scatterers are dropped. Adding scatterers never increases total RCS. step5 car_fixed scales the cloud back by 1/(1+0.25+1.0) (−3.52 dB). | CONFIRMED, no inflation |
+| Doppler sign | Real CARRADA tracks with clear range trend: 56/56 approaching tracks (range decreasing) sit at Doppler bin > 32; the simulator uses approaching → bin > 32 (`approaching_bin_sign=+1`); real static stripe at bin 32 | CONFIRMED consistent |
+| Doppler flip augmentation | `d → 63 − d` for maps and boxes alike (`scripts/rd_train.py:56-63`), so labels stay consistent with the image. Zero Doppler (bin 32) maps to bin 31, so half of all training samples carry the static stripe one bin off. Applies to every arm equally. | CONFIRMED, LOW |
+| Swap isolation (maps) | real_scene_simobj vs real_scene_patch_all, cells ≥ 16 range / 11 Doppler cells from every box, 21 samples: affine fit R² ≥ 0.999. Labels of non-pasted objects identical (Part 1). Background swaps leave labels 100% identical. | CONFIRMED: only the intended region changes |
+| Label vs physics range | Labels use ground-plane range, physics uses slant range (radar height 1 m): 0.5 bin at 5 m, negligible beyond 10 m | noted, LOW |
+
+Not re-verified here (beyond scope or time): micro-Doppler kinematics of each class against measurements;
+clutter generation details; the tuned simulator's (src/tuned.py, carrada_sim.py) own renderer; RADDet/RADIal specs
+(not used in the CARRADA claims). No physics error was found that changes a conclusion.

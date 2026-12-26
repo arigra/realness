@@ -1,0 +1,115 @@
+{
+ "single_scatterer": [
+  {
+   "R": 5.0,
+   "v_app": 0.0,
+   "expected_r": 25.6,
+   "expected_d": 32.0,
+   "peak": [
+    26,
+    32
+   ],
+   "peak_db": 70.92096710205078
+  },
+  {
+   "R": 10.0,
+   "v_app": 2.0,
+   "expected_r": 51.2,
+   "expected_d": 36.76553216,
+   "peak": [
+    51,
+    37
+   ],
+   "peak_db": 59.339210510253906
+  },
+  {
+   "R": 20.0,
+   "v_app": -3.0,
+   "expected_r": 102.4,
+   "expected_d": 24.85170176,
+   "peak": [
+    102,
+    25
+   ],
+   "peak_db": 46.695858001708984
+  },
+  {
+   "R": 30.0,
+   "v_app": 5.0,
+   "expected_r": 153.6,
+   "expected_d": 43.9138304,
+   "peak": [
+    154,
+    44
+   ],
+   "peak_db": 39.64398956298828
+  },
+  {
+   "R": 40.0,
+   "v_app": -1.3,
+   "expected_r": 204.8,
+   "expected_d": 28.902404096,
+   "peak": [
+    205,
+    29
+   ],
+   "peak_db": 35.534915924072266
+  }
+ ],
+ "r4_law": {
+  "ranges": [
+   9.765625,
+   19.53125
+  ],
+  "peak_db": [
+   69.40338134765625,
+   57.35251998901367
+  ],
+  "drop_db": 12.050861358642578,
+  "expected_drop_db_R4": 12.041199826559248,
+  "note": "difference from 12.04 dB = receiver/range gain profile (_receiver_gain, _range_gain) at those ranges"
+ },
+ "receiver_gain_at": {
+  "9.765625": 1.0,
+  "19.53125": 1.0
+ },
+ "noise_only": {
+  "mean_db": 8.76005744934082,
+  "sd_db": 1.5874519348144531,
+  "row_mean_range_db": [
+   8.067300796508789,
+   9.439210891723633
+  ],
+  "expected_sd_db_chi2_16dof": 1.5354628659284384
+ },
+ "rcs_conservation": {
+  "car": {
+   "n": 22,
+   "min_db_diff": -4.8948,
+   "max_db_diff": -0.0081
+  },
+  "pedestrian": {
+   "n": 8,
+   "min_db_diff": -0.0,
+   "max_db_diff": -0.0
+  },
+  "cyclist": {
+   "n": 2,
+   "min_db_diff": 0.0,
+   "max_db_diff": 0.0
+  }
+ },
+ "real_doppler_sign": {
+  "tracks": 56,
+  "approaching_has_bin_gt_32": 56.0,
+  "share": 1.0,
+  "sim_convention": "approaching_bin_sign=+1, zero bin 32 => approaching > 32"
+ },
+ "real_brightest_doppler_column": 32,
+ "train_doppler_flip": {
+  "rule": "d -> 63 - d (scripts/rd_train.py:56-63)",
+  "zero_bin_32_maps_to": 31,
+  "labels_mirrored_with_same_rule": true
+ },
+ "swap_isolation_affine_R2_min": 0.9989702324282703
+}
