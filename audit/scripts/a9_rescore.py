@@ -86,6 +86,10 @@ for f in sorted(glob.glob(str(A / "out/dets/*.npz"))):
             r[f"conf_1to1_thr{thr}_r{rad}"] = confusion_1to1(D50, thr, rad).tolist()
             r[f"conf_repo_thr{thr}_r{rad}"] = confusion_repo(D50, thr, rad).tolist()
     r["offsets_r4"] = offsets(D50)
+    allsc = np.sort(np.concatenate([d[:, 1] for d in D50]))[::-1]
+    for K in (1000, 2000, 4000):                      # calibration-matched: same number of detections per model
+        thrK = float(allsc[min(K, len(allsc) - 1)])
+        r[f"conf_1to1_topK{K}_r4"] = confusion_1to1(D50, thrK, 4).tolist(); r[f"thr_topK{K}"] = thrK
     # recall per class at r=4 regardless of threshold (one-to-one same-class) -> from class_ap n_tp
     r["recall_sameclass_r4"] = {CL[c]: class_ap(D50, gts, c, 4)[2] / max(1, sum((g[:, 0] == c).sum() for g in gts)) for c in range(3)}
     r["recall_agnostic_r4"] = class_ap(D50, gts, None, 4, agnostic=True)[2] / sum(len(g) for g in gts)

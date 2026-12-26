@@ -387,3 +387,25 @@ Script `audit/scripts/a13_physics.py` → `audit/out/a13_physics.json`. CPU, the
 Not re-verified here (beyond scope or time): micro-Doppler kinematics of each class against measurements;
 clutter generation details; the tuned simulator's (src/tuned.py, carrada_sim.py) own renderer; RADDet/RADIal specs
 (not used in the CARRADA claims). No physics error was found that changes a conclusion.
+
+---
+
+## Part 9. Reproducibility and agent-typical errors
+
+Script `audit/scripts/a16_staleness.py` → `audit/out/a16_staleness.json`; others as cited.
+
+| Check | Result | Status |
+|---|---|---|
+| Stale caches | All 95 synthetic-source val JSONs map to a current cache whose `code_md5` equals the run's `synthetic_set_md5`. The matched cache's `train.npz` is older than the run's checkpoint in every case. Builder code md5 now equals every step-5/6/7/8 and gap-ladder cache's `code_md5`. | CONFIRMED, none stale |
+| Provenance strength | `synthetic_set_md5` is the builder **code** md5 (`scripts/rd_truth_train.py:159`), shared by every set from that builder (e.g. simobj and patch_all share 45b4f5e8…). It does not fingerprint the data. | MEDIUM: store a data hash (e.g. md5 of `objs` + `keys` + a strided `rd` sample) per run |
+| Stored scores vs recomputation | Recomputed primary = stored primary to 1e-9 for every 3-seed condition (`a3_per_radius.py`). Independent inference + metric reproduces stored primaries to ≤ 0.0005 (CPU fp32 vs GPU bf16; Part 3). | CONFIRMED |
+| Seeds | `torch.manual_seed(seed)` and per-epoch data order `seed*100003+epoch` (`scripts/rd_train.py:137-138,169`); seed-1 vs seed-2 weights differ at the first checkpoint. **But each synthetic set is one simulator draw shared by all seeds**, so seed SD measures training noise only, not dataset-draw variance, and understates the uncertainty of "set A vs set B". | CONFIRMED (MEDIUM limitation) |
+| Hard-coded results | No numeric results hard-coded in `scripts/journal_pack.py`; captions are generated from result files. | CONFIRMED clean |
+| Silent exceptions | Only the W&B init (`rd_train.py:98,105`), which cannot affect results. | CONFIRMED clean |
+| Captions vs current data | Consistent with the data when built. eng_obj_cyc caption uses 2 seeds (0.157); a 3rd seed now exists (0.154, `results/rd_swap/val/eng_obj_cyc_…_s3.json`, uncommitted). | LOW: rebuild pack |
+| Incomplete experiments reported | real_scene_patch (the shortcut set) and real_bg_simobj are single-seed; seeds 2-3 of real_scene_patch are queued (batch 2 B). Partial/failed requeues are kept out of `val/` (`rd_step8/runs/*requeued_partial`, `rd_swap/runs/*failed_requeue` have no val JSON). | CONFIRMED: single-seed status must be stated wherever these sets are used |
+| Pooled p-value formula | z instead of t (F6.1). | CONFIRMED error (agent-introduced) |
+| Test-use statement | "used once" is false at project level (F4.1). | CONFIRMED error in documentation |
+| "Identical positions, only the factor differs" | False for supervision (F1.1). | CONFIRMED documentation error |
+| Pre-registration timing | 0.042 band registered 2026-12-05 (12112c1) after the coherent seeds it uses, before the experiments it judges. 0.044 rule post hoc (9cb4690, 2026-12-24). FID "planned 16" fixed 2026-12-04 (cf5d0ed) before those runs; the 23/44-set expansions are post hoc and labelled exploratory in `docs/notes/fid_analysis.md`. Batch-2 prereg (ad5c482) committed before any batch-2 run. | CONFIRMED; labelling adequate except the shortcut claim (Part 2) |
+| Conclusions inherited across protocols | The Oct–Nov phase (test-split AP, class-agnostic AP within 2 bins, other detectors) is cited as supporting evidence for an RD-study claim measured differently (class-mean centre AP on val). | MEDIUM: describe it as a different protocol |
