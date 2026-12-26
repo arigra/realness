@@ -1,0 +1,46 @@
+{
+ "set": "recipe_R1",
+ "n": 8016,
+ "reference": "real CARRADA train",
+ "image_scale": [
+  0.13898131124675273,
+  0.8061223309040069
+ ],
+ "fid_inception": 188.00290205858244,
+ "fid_radar": 0.5371946947855581,
+ "kid_inception": [
+  0.2938792377905916,
+  0.0020745802373330936
+ ],
+ "kid_radar": [
+  0.004951908139975525,
+  0.000124156383978888
+ ],
+ "domain_classifier": {
+  "auc": 1.0,
+  "balanced_accuracy": 1.0,
+  "held_out_real": 1368,
+  "held_out_synthetic": 2672,
+  "final_train_loss": 3.6553170502884313e-05
+ },
+ "earlier_realism": {
+  "measures": {
+   "spread1": 1.02821855580304,
+   "spread2": 1.6756151362004768,
+   "spread4": 2.981054969084869,
+   "spread8": 1.4565637106428857,
+   "corr_range": 5.214062144631276,
+   "corr_doppler": 9.221594249319917,
+   "over_floor": 0.4213766363459367,
+   "over_clutter": 0.35559305835638616,
+   "displacement": 0.13929392678917688,
+   "prominence": 0.4615552797246503
+  },
+  "groups": {
+   "texture": 3.596184794280411,
+   "contrast": 0.3884848473511614,
+   "label": 0.3004246032569136
+  },
+  "score_sum": 4.2850942448884854
+ }
+}
