@@ -22,8 +22,10 @@ rd_truth,tuned,3,,0.11856473288570686,0.18675633544483636,0.11336713955819977,0.
 rd_swap,eng_noise,1,,0.16690023115034133,0.3172872089693461,0.14515877298611066,0.03825471149556716,rd_engine_prereg.md,a1b4c1f,2026-12-24,results/rd_swap/val/eng_noise_unet_lr0.001_e200_s1.json
 rd_swap,eng_noise,2,,0.15047088726321498,0.2671501581438957,0.09307335468450718,0.09118914896124201,rd_engine_prereg.md,a1b4c1f,2026-12-24,results/rd_swap/val/eng_noise_unet_lr0.001_e200_s2.json
 rd_swap,eng_obj_car,1,,0.14426721176525056,0.295012953542562,0.0824427704723046,0.0553459112808851,rd_engine_prereg.md,a1b4c1f,2026-12-24,results/rd_swap/val/eng_obj_car_unet_lr0.001_e200_s1.json
+rd_swap,eng_obj_car,3,,0.12981576454606633,0.25909263636755137,0.09350927982455602,0.03684537744609158,rd_engine_prereg.md;journal_batch_prereg.md,uncommitted,,results/rd_swap/val/eng_obj_car_unet_lr0.001_e200_s3.json
 rd_swap,eng_obj_cyc,1,,0.1574947187708564,0.36580351007254674,0.0589492967027552,0.04773134953726734,rd_engine_prereg.md,a1b4c1f,2026-12-24,results/rd_swap/val/eng_obj_cyc_unet_lr0.001_e200_s1.json
 rd_swap,eng_obj_cyc,2,,0.15653708120932816,0.35583303195968513,0.0645947724816527,0.04918343918664664,rd_engine_prereg.md;journal_batch_prereg.md,e5ab8f8,2026-12-26,results/rd_swap/val/eng_obj_cyc_unet_lr0.001_e200_s2.json
+rd_swap,eng_obj_cyc,3,,0.14887798957943685,0.35602440361430715,0.036394930076106065,0.05421463504789737,rd_engine_prereg.md;journal_batch_prereg.md,uncommitted,,results/rd_swap/val/eng_obj_cyc_unet_lr0.001_e200_s3.json
 rd_swap,eng_obj_ped,1,,0.07267772208964886,0.10028231600538788,0.07773272087371791,0.040018129389840784,rd_engine_prereg.md,a1b4c1f,2026-12-24,results/rd_swap/val/eng_obj_ped_unet_lr0.001_e200_s1.json
 rd_swap,eng_obj_ped,2,,0.06878185885732896,0.08372890665992533,0.05251186901989574,0.07010480089216581,rd_engine_prereg.md;journal_batch_prereg.md,e5ab8f8,2026-12-26,results/rd_swap/val/eng_obj_ped_unet_lr0.001_e200_s2.json
 rd_swap,eng_obj_ped,3,,0.049458350949017245,0.0734852606075156,0.039232125316938565,0.03565766692259757,rd_engine_prereg.md;journal_batch_prereg.md,e5ab8f8,2026-12-26,results/rd_swap/val/eng_obj_ped_unet_lr0.001_e200_s3.json
@@ -57,6 +59,7 @@ rd_step7,real_scene_simobj,1,,0.2454902519019492,0.44659926034329,0.193294143408
 rd_step7,real_scene_simobj,2,,0.2131969104407165,0.36815529168669664,0.1813466130368205,0.09008882659863239,rd_step7_prereg.md,a1b4c1f,2026-12-24,results/rd_step7/val/real_scene_simobj_unet_lr0.001_e200_s2.json
 rd_step7,real_scene_simobj,3,,0.22413125337419973,0.4661920070594607,0.12638045237490603,0.07982130068823251,rd_step7_prereg.md,a1b4c1f,2026-12-24,results/rd_step7/val/real_scene_simobj_unet_lr0.001_e200_s3.json
 rd_step8,real_bg_simobj,1,,0.17217144442620191,0.2680804439900912,0.14111355093727196,0.10732033835124248,rd_step8_prereg.md,a1b4c1f,2026-12-24,results/rd_step8/val/real_bg_simobj_unet_lr0.001_e200_s1.json
+rd_step8,real_bg_simobj,3,,0.18361040785682406,0.27554251797671814,0.16130087900065657,0.11398782659309752,rd_step8_prereg.md;journal_batch_prereg.md,uncommitted,,results/rd_step8/val/real_bg_simobj_unet_lr0.001_e200_s3.json
 rd_gen,gen_n100,1,100,0.1933999214004928,0.3175261418437957,0.12093705346840959,0.14173656888927322,rd_gencurve_prereg.md,a1b4c1f,2026-12-24,results/rd_gen/val/gen_n100_unet_lr0.001_e200_s1.json
 rd_gen,gen_n250,1,250,0.2348083940869676,0.3588363753509977,0.12844758036959678,0.21714122654030832,rd_gencurve_prereg.md,a1b4c1f,2026-12-24,results/rd_gen/val/gen_n250_unet_lr0.001_e200_s1.json
 rd_gen,gen_n25,1,25,0.02784828490212411,0.06803282416060456,0.0015451762255691188,0.013966854320198634,rd_gencurve_prereg.md,a1b4c1f,2026-12-24,results/rd_gen/val/gen_n25_unet_lr0.001_e200_s1.json

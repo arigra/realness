@@ -529,12 +529,12 @@ def fig8(runs):
         ax.plot([i - .3, i + .3], [m, m], color="#000000", lw=2)
         ax.scatter(np.full(len(v), i), list(v.values()), s=18, c="#0072B2", ec="white", lw=1, zorder=3)
         nums[s] = {"mean": m, "seeds": v}
-    ax.axhspan(runs.mean("coherent") - 0.044, runs.mean("coherent") + 0.044, color="#eeeeee", zorder=0)
     ax.set_xticks(range(len(xs)), xs, rotation=45, ha="right")
     ax.set_ylabel("truth score (real val primary)")
     save(fig, "fig8_truth_by_source",
-         "Truth score per synthetic training source (bar = seed mean, dots = seeds; grey band = coherent mean ± 0.044, "
-         "the 'matters' threshold).\nSeeds 2-3 of most sources are queued (journal batch part a).", nums)
+         "Truth score per synthetic training source (bar = seed mean, dots = seeds). No fixed 'matters' threshold: "
+         "contrasts are judged by Welch 95% CIs with Holm correction\n(docs/notes/uncertainty.md); seed spread is "
+         "detector-training noise only (one dataset draw per set).", nums)
 
 
 def fig9(runs):
@@ -551,17 +551,14 @@ def fig9(runs):
                    label=lab if i == 0 else None)
             ax.scatter(np.full(len(v), i + off), list(v.values()), s=10, c="white", ec="#333333", lw=0.7, zorder=3)
         nums[arm] = {"synthetic_only": pre, "ft_real25": ft}
-    b = runs.mean("ft_b_n25")
-    ax.axhline(b + 0.044, color="#000000", lw=0.8, ls="--")
-    ax.text(len(arms) - 0.5, b + 0.046, "pass line: b + 0.044", ha="right", fontsize=7)
     ax.set_xticks(range(len(arms)), ["b (coherent)", "R1 fit", "R2 wide", "R3 close-slow", "R4 weak cls"])
     ax.set_ylabel("truth score (real val)")
     ax.legend(frameon=False, fontsize=7, loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2)
     ax.set_ylim(0, 0.29)
     save(fig, "fig9_recipe",
          "Scene recipe at N = 25: coherent (b) vs four scene recipes, synthetic only and after the real-25 fine-tune "
-         "(bar = seed mean, dots = seeds).\nPass rule (rd_recipe_prereg.md): 3-seed fine-tune mean ≥ b's + 0.044; "
-         "R1/R2 seeds 2-3 are queued (journal batch part c).", nums)
+         "(bar = seed mean, dots = seeds).\nRecipe stage 2 was dropped (2026-12-26): R1-R4 have one seed each and are "
+         "exploratory; no pass line.", nums)
 
 
 def captions():

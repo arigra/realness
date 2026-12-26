@@ -1,5 +1,7 @@
 # Scene-recipe test at N=25 — pre-registration (2026-12-23, before any number)
 
+> **Amendment 2026-12-26 (after the audit, `audit/REPORT.md` F6.1–F6.3):** the fixed 0.044 rule is **withdrawn** as a decision rule. Contrasts are judged by Welch 95% CIs with Holm correction within pre-registered families (every member counted; untestable members p = 1; `audit/scripts/a8b_stats_holm16.py`), with recording-cluster uncertainty reported separately. The pre-registered 0.042 band is quoted only as what was registered. Seed SD is detector-training noise only (one dataset draw per set). The rule text below is kept unchanged as the record of what was registered.
+
 **Question.** Does the coherent simulator's *scene recipe* (what objects, where, how fast) matter for a real-25
 detector, with the renderer unchanged? Go/no-go for learning the scene distribution (Idea 1, paused).
 

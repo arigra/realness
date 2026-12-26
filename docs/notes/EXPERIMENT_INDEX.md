@@ -15,10 +15,10 @@ Numbers are copied from the notes and result files named in each row; a note's o
 | **T** | RD truth test (from 2026-11-30) | one common RD-only U-Net CenterNet (`src/rd_detector.py`), lr 1e-3, 200 epochs = 50,000 steps, batch 32, Doppler flip, final checkpoint | **primary** = class-mean centre AP over radii 1/2/4 cells (`src/rd_metric.py`) | **real CARRADA val only**; test only once, in the gate |
 | **T+ft** | T, then real-N fine-tune | the T detector, fine-tuned on the real-N subset | as T | real val only |
 
-"Matters" in the T rows = |Δ primary| > **0.042** (2 × the SD of coherent seeds 1–3). From 2026-12-23 on, the smallest
-trustworthy difference between 3-seed means is about **0.044** (pooled seed SD 0.025).
-Update 2026-12-26: with all seeds present the pooled SD is 0.0195 (29 df) and 2·SE of a 3-vs-3 difference is 0.032;
-the pre-registered 0.042 band stays the decision rule (docs/notes/uncertainty.md).
+"Matters" in the T rows = |Δ primary| > **0.042** (2 × the SD of coherent seeds 1–3). Amendment 2026-12-26 (after the audit):
+no fixed threshold is a decision rule any more (the later 0.044 rule is withdrawn; 0.042 is quoted only as
+registered). Contrasts: Welch 95% CIs, Holm within pre-registered families, recording-cluster uncertainty separately
+(docs/notes/uncertainty.md, docs/notes/supervision_ablation_prereg.md).
 
 ## A. radSeq, before realness (protocol R; repo `radSeq`, `docs/notes/`)
 
@@ -87,7 +87,7 @@ the pre-registered 0.042 band stays the decision rule (docs/notes/uncertainty.md
 | 12-22 → 12-23 | physics-consistent transplant (arm e) | do real-25/100 object tracks moved to new situations help? | transplant-only; e (ft) at N = 25, 100 | 1 | only 0.046 / 0.150; e **0.149 / 0.205** (a 0.170 / 0.228; b 0.206 / 0.269) | e below a and b; sanity check: no bug, **low variety** (N = 25 uses 33 tracks ≈ 126 times each) | `rd_transplant_prereg.md` (+ amendment 220213a); `results/rd_transplant/` |
 | 12-23 | transplant without physics (arm f) | is the physics in the transplant worth anything? | f at N = 25, 100 | – | prepared, not submitted | open | `rd_transplant_nophys_prereg.md`; 62c545d |
 | 12-23 | physics-constrained data distillation (Idea 1) | can a scene sampler be learned by gradient matching? | feasibility note; Phase A differentiable renderer (`src/coherent_diff.py`) | – | renderer differentiable at scatterer level; 17.1 s per 32 × 5 forward+backward (unbatched); Phase A code WIP, tests not run | **paused** (e141988) for the recipe go/no-go | `idea_physics_distillation.md`; `src/coherent_diff.py`, `scripts/rd_distill_phaseA.py` (untracked) |
-| 12-23 → 12-24 | **scene-recipe test** (stage 1) | does the scene recipe matter at N = 25? | R1 fit-to-real-25, R2 wide, R3 close-slow cars, R4 weak classes; b seeds 2–3 | R 1; b 1–3 | synthetic only: R1 0.189, R2 0.181, R3 0.153, R4 0.139 (coherent 0.179 s1); after ft: **R1 0.226**, R2 0.197, R3 0.188, R4 0.184; **b mean 0.2106** (0.2055 / 0.2121 / 0.2142) | stage 1 only, no verdict yet (rule: 3-seed mean ≥ b + 0.044); by seed 1, stage 2 = R1 (+0.015) and R2 | `rd_recipe_prereg.md`; `results/rd_recipe/report.json`, `results/rd_gen/val/recipe_*`, `results/rd_gencurve/val/ft_{R*,b}_n25_*` |
+| 12-23 → 12-24 | **scene-recipe test** (stage 1) | does the scene recipe matter at N = 25? | R1 fit-to-real-25, R2 wide, R3 close-slow cars, R4 weak classes; b seeds 2–3 | R 1; b 1–3 | synthetic only: R1 0.189, R2 0.181, R3 0.153, R4 0.139 (coherent 0.179 s1); after ft: **R1 0.226**, R2 0.197, R3 0.188, R4 0.184; **b mean 0.2106** (0.2055 / 0.2121 / 0.2142) | stage 1 only, no verdict (the 0.044 pass rule is withdrawn; **stage 2 dropped 2026-12-26**, R1–R4 stay single-seed and exploratory); by seed 1, stage 2 would have been R1 (+0.015) and R2 | `rd_recipe_prereg.md`; `results/rd_recipe/report.json`, `results/rd_gen/val/recipe_*`, `results/rd_gencurve/val/ft_{R*,b}_n25_*` |
 
 ## Key decisions, and why
 
@@ -118,7 +118,7 @@ the pre-registered 0.042 band stays the decision rule (docs/notes/uncertainty.md
 | note | what |
 |---|---|
 | `budget_audit.md` | real-data access per arm (labels, patches, normalisation, generator training/selection, val access) |
-| `uncertainty.md` | 0.042 prereg band vs later 0.044 rule; pooled/per-condition SD, paired and Welch tests |
+| `uncertainty.md` | 0.042 prereg band, withdrawn 0.044 rule (amendment 2026-12-26); pooled/per-condition SD, paired and Welch tests |
 | `fid_analysis.md` | FID within family (8 coherent variants lead), pooled ρ, planned 16 vs expanded sets |
 | `shortcut_memorisation.md` | confusion counts behind 15% / 71%; DiT nearest neighbours vs all real train frames |
 | `loro.md` | leave-one-val-recording-out rescoring of the main conditions |

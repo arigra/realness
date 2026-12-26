@@ -64,7 +64,7 @@ tuned looks closest to real (FID 35) but trains worse (0.120) than coherent (FID
 
 ## fig2_fid_vs_truth
 
-Realism scores do not predict training value: FID to real train vs truth score for 44 truth sets (Spearman ρ = -0.13 Inception, -0.36 radar features).  
+Realism scores do not predict training value: FID to real train vs truth score for 44 truth sets (Spearman ρ = -0.14 Inception, -0.37 radar features).  
 Domain-classifier AUC (real vs synthetic, held-out sequences) is 0.760-1.000 across these sets (real vs real: 0.380), so it does not rank them; per-set AUC is listed below.
 
 ```json
@@ -109,15 +109,15 @@ Domain-classifier AUC (real vs synthetic, held-out sequences) is 0.760-1.000 acr
    "fid_inception": 189.06032817380876,
    "fid_radar": 0.5597379627447405,
    "domain_auc": 1.0,
-   "truth_mean": 0.14426721176525056,
-   "n_seeds": 1
+   "truth_mean": 0.13704148815565845,
+   "n_seeds": 2
   },
   "eng_obj_cyc": {
    "fid_inception": 189.0673195306654,
    "fid_radar": 0.5391168073638085,
    "domain_auc": 1.0,
-   "truth_mean": 0.1570158999900923,
-   "n_seeds": 2
+   "truth_mean": 0.1543032631865405,
+   "n_seeds": 3
   },
   "eng_obj_ped": {
    "fid_inception": 188.87881445487108,
@@ -200,8 +200,8 @@ Domain-classifier AUC (real vs synthetic, held-out sequences) is 0.760-1.000 acr
    "fid_inception": 7.8995511966085985,
    "fid_radar": 0.10102600585898724,
    "domain_auc": 0.7600714141891656,
-   "truth_mean": 0.17217144442620191,
-   "n_seeds": 1
+   "truth_mean": 0.17789092614151297,
+   "n_seeds": 2
   },
   "real_car_patch": {
    "fid_inception": 186.4586739951704,
@@ -381,13 +381,13 @@ Domain-classifier AUC (real vs synthetic, held-out sequences) is 0.760-1.000 acr
  },
  "spearman": {
   "fid_inception": {
-   "rho": -0.129245947850599,
-   "p": 0.40306766653433956,
+   "rho": -0.14150810429880195,
+   "p": 0.35953132210529026,
    "n_sets": 44
   },
   "fid_radar": {
-   "rho": -0.3551797040169133,
-   "p": 0.017986953667420254,
+   "rho": -0.36814658210007045,
+   "p": 0.013942428994373156,
    "n_sets": 44
   }
  },
@@ -426,9 +426,10 @@ Real = gate recipe seeds 1-2 (seed 0, the selection run, left out).
    }
   },
   "real_bg_simobj": {
-   "mean": 0.17217144442620191,
+   "mean": 0.17789092614151297,
    "seeds": {
-    "1": 0.17217144442620191
+    "1": 0.17217144442620191,
+    "3": 0.18361040785682406
    }
   },
   "real_scene_patch_all": {
@@ -764,8 +765,8 @@ Seeds 2-3 of most points are queued (journal batch part b); n per point is liste
 
 ## fig8_truth_by_source
 
-Truth score per synthetic training source (bar = seed mean, dots = seeds; grey band = coherent mean ± 0.044, the 'matters' threshold).  
-Seeds 2-3 of most sources are queued (journal batch part a).
+Truth score per synthetic training source (bar = seed mean, dots = seeds). No fixed 'matters' threshold: contrasts are judged by Welch 95% CIs with Holm correction  
+(docs/notes/uncertainty.md); seed spread is detector-training noise only (one dataset draw per set).
 
 ```json
 {
@@ -854,22 +855,25 @@ Seeds 2-3 of most sources are queued (journal batch part a).
   }
  },
  "eng_obj_cyc": {
-  "mean": 0.1570158999900923,
+  "mean": 0.1543032631865405,
   "seeds": {
    "1": 0.1574947187708564,
-   "2": 0.15653708120932816
+   "2": 0.15653708120932816,
+   "3": 0.14887798957943685
   }
  },
  "eng_obj_car": {
-  "mean": 0.14426721176525056,
+  "mean": 0.13704148815565845,
   "seeds": {
-   "1": 0.14426721176525056
+   "1": 0.14426721176525056,
+   "3": 0.12981576454606633
   }
  },
  "real_bg_simobj": {
-  "mean": 0.17217144442620191,
+  "mean": 0.17789092614151297,
   "seeds": {
-   "1": 0.17217144442620191
+   "1": 0.17217144442620191,
+   "3": 0.18361040785682406
   }
  },
  "gen_real_scenes": {
@@ -894,7 +898,7 @@ Seeds 2-3 of most sources are queued (journal batch part a).
 ## fig9_recipe
 
 Scene recipe at N = 25: coherent (b) vs four scene recipes, synthetic only and after the real-25 fine-tune (bar = seed mean, dots = seeds).  
-Pass rule (rd_recipe_prereg.md): 3-seed fine-tune mean ≥ b's + 0.044; R1/R2 seeds 2-3 are queued (journal batch part c).
+Recipe stage 2 was dropped (2026-12-26): R1-R4 have one seed each and are exploratory; no pass line.
 
 ```json
 {

@@ -1,5 +1,7 @@
 # Journal batch 2: pre-registration (2026-12-26)
 
+> **Amendment 2026-12-26 (after the audit, `audit/REPORT.md` F6.1–F6.3):** the fixed 0.044 rule is **withdrawn** as a decision rule. Contrasts are judged by Welch 95% CIs with Holm correction within pre-registered families (every member counted; untestable members p = 1; `audit/scripts/a8b_stats_holm16.py`), with recording-cluster uncertainty reported separately. The pre-registered 0.042 band is quoted only as what was registered. Seed SD is detector-training noise only (one dataset draw per set). The rule text below is kept unchanged as the record of what was registered.
+
 Written and committed BEFORE any run of this batch (decided by the reviewer checklist on the 24 Dec draft). Scope:
 CARRADA only; claims restricted to the position-conditioned DiT tested; no new metric, simulator or generator.
 Protocol T unchanged (results/rd_gate/selected.json; primary = class-mean centre AP over radii 1/2/4 on real CARRADA
