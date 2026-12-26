@@ -17,6 +17,8 @@ Numbers are copied from the notes and result files named in each row; a note's o
 
 "Matters" in the T rows = |Δ primary| > **0.042** (2 × the SD of coherent seeds 1–3). From 2026-12-23 on, the smallest
 trustworthy difference between 3-seed means is about **0.044** (pooled seed SD 0.025).
+Update 2026-12-26: with all seeds present the pooled SD is 0.0195 (29 df) and 2·SE of a 3-vs-3 difference is 0.032;
+the pre-registered 0.042 band stays the decision rule (docs/notes/uncertainty.md).
 
 ## A. radSeq, before realness (protocol R; repo `radSeq`, `docs/notes/`)
 
@@ -111,6 +113,19 @@ trustworthy difference between 3-seed means is about **0.044** (pooled seed SD 0
 20. **2026-12-23, "variety beats realism"**: the transplant (real signals, few situations) lost to the simulator (synthetic signals, many situations). Idea 1 was therefore aimed at the simulator's scene distribution, then paused for a cheap go/no-go on scene recipes with the unchanged simulator.
 21. **2026-12-23, never edit a job script while its jobs are queued or running**: gs_sim50 crashed at its end because `rd_gencurve.sh` was edited mid-run. New stages get a new copy (`rd_gencurve2.sh`, `rd_recipe.sh`).
 22. **Standing**: `src/coherent_sim.py` and the rd_* set builders are frozen, because cached sets are keyed by their md5. Pre-registrations are committed before any number. One seed resolves only differences above 0.076; claims need 3-seed means.
+
+## Reviewer notes (2026-12-26)
+| note | what |
+|---|---|
+| `budget_audit.md` | real-data access per arm (labels, patches, normalisation, generator training/selection, val access) |
+| `uncertainty.md` | 0.042 prereg band vs later 0.044 rule; pooled/per-condition SD, paired and Welch tests |
+| `fid_analysis.md` | FID within family (8 coherent variants lead), pooled ρ, planned 16 vs expanded sets |
+| `shortcut_memorisation.md` | confusion counts behind 15% / 71%; DiT nearest neighbours vs all real train frames |
+| `loro.md` | leave-one-val-recording-out rescoring of the main conditions |
+| `sampling_arithmetic.md` | recordings → windows → samples; steps |
+| `reproducibility.md` | one row per dataset variant: parent, intervention, real-data access, seeds, scores, prereg, dated commit (`results/paper/variants.csv`, `scripts/rd_repro_table.py`); per-run rows with `commit_date` in `results/paper/experiments.csv` |
+| `gap_ladder.md` | gap-ladder donors, class counts, compositing, fixed rules |
+| `journal_batch2_prereg.md` | batch 2 (subset redraws, step-6 seeds, ResNet-18 second detector, compute-matched control, frozen final test) |
 
 ## Not committed (updated 2026-12-25)
 The result files and scripts listed here earlier were committed in a1b4c1f. The journal batch (docs/notes/journal_batch_prereg.md,

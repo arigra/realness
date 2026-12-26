@@ -45,9 +45,9 @@ CAPTIONS = {}
 
 # ------------------------------------------------------------------ runs
 def _git_added(p):
-    r = subprocess.run(["git", "log", "--diff-filter=A", "-1", "--format=%h", "--", str(p.relative_to(REPO))],
-                       cwd=REPO, capture_output=True, text=True)
-    return r.stdout.strip() or "uncommitted"
+    r = subprocess.run(["git", "log", "--diff-filter=A", "-1", "--format=%h %ad", "--date=short", "--",
+                        str(p.relative_to(REPO))], cwd=REPO, capture_output=True, text=True)
+    return tuple(r.stdout.split()) if r.stdout.strip() else ("uncommitted", "")
 
 
 def _journal_tasks():
@@ -141,7 +141,7 @@ def collect():
             if jp and jp not in pre:
                 pre += ";" + jp
             rows.append({"experiment": d, "set": src, "seed": seed, "N": n, "primary": r["primary"],
-                         **{f"ap_{c}": v for c, v in class_ap(r).items()}, "prereg": pre, "commit": _git_added(p),
+                         **{f"ap_{c}": v for c, v in class_ap(r).items()}, "prereg": pre, **dict(zip(("commit", "commit_date"), _git_added(p))),
                          "file": str(p.relative_to(REPO))})
     return rows
 
