@@ -1,0 +1,692 @@
+{
+ "lead_coherent_band": {
+  "sets": [
+   "eng_obj_ped",
+   "eng_objects",
+   "eng_obj_car",
+   "swap_labels",
+   "eng_obj_cyc",
+   "coherent",
+   "swap_scenes",
+   "eng_temporal"
+  ],
+  "fid_range": [
+   188.3124788651651,
+   189.0673195306654
+  ],
+  "truth_range": [
+   0.06363931063199835,
+   0.18841714846036245
+  ],
+  "n": 8,
+  "also_in_band_now": [
+   "cyc_fixed",
+   "real_cyc_patch",
+   "recipe_R3",
+   "recipe_R4"
+  ]
+ },
+ "pooled": {
+  "fid_inception": {
+   "rho": -0.129245947850599,
+   "p_descriptive": 0.40306766653433956,
+   "n": 44
+  },
+  "fid_radar": {
+   "rho": -0.3551797040169133,
+   "p_descriptive": 0.017986953667420254,
+   "n": 44
+  }
+ },
+ "planned16": {
+  "fid_inception": {
+   "rho": 0.3058823529411765,
+   "p_descriptive": 0.24925429892891857,
+   "n": 16
+  },
+  "fid_radar": {
+   "rho": -0.02647058823529412,
+   "p_descriptive": 0.9224805705017287,
+   "n": 16
+  }
+ },
+ "within_family": {
+  "coherent renderer": {
+   "fid_inception": {
+    "rho": -0.23565323565323562,
+    "p_descriptive": 0.236688611459884,
+    "n": 27
+   },
+   "fid_radar": {
+    "rho": -0.2673992673992674,
+    "p_descriptive": 0.17752771429390315,
+    "n": 27
+   }
+  },
+  "tuned renderer": {
+   "fid_inception": {
+    "rho": -0.21428571428571433,
+    "p_descriptive": 0.6445115810207203,
+    "n": 7
+   },
+   "fid_radar": {
+    "rho": 0.14285714285714288,
+    "p_descriptive": 0.7599453002180929,
+    "n": 7
+   }
+  },
+  "DiT generator": {
+   "fid_inception": {
+    "rho": -0.9642857142857145,
+    "p_descriptive": 0.0004541491691941689,
+    "n": 7
+   },
+   "fid_radar": {
+    "rho": -0.9285714285714288,
+    "p_descriptive": 0.0025194724037946874,
+    "n": 7
+   }
+  },
+  "other": {
+   "fid_inception": null,
+   "fid_radar": null
+  }
+ },
+ "rows": [
+  {
+   "set": "blobs",
+   "family": "other",
+   "parent": "blobs",
+   "fid_inception": 290.8440493931195,
+   "fid_radar": 3.444879045519582,
+   "domain_auc": 1.0,
+   "truth": 0.09889332710160786,
+   "truth_seeds": {
+    "1": 0.11218766807219864,
+    "2": 0.10101433359194721,
+    "3": 0.08347797964067773
+   },
+   "planned": true
+  },
+  {
+   "set": "car_fixed",
+   "family": "coherent renderer",
+   "parent": "coherent, car model changed",
+   "fid_inception": 187.26017517804956,
+   "fid_radar": 0.5289851054266055,
+   "domain_auc": 1.0,
+   "truth": 0.1522686307326373,
+   "truth_seeds": {
+    "1": 0.1522686307326373
+   },
+   "planned": false
+  },
+  {
+   "set": "coherent",
+   "family": "coherent renderer",
+   "parent": "coherent",
+   "fid_inception": 189.02493845694187,
+   "fid_radar": 0.5382375122290387,
+   "domain_auc": 1.0,
+   "truth": 0.16503043442671264,
+   "truth_seeds": {
+    "1": 0.1784815324108735,
+    "2": 0.14129980206234916,
+    "3": 0.17530996880691527
+   },
+   "planned": true
+  },
+  {
+   "set": "cyc_fixed",
+   "family": "coherent renderer",
+   "parent": "coherent, cyclist model changed",
+   "fid_inception": 188.90784147931817,
+   "fid_radar": 0.5387620006725321,
+   "domain_auc": 1.0,
+   "truth": 0.1448497072391948,
+   "truth_seeds": {
+    "1": 0.1448497072391948
+   },
+   "planned": false
+  },
+  {
+   "set": "eng_noise",
+   "family": "coherent renderer",
+   "parent": "coherent engine piece",
+   "fid_inception": 140.7450514277897,
+   "fid_radar": 1.8784632739020086,
+   "domain_auc": 1.0,
+   "truth": 0.15868555920677815,
+   "truth_seeds": {
+    "1": 0.16690023115034133,
+    "2": 0.15047088726321498
+   },
+   "planned": false
+  },
+  {
+   "set": "eng_obj_car",
+   "family": "coherent renderer",
+   "parent": "coherent engine piece",
+   "fid_inception": 189.06032817380876,
+   "fid_radar": 0.5597379627447405,
+   "domain_auc": 1.0,
+   "truth": 0.14426721176525056,
+   "truth_seeds": {
+    "1": 0.14426721176525056
+   },
+   "planned": false
+  },
+  {
+   "set": "eng_obj_cyc",
+   "family": "coherent renderer",
+   "parent": "coherent engine piece",
+   "fid_inception": 189.0673195306654,
+   "fid_radar": 0.5391168073638085,
+   "domain_auc": 1.0,
+   "truth": 0.1570158999900923,
+   "truth_seeds": {
+    "1": 0.1574947187708564,
+    "2": 0.15653708120932816
+   },
+   "planned": false
+  },
+  {
+   "set": "eng_obj_ped",
+   "family": "coherent renderer",
+   "parent": "coherent engine piece",
+   "fid_inception": 188.87881445487108,
+   "fid_radar": 0.5378094591404937,
+   "domain_auc": 1.0,
+   "truth": 0.06363931063199835,
+   "truth_seeds": {
+    "1": 0.07267772208964886,
+    "2": 0.06878185885732896,
+    "3": 0.049458350949017245
+   },
+   "planned": false
+  },
+  {
+   "set": "eng_objects",
+   "family": "coherent renderer",
+   "parent": "coherent engine piece",
+   "fid_inception": 188.97483709933135,
+   "fid_radar": 0.5602040744721756,
+   "domain_auc": 1.0,
+   "truth": 0.07922239139162637,
+   "truth_seeds": {
+    "1": 0.0771309609829095,
+    "2": 0.10056854182465287,
+    "3": 0.05996767136731677
+   },
+   "planned": false
+  },
+  {
+   "set": "eng_temporal",
+   "family": "coherent renderer",
+   "parent": "coherent engine piece",
+   "fid_inception": 188.6661089903125,
+   "fid_radar": 0.5372759687556133,
+   "domain_auc": 1.0,
+   "truth": 0.18841714846036245,
+   "truth_seeds": {
+    "1": 0.19346255178338898,
+    "2": 0.18337174513733592
+   },
+   "planned": false
+  },
+  {
+   "set": "eng_temporal_noise",
+   "family": "coherent renderer",
+   "parent": "coherent engine piece",
+   "fid_inception": 140.41643238125965,
+   "fid_radar": 1.8674152338817982,
+   "domain_auc": 1.0,
+   "truth": 0.1452488076954115,
+   "truth_seeds": {
+    "1": 0.1452488076954115
+   },
+   "planned": false
+  },
+  {
+   "set": "gen_n100",
+   "family": "DiT generator",
+   "parent": "DiT fine-tuned on N windows",
+   "fid_inception": 16.719833766802367,
+   "fid_radar": 0.09554123906488377,
+   "domain_auc": 1.0,
+   "truth": 0.1933999214004928,
+   "truth_seeds": {
+    "1": 0.1933999214004928
+   },
+   "planned": false
+  },
+  {
+   "set": "gen_n25",
+   "family": "DiT generator",
+   "parent": "DiT fine-tuned on N windows",
+   "fid_inception": 80.82944406004702,
+   "fid_radar": 1.1896071440024911,
+   "domain_auc": 1.0,
+   "truth": 0.02784828490212411,
+   "truth_seeds": {
+    "1": 0.02784828490212411
+   },
+   "planned": false
+  },
+  {
+   "set": "gen_n250",
+   "family": "DiT generator",
+   "parent": "DiT fine-tuned on N windows",
+   "fid_inception": 8.489865214479323,
+   "fid_radar": 0.04301318153145317,
+   "domain_auc": 1.0,
+   "truth": 0.2348083940869676,
+   "truth_seeds": {
+    "1": 0.2348083940869676
+   },
+   "planned": false
+  },
+  {
+   "set": "gen_n50",
+   "family": "DiT generator",
+   "parent": "DiT fine-tuned on N windows",
+   "fid_inception": 61.00280450365422,
+   "fid_radar": 0.1508281930220735,
+   "domain_auc": 1.0,
+   "truth": 0.13714148901184497,
+   "truth_seeds": {
+    "1": 0.13714148901184497
+   },
+   "planned": false
+  },
+  {
+   "set": "gen_real_scenes",
+   "family": "DiT generator",
+   "parent": "DiT fine-tuned on all train",
+   "fid_inception": 14.560398651305405,
+   "fid_radar": 0.08745799947363153,
+   "domain_auc": 0.9998064561897008,
+   "truth": 0.22227470096100277,
+   "truth_seeds": {
+    "1": 0.21848892892946528,
+    "2": 0.21574069062235698,
+    "3": 0.23259448333118607
+   },
+   "planned": false
+  },
+  {
+   "set": "gen_simscenes_n100",
+   "family": "DiT generator",
+   "parent": "DiT(N) on coherent scenes",
+   "fid_inception": 16.392603906552196,
+   "fid_radar": 0.10200159437835266,
+   "domain_auc": 0.9999775667962321,
+   "truth": 0.2221574379618346,
+   "truth_seeds": {
+    "1": 0.2221574379618346
+   },
+   "planned": false
+  },
+  {
+   "set": "gen_simscenes_n50",
+   "family": "DiT generator",
+   "parent": "DiT(N) on coherent scenes",
+   "fid_inception": 62.64076104656221,
+   "fid_radar": 0.16640202312280128,
+   "domain_auc": 1.0,
+   "truth": 0.1752583673018511,
+   "truth_seeds": {
+    "1": 0.1752583673018511
+   },
+   "planned": false
+  },
+  {
+   "set": "real_bg_simobj",
+   "family": "other",
+   "parent": "coherent scenes/objects + real pieces",
+   "fid_inception": 7.8995511966085985,
+   "fid_radar": 0.10102600585898724,
+   "domain_auc": 0.7600714141891656,
+   "truth": 0.17217144442620191,
+   "truth_seeds": {
+    "1": 0.17217144442620191
+   },
+   "planned": false
+  },
+  {
+   "set": "real_car_patch",
+   "family": "coherent renderer",
+   "parent": "coherent scenes/objects + real pieces",
+   "fid_inception": 186.4586739951704,
+   "fid_radar": 0.541476045131489,
+   "domain_auc": 1.0,
+   "truth": 0.1074903077593723,
+   "truth_seeds": {
+    "1": 0.1074903077593723
+   },
+   "planned": false
+  },
+  {
+   "set": "real_cyc_patch",
+   "family": "coherent renderer",
+   "parent": "coherent scenes/objects + real pieces",
+   "fid_inception": 188.88722173067856,
+   "fid_radar": 0.5398617225824857,
+   "domain_auc": 1.0,
+   "truth": 0.1424163375274776,
+   "truth_seeds": {
+    "1": 0.1424163375274776
+   },
+   "planned": false
+  },
+  {
+   "set": "real_scene_patch",
+   "family": "coherent renderer",
+   "parent": "coherent scenes/objects + real pieces",
+   "fid_inception": 186.09863849034505,
+   "fid_radar": 0.542201314243301,
+   "domain_auc": 1.0,
+   "truth": 0.16489633116002944,
+   "truth_seeds": {
+    "1": 0.16489633116002944
+   },
+   "planned": false
+  },
+  {
+   "set": "real_scene_patch_all",
+   "family": "coherent renderer",
+   "parent": "coherent scenes/objects + real pieces",
+   "fid_inception": 185.49709111098957,
+   "fid_radar": 0.5412404448257511,
+   "domain_auc": 1.0,
+   "truth": 0.32614929546434474,
+   "truth_seeds": {
+    "1": 0.268366491047697,
+    "2": 0.34026603523071436,
+    "3": 0.36981536011462285
+   },
+   "planned": false
+  },
+  {
+   "set": "real_scene_simobj",
+   "family": "coherent renderer",
+   "parent": "coherent scenes/objects + real pieces",
+   "fid_inception": 188.097847070293,
+   "fid_radar": 0.5390811698458663,
+   "domain_auc": 1.0,
+   "truth": 0.22760613857228848,
+   "truth_seeds": {
+    "1": 0.2454902519019492,
+    "2": 0.2131969104407165,
+    "3": 0.22413125337419973
+   },
+   "planned": false
+  },
+  {
+   "set": "recipe_R1",
+   "family": "coherent renderer",
+   "parent": "coherent, scene sampler changed",
+   "fid_inception": 188.00290205858244,
+   "fid_radar": 0.5371946947855581,
+   "domain_auc": 1.0,
+   "truth": 0.1890014876301802,
+   "truth_seeds": {
+    "1": 0.1890014876301802
+   },
+   "planned": false
+  },
+  {
+   "set": "recipe_R2",
+   "family": "coherent renderer",
+   "parent": "coherent, scene sampler changed",
+   "fid_inception": 189.2771141758824,
+   "fid_radar": 0.5402567875981312,
+   "domain_auc": 1.0,
+   "truth": 0.1813267585779097,
+   "truth_seeds": {
+    "1": 0.1813267585779097
+   },
+   "planned": false
+  },
+  {
+   "set": "recipe_R3",
+   "family": "coherent renderer",
+   "parent": "coherent, scene sampler changed",
+   "fid_inception": 188.3598979801131,
+   "fid_radar": 0.5394804478309576,
+   "domain_auc": 1.0,
+   "truth": 0.1531933459027189,
+   "truth_seeds": {
+    "1": 0.1531933459027189
+   },
+   "planned": false
+  },
+  {
+   "set": "recipe_R4",
+   "family": "coherent renderer",
+   "parent": "coherent, scene sampler changed",
+   "fid_inception": 188.98954359611758,
+   "fid_radar": 0.5409719966602667,
+   "domain_auc": 1.0,
+   "truth": 0.1390313399516346,
+   "truth_seeds": {
+    "1": 0.1390313399516346
+   },
+   "planned": false
+  },
+  {
+   "set": "rev_background",
+   "family": "tuned renderer",
+   "parent": "tuned + one coherent piece",
+   "fid_inception": 81.26171083931628,
+   "fid_radar": 0.4677725111972795,
+   "domain_auc": 1.0,
+   "truth": 0.10665154621838346,
+   "truth_seeds": {
+    "1": 0.10665154621838346
+   },
+   "planned": true
+  },
+  {
+   "set": "rev_labels",
+   "family": "tuned renderer",
+   "parent": "tuned + one coherent piece",
+   "fid_inception": 35.2830463618775,
+   "fid_radar": 0.34740577596305866,
+   "domain_auc": 1.0,
+   "truth": 0.14937052124869754,
+   "truth_seeds": {
+    "1": 0.14937052124869754
+   },
+   "planned": true
+  },
+  {
+   "set": "rev_scenes",
+   "family": "tuned renderer",
+   "parent": "tuned + one coherent piece",
+   "fid_inception": 37.776495977908695,
+   "fid_radar": 0.25002718005366986,
+   "domain_auc": 0.9999999999999999,
+   "truth": 0.10584501669293321,
+   "truth_seeds": {
+    "1": 0.10584501669293321
+   },
+   "planned": true
+  },
+  {
+   "set": "rev_snr",
+   "family": "tuned renderer",
+   "parent": "tuned + one coherent piece",
+   "fid_inception": 37.98731720032345,
+   "fid_radar": 0.452067147525425,
+   "domain_auc": 0.9999999999999999,
+   "truth": 0.1190050074078937,
+   "truth_seeds": {
+    "1": 0.1190050074078937
+   },
+   "planned": true
+  },
+  {
+   "set": "rev_strength",
+   "family": "tuned renderer",
+   "parent": "tuned + one coherent piece",
+   "fid_inception": 35.190346432993515,
+   "fid_radar": 0.3606562696389072,
+   "domain_auc": 1.0,
+   "truth": 0.11083570603204197,
+   "truth_seeds": {
+    "1": 0.11083570603204197
+   },
+   "planned": true
+  },
+  {
+   "set": "rev_windows",
+   "family": "tuned renderer",
+   "parent": "tuned + one coherent piece",
+   "fid_inception": 78.68234388069112,
+   "fid_radar": 0.89237686914375,
+   "domain_auc": 0.9999999999999998,
+   "truth": 0.13122145717147035,
+   "truth_seeds": {
+    "1": 0.13122145717147035
+   },
+   "planned": true
+  },
+  {
+   "set": "spec",
+   "family": "other",
+   "parent": "spec",
+   "fid_inception": 108.9234091093054,
+   "fid_radar": 1.1403873773914648,
+   "domain_auc": 1.0,
+   "truth": 0.0956155085502804,
+   "truth_seeds": {
+    "1": 0.09333555775174228,
+    "2": 0.09756906130679417,
+    "3": 0.09594190659230477
+   },
+   "planned": true
+  },
+  {
+   "set": "swap_background",
+   "family": "coherent renderer",
+   "parent": "coherent + one tuned piece",
+   "fid_inception": 111.14884658126245,
+   "fid_radar": 0.5609118907965871,
+   "domain_auc": 0.9999999999999999,
+   "truth": 0.1766595901696293,
+   "truth_seeds": {
+    "1": 0.1766595901696293
+   },
+   "planned": true
+  },
+  {
+   "set": "swap_labels",
+   "family": "coherent renderer",
+   "parent": "coherent + one tuned piece",
+   "fid_inception": 189.02568820071917,
+   "fid_radar": 0.5382404590048646,
+   "domain_auc": 1.0,
+   "truth": 0.1468383418679491,
+   "truth_seeds": {
+    "1": 0.1468383418679491
+   },
+   "planned": true
+  },
+  {
+   "set": "swap_scenes",
+   "family": "coherent renderer",
+   "parent": "coherent + one tuned piece",
+   "fid_inception": 188.3124788651651,
+   "fid_radar": 0.5417303681318788,
+   "domain_auc": 1.0,
+   "truth": 0.1717094836348095,
+   "truth_seeds": {
+    "1": 0.1717094836348095
+   },
+   "planned": true
+  },
+  {
+   "set": "swap_snr",
+   "family": "coherent renderer",
+   "parent": "coherent + one tuned piece",
+   "fid_inception": 166.78210408204228,
+   "fid_radar": 0.3532446379571944,
+   "domain_auc": 1.0,
+   "truth": 0.1672618654906323,
+   "truth_seeds": {
+    "1": 0.1672618654906323
+   },
+   "planned": true
+  },
+  {
+   "set": "swap_strength",
+   "family": "coherent renderer",
+   "parent": "coherent + one tuned piece",
+   "fid_inception": 161.36943345049394,
+   "fid_radar": 0.5143904569322569,
+   "domain_auc": 1.0,
+   "truth": 0.17737349966963253,
+   "truth_seeds": {
+    "1": 0.17737349966963253
+   },
+   "planned": true
+  },
+  {
+   "set": "swap_windows",
+   "family": "coherent renderer",
+   "parent": "coherent + one tuned piece",
+   "fid_inception": 105.84096002349006,
+   "fid_radar": 0.579130828424643,
+   "domain_auc": 0.9999999999999999,
+   "truth": 0.16331374315037803,
+   "truth_seeds": {
+    "1": 0.16331374315037803
+   },
+   "planned": true
+  },
+  {
+   "set": "transplant_n100",
+   "family": "coherent renderer",
+   "parent": "coherent background + real-N tracks",
+   "fid_inception": 187.74946731144772,
+   "fid_radar": 0.544126131985636,
+   "domain_auc": 1.0,
+   "truth": 0.1502233870541033,
+   "truth_seeds": {
+    "1": 0.1502233870541033
+   },
+   "planned": false
+  },
+  {
+   "set": "transplant_n25",
+   "family": "coherent renderer",
+   "parent": "coherent background + real-N tracks",
+   "fid_inception": 186.90187184420785,
+   "fid_radar": 0.5438902699284116,
+   "domain_auc": 1.0,
+   "truth": 0.04551012975767638,
+   "truth_seeds": {
+    "1": 0.04551012975767638
+   },
+   "planned": false
+  },
+  {
+   "set": "tuned",
+   "family": "tuned renderer",
+   "parent": "tuned",
+   "fid_inception": 35.2832863997361,
+   "fid_radar": 0.3474081315993285,
+   "domain_auc": 1.0,
+   "truth": 0.12015043656596176,
+   "truth_seeds": {
+    "1": 0.12491012366589815,
+    "2": 0.11697645314628029,
+    "3": 0.11856473288570686
+   },
+   "planned": true
+  }
+ ],
+ "n_planned": 16,
+ "n_expanded_23": "the 23 sets of the first Figure 2 (2026-12-25): sets with a truth score and an FID then"
+}

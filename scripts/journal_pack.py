@@ -12,6 +12,7 @@ sets are already standardised to the real input's mean/std, so their values are 
 """
 import csv
 import json
+import re
 import subprocess
 import sys
 from collections import defaultdict
@@ -32,7 +33,7 @@ FIGS = OUT / "figures"
 CLASSES = ("pedestrian", "cyclist", "car")
 RADII = (1, 2, 4)
 VAL_DIRS = ("rd_gate", "rd_truth", "rd_swap", "rd_step5", "rd_step6", "rd_step7", "rd_step8", "rd_gen", "rd_gencurve",
-            "rd_gapladder")
+            "rd_gapladder", "rd_det2")
 # Okabe-Ito (colour-blind safe), fixed order; text stays black
 C = {"a": "#000000", "b": "#0072B2", "c": "#E69F00", "d": "#009E73", "e": "#CC79A7", "R1": "#D55E00",
      "R2": "#56B4E9", "R3": "#F0E442", "R4": "#999999"}
@@ -50,18 +51,28 @@ def _git_added(p):
 
 
 def _journal_tasks():
+    """(set, seed) -> the journal prereg that queued it (batch 1 or batch 2)."""
     from scripts.rd_journal import queue
-    out = set()
+    out = {}
+    b2 = False
     for t in queue():
+        b2 = b2 or t[0] in ("curve2", "det2grid", "det2", "a55k") or (t[0] == "truth" and t[1] == "step6")
+        f = "journal_batch2_prereg.md" if b2 and t[0] != "recipe" else "journal_batch_prereg.md"
         if t[0] == "truth":
-            out.add((t[2], int(t[3])))
+            out[(t[2], int(t[3]))] = f
         elif t[0] == "ladder":
-            out.add((t[1], int(t[2])))
+            out[(t[1], int(t[2]))] = f
         elif t[0] == "curve":
-            out.add((f"ft_{t[1]}_n{t[2]}", int(t[3])))
-        else:
-            out.add((f"ft_{t[1]}_n25", int(t[2])))
-            out.add((f"recipe_{t[1]}", int(t[2])))
+            out[(f"ft_{t[1]}_n{t[2]}", int(t[3]))] = f
+        elif t[0] == "curve2":
+            out[(f"ft_{t[1]}_n{t[2]}_d{t[3]}", int(t[4]))] = f
+        elif t[0] == "a55k":
+            out[(f"ft_a55k_n{t[1]}", int(t[2]))] = f
+        elif t[0] == "det2":
+            out[(f"det2:{t[2]}", int(t[3]))] = f
+        elif t[0] == "recipe":
+            out[(f"ft_{t[1]}_n25", int(t[2]))] = f
+            out[(f"recipe_{t[1]}", int(t[2]))] = f
     return out
 
 
@@ -70,6 +81,10 @@ def _prereg(d, src):
         return "rd_gate_prereg.md"
     if d == "rd_gapladder":
         return "journal_batch_prereg.md"
+    if d == "rd_det2":
+        return "journal_batch2_prereg.md"
+    if src.startswith("ft_a55k") or "_d" in src.rsplit("_n", 1)[-1]:
+        return "journal_batch2_prereg.md"
     if d in ("rd_step5", "rd_step6", "rd_step7", "rd_step8"):
         return f"{d}_prereg.md"
     if src.startswith(("swap_", "rev_")):
@@ -109,16 +124,22 @@ def collect():
                     src, seed = "tmvanet (yardstick)", None
                 else:
                     src, seed = "real" if "lr0.001_e200" in stem else f"real_grid_{stem.rsplit('_', 1)[0]}", r.get("seed")
+            elif d == "rd_det2":
+                src = "det2:" + (r.get("source") or "real")
+                seed = r.get("seed")
+                if src == "det2:real" and seed == 0:
+                    src = f"det2:real_grid_{stem.rsplit('_', 1)[0]}"
             else:
                 src, seed = r.get("source") or stem.split("_unet")[0], r.get("seed")
             n = None
             if src.startswith(("ft_", "gen_n", "gen_simscenes_n", "transplant_n")):
-                n = int(src.rsplit("_n", 1)[1])
+                n = int(re.match(r"\d+", src.rsplit("_n", 1)[1]).group())
             elif src.startswith("recipe_"):
                 n = 25
             pre = _prereg(d, src)
-            if (src, seed) in journal:
-                pre += ";journal_batch_prereg.md"
+            jp = journal.get((src, seed))
+            if jp and jp not in pre:
+                pre += ";" + jp
             rows.append({"experiment": d, "set": src, "seed": seed, "N": n, "primary": r["primary"],
                          **{f"ap_{c}": v for c, v in class_ap(r).items()}, "prereg": pre, "commit": _git_added(p),
                          "file": str(p.relative_to(REPO))})
