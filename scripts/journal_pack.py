@@ -287,7 +287,7 @@ def fig1(runs, rv, rz):
         t = runs.mean(s)
         f = fid.get(s)
         n = len(runs.seeds(s))
-        im = panel(a, db, box, s, sub=f"FID {f:.0f}" if f is not None else "FID n/a")
+        im = panel(a, db, box, s, sub=f"FID {f:.1f}" if f is not None else "FID n/a")
         a.text(0.5, -0.30, f"truth {t:.3f} (n={n})" if n else "truth n/a", transform=a.transAxes, ha="center")
         nums[s] = {"frame": where, "fid_inception": f, "truth_mean": t, "truth_seeds": runs.seeds(s)}
     ax[0].set_ylabel("range cell")
@@ -297,7 +297,10 @@ def fig1(runs, rv, rz):
          "FID to real train and the truth score (real-val centre AP of a detector trained only on that source).\n"
          f"tuned looks closest to real (FID {fid.get('tuned', float('nan')):.0f}) but trains worse "
          f"({runs.mean('tuned'):.3f}) than coherent (FID {fid.get('coherent', float('nan')):.0f}, "
-         f"{runs.mean('coherent'):.3f}); real FID is the real-vs-real split-half reference.", nums)
+         f"{runs.mean('coherent'):.3f}); the DiT generator is near-real by FID "
+         f"({fid.get('gen_real_scenes', float('nan')):.1f}) and still trains at {runs.mean('gen_real_scenes'):.3f}. "
+         "Real FID is the real-vs-real split-half reference. All panels share one dB colour scale "
+         f"([{VMIN:.1f}, {VMAX:.1f}] dB, real val 1st-99.9th percentile).", nums)
     return key
 
 
@@ -318,8 +321,9 @@ def fig2(runs):
                 a.annotate(s, (xi, yi), xytext=(4, 3), textcoords="offset points", fontsize=6)
         rho, p = spearmanr(x, y)
         nums["spearman"][key] = {"rho": float(rho), "p": float(p), "n_sets": len(x)}
-        a.text(0.97, 0.95, f"Spearman ρ = {rho:.2f}\n(p = {p:.2g}, n = {len(x)})", transform=a.transAxes,
-               ha="right", va="top")
+        xy, al = ((0.45, 0.97), ("center", "top")) if key == "fid_inception" else ((0.03, 0.03), ("left", "bottom"))
+        a.text(*xy, f"Spearman ρ = {rho:.2f}\n(p = {p:.2g}, n = {len(x)})", transform=a.transAxes,
+               ha=al[0], va=al[1])
         a.set_xscale("log")
         a.set_xlabel(f"{lab} to real train (log)")
         a.set_ylabel("truth score (real val primary)")
