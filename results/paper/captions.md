@@ -64,7 +64,7 @@ tuned looks closest to real (FID 35) but trains worse (0.120) than coherent (FID
 
 ## fig2_fid_vs_truth
 
-Realism scores do not predict training value: FID to real train vs truth score for 44 truth sets (Spearman ρ = -0.14 Inception, -0.37 radar features).  
+Realism scores do not predict training value: FID to real train vs truth score for 44 truth sets (Spearman ρ = -0.14 Inception, -0.35 radar features).  
 Domain-classifier AUC (real vs synthetic, held-out sequences) is 0.760-1.000 across these sets (real vs real: 0.380), so it does not rank them; per-set AUC is listed below.
 
 ```json
@@ -151,29 +151,29 @@ Domain-classifier AUC (real vs synthetic, held-out sequences) is 0.760-1.000 acr
    "fid_inception": 16.719833766802367,
    "fid_radar": 0.09554123906488377,
    "domain_auc": 1.0,
-   "truth_mean": 0.1933999214004928,
-   "n_seeds": 1
+   "truth_mean": 0.19425333707945971,
+   "n_seeds": 3
   },
   "gen_n25": {
    "fid_inception": 80.82944406004702,
    "fid_radar": 1.1896071440024911,
    "domain_auc": 1.0,
-   "truth_mean": 0.02784828490212411,
-   "n_seeds": 1
+   "truth_mean": 0.04179865066342724,
+   "n_seeds": 3
   },
   "gen_n250": {
    "fid_inception": 8.489865214479323,
    "fid_radar": 0.04301318153145317,
    "domain_auc": 1.0,
-   "truth_mean": 0.2348083940869676,
-   "n_seeds": 1
+   "truth_mean": 0.24161516580543818,
+   "n_seeds": 3
   },
   "gen_n50": {
    "fid_inception": 61.00280450365422,
    "fid_radar": 0.1508281930220735,
    "domain_auc": 1.0,
-   "truth_mean": 0.13714148901184497,
-   "n_seeds": 1
+   "truth_mean": 0.11929433652796535,
+   "n_seeds": 3
   },
   "gen_real_scenes": {
    "fid_inception": 14.560398651305405,
@@ -200,8 +200,8 @@ Domain-classifier AUC (real vs synthetic, held-out sequences) is 0.760-1.000 acr
    "fid_inception": 7.8995511966085985,
    "fid_radar": 0.10102600585898724,
    "domain_auc": 0.7600714141891656,
-   "truth_mean": 0.17789092614151297,
-   "n_seeds": 2
+   "truth_mean": 0.18612972414216813,
+   "n_seeds": 3
   },
   "real_car_patch": {
    "fid_inception": 186.4586739951704,
@@ -221,8 +221,8 @@ Domain-classifier AUC (real vs synthetic, held-out sequences) is 0.760-1.000 acr
    "fid_inception": 186.09863849034505,
    "fid_radar": 0.542201314243301,
    "domain_auc": 1.0,
-   "truth_mean": 0.16489633116002944,
-   "n_seeds": 1
+   "truth_mean": 0.17609152448126072,
+   "n_seeds": 3
   },
   "real_scene_patch_all": {
    "fid_inception": 185.49709111098957,
@@ -333,8 +333,8 @@ Domain-classifier AUC (real vs synthetic, held-out sequences) is 0.760-1.000 acr
    "fid_inception": 188.3124788651651,
    "fid_radar": 0.5417303681318788,
    "domain_auc": 1.0,
-   "truth_mean": 0.1717094836348095,
-   "n_seeds": 1
+   "truth_mean": 0.17338312569613237,
+   "n_seeds": 2
   },
   "swap_snr": {
    "fid_inception": 166.78210408204228,
@@ -381,13 +381,13 @@ Domain-classifier AUC (real vs synthetic, held-out sequences) is 0.760-1.000 acr
  },
  "spearman": {
   "fid_inception": {
-   "rho": -0.14150810429880195,
-   "p": 0.35953132210529026,
+   "rho": -0.14446793516560955,
+   "p": 0.34946625099140827,
    "n_sets": 44
   },
   "fid_radar": {
-   "rho": -0.36814658210007045,
-   "p": 0.013942428994373156,
+   "rho": -0.35377026074700496,
+   "p": 0.018480941352956064,
    "n_sets": 44
   }
  },
@@ -426,9 +426,10 @@ Real = gate recipe seeds 1-2 (seed 0, the selection run, left out).
    }
   },
   "real_bg_simobj": {
-   "mean": 0.17789092614151297,
+   "mean": 0.18612972414216813,
    "seeds": {
     "1": 0.17217144442620191,
+    "2": 0.20260732014347846,
     "3": 0.18361040785682406
    }
   },
@@ -544,7 +545,7 @@ Source: TRAINING samples (scripts/rd_patches.py never reads val); shape-normalis
 ## fig5_shortcut
 
 The shortcut: pasting real car and cyclist patches into coherent's scenes (real_scene_patch, left) raises car/cyclist AP but costs pedestrians, whose maps stay simulated.  
-Pedestrian AP 0.368 → 0.157, car 0.059 → 0.175; pasting all three classes (real_scene_patch_all) recovers pedestrians.
+Pedestrian AP 0.368 → 0.211, car 0.059 → 0.163; pasting all three classes (real_scene_patch_all) recovers pedestrians.
 
 ```json
 {
@@ -582,21 +583,27 @@ Pedestrian AP 0.368 → 0.157, car 0.059 → 0.175; pasting all three classes (r
   },
   "real_scene_patch": {
    "pedestrian": {
-    "mean": 0.15743917731060778,
+    "mean": 0.2113060549490217,
     "seeds": [
-     0.15743917731060778
+     0.15743917731060778,
+     0.29198998240761437,
+     0.18448900512884295
     ]
    },
    "cyclist": {
-    "mean": 0.16250899899782112,
+    "mean": 0.1544321351302637,
     "seeds": [
-     0.16250899899782112
+     0.16250899899782112,
+     0.14146638037869771,
+     0.15932102601427225
     ]
    },
    "car": {
-    "mean": 0.17474081717165943,
+    "mean": 0.1625363833644968,
     "seeds": [
-     0.17474081717165943
+     0.17474081717165943,
+     0.15552625937674872,
+     0.15734207354508226
     ]
    }
   },
@@ -648,33 +655,41 @@ Generator snapshots as chosen by each N's realism sweep (results/rd_gencurve/rea
 ## fig7_lowdata_curve
 
 Low-data curve: real val score after a 5,000-step real-N fine-tune, by initialisation (line = seed mean, open dots = seeds).  
-Seeds 2-3 of most points are queued (journal batch part b); n per point is listed below.
+First choice of real clips only; the other choices and the 55,000-step control are in results/paper/lowdata.md.
 
 ```json
 {
  "a": {
   "25": {
-   "mean": 0.1697537587278579,
+   "mean": 0.15496285138797528,
    "seeds": {
-    "1": 0.1697537587278579
+    "1": 0.1697537587278579,
+    "2": 0.14236917932066415,
+    "3": 0.15276561611540382
    }
   },
   "50": {
-   "mean": 0.1821367620622477,
+   "mean": 0.2011684590540884,
    "seeds": {
-    "1": 0.1821367620622477
+    "1": 0.1821367620622477,
+    "2": 0.20118128056078452,
+    "3": 0.22018733453923298
    }
   },
   "100": {
-   "mean": 0.22799432092699737,
+   "mean": 0.23854884159835066,
    "seeds": {
-    "1": 0.22799432092699737
+    "1": 0.22799432092699737,
+    "2": 0.2390147594537242,
+    "3": 0.24863744441433044
    }
   },
   "250": {
-   "mean": 0.31351334575300877,
+   "mean": 0.30391868045410386,
    "seeds": {
-    "1": 0.31351334575300877
+    "1": 0.31351334575300877,
+    "2": 0.2815801162094365,
+    "3": 0.3166625793998663
    }
   }
  },
@@ -688,47 +703,61 @@ Seeds 2-3 of most points are queued (journal batch part b); n per point is liste
    }
   },
   "50": {
-   "mean": 0.2650701760447662,
+   "mean": 0.26363152498133186,
    "seeds": {
-    "1": 0.2650701760447662
+    "1": 0.2650701760447662,
+    "2": 0.27676390260997064,
+    "3": 0.24906049628925864
    }
   },
   "100": {
-   "mean": 0.26906490719795956,
+   "mean": 0.28081516931533007,
    "seeds": {
-    "1": 0.26906490719795956
+    "1": 0.26906490719795956,
+    "2": 0.27103200745542283,
+    "3": 0.3023485932926079
    }
   },
   "250": {
-   "mean": 0.3387393110948369,
+   "mean": 0.34936127262261435,
    "seeds": {
-    "1": 0.3387393110948369
+    "1": 0.3387393110948369,
+    "2": 0.3715763817212731,
+    "3": 0.33776812505173304
    }
   }
  },
  "c": {
   "25": {
-   "mean": 0.12604966766504094,
+   "mean": 0.1100241114716209,
    "seeds": {
-    "1": 0.12604966766504094
+    "1": 0.12604966766504094,
+    "2": 0.0977726584872357,
+    "3": 0.10625000826258606
    }
   },
   "50": {
-   "mean": 0.1408008727098585,
+   "mean": 0.13861786251124866,
    "seeds": {
-    "1": 0.1408008727098585
+    "1": 0.1408008727098585,
+    "2": 0.13363996316400936,
+    "3": 0.14141275165987818
    }
   },
   "100": {
-   "mean": 0.18953411958839148,
+   "mean": 0.1878780682289839,
    "seeds": {
-    "1": 0.18953411958839148
+    "1": 0.18953411958839148,
+    "2": 0.1919313277630199,
+    "3": 0.18216875733554025
    }
   },
   "250": {
-   "mean": 0.23136271666540786,
+   "mean": 0.24731892865914576,
    "seeds": {
-    "1": 0.23136271666540786
+    "1": 0.23136271666540786,
+    "2": 0.2549582540160638,
+    "3": 0.25563581529596563
    }
   }
  },
@@ -803,9 +832,10 @@ Truth score per synthetic training source (bar = seed mean, dots = seeds). No fi
   }
  },
  "swap_scenes": {
-  "mean": 0.1717094836348095,
+  "mean": 0.17338312569613237,
   "seeds": {
-   "1": 0.1717094836348095
+   "1": 0.1717094836348095,
+   "3": 0.17505676775745524
   }
  },
  "swap_strength": {
@@ -870,9 +900,10 @@ Truth score per synthetic training source (bar = seed mean, dots = seeds). No fi
   }
  },
  "real_bg_simobj": {
-  "mean": 0.17789092614151297,
+  "mean": 0.18612972414216813,
   "seeds": {
    "1": 0.17217144442620191,
+   "2": 0.20260732014347846,
    "3": 0.18361040785682406
   }
  },
