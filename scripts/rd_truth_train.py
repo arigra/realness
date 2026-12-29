@@ -156,7 +156,7 @@ def main():
     info = json.loads((OUT[a.source] / "info.json").read_text())
     out = {"name": name, "source": a.source, "split": "real CARRADA val", "backbone": backbone, "lr": lr,
            "epochs": epochs, "seed": a.seed, "steps": total, "checkpoint": str(run_dir / "final.pt"),
-           "synthetic_set_md5": info["code_md5"], **s_real,
+           "synthetic_set_md5": info.get("code_md5"), **s_real,
            "synthetic_val_monitor_primary": s_sim["primary"]}
     final_json.write_text(json.dumps(out, indent=1))
     print(f"final (real val): primary {s_real['primary']:.4f} box@0.3 {s_real['box_ap@0.3']:.4f} | "
