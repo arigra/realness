@@ -1,7 +1,7 @@
 {
  "DATA": {
-  "train_set_dir": "/truenas/home/arigra/permuter/ariGranevich/radar data/RADDet/raw/train",
-  "test_set_dir": "/truenas/home/arigra/permuter/ariGranevich/radar data/RADDet/raw/test",
+  "train_set_dir": "/truenas/home/arigra/permuter/ariGranevich/radar data/real data/RADDet/raw/train",
+  "test_set_dir": "/truenas/home/arigra/permuter/ariGranevich/radar data/real data/RADDet/raw/test",
   "all_classes": [
    "person",
    "bicycle",

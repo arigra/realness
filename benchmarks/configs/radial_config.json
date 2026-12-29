@@ -19,7 +19,7 @@
   "SegmentationHead": "True"
  },
  "dataset": {
-  "root_dir": "/truenas/home/arigra/permuter/ariGranevich/radar data/RADial/RADIal/",
+  "root_dir": "/truenas/home/arigra/permuter/ariGranevich/radar data/real data/RADial/RADIal/",
   "geometry": {
    "ranges": [
     512,

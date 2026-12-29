@@ -12,7 +12,7 @@ import argparse, glob, os
 from multiprocessing import Pool
 import numpy as np
 
-RAW = "/truenas/home/arigra/permuter/ariGranevich/radar data/RADDet/raw"
+RAW = "/truenas/home/arigra/permuter/ariGranevich/radar data/real data/RADDet/raw"
 CACHE = "/tmp/arigra_raddet_logmag"
 
 

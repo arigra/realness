@@ -117,6 +117,32 @@ def maps(datasets=DATASETS_ORDER, start=5, t=3):
     return fig
 
 
+SIMS = {"real (train)": None, "old spec": "old_spec", "old tuned (best)": "old_tuned_best", "new": "new"}
+
+
+def old_and_new(dataset, n=3, t=0, every=7):
+    """Real maps next to each simulator's (data/sims/<dataset>/), one column per source, n examples
+    (every `every`-th sequence with a labelled object in frame t). Raw dB, each panel on its own
+    scale (5th-99.5th percentile): the sources differ in absolute level. Red circles = labels."""
+    real = DATASETS[dataset].real
+    fig, axs = plt.subplots(n, len(SIMS), figsize=(3.4 * len(SIMS), 3.2 * n), squeeze=False)
+    for col, (title, name) in enumerate(SIMS.items()):
+        pool = load(real if name is None else f"data/sims/{dataset}/{name}", "train", limit=every * n + 20)
+        picks = [it for it in pool if bool(it["present"][:, t].any())][::every][:n]
+        for row, it in enumerate(picks):
+            ax, m = axs[row, col], it["x"][t].float().numpy()
+            ax.imshow(m, origin="lower", aspect="auto", cmap="viridis", vmin=np.percentile(m, 5),
+                      vmax=np.percentile(m, 99.5), interpolation="nearest")
+            lab = it["traj"][it["present"][:, t], t].numpy()
+            ax.plot(lab[:, 1], lab[:, 0], "o", mfc="none", mec="red", ms=9, mew=1.3)
+            ax.set_title(f"{title}" if row == 0 else "", fontsize=11, fontweight="bold" if row == 0 else None)
+            ax.set_xlabel("Doppler bin" if row == n - 1 else "")
+            ax.set_ylabel(f"example {row + 1}\nrange bin" if col == 0 else "")
+    fig.suptitle(f"{NAMES[dataset]}: real vs simulators, frame {t}; red circles = labels", fontsize=12)
+    fig.tight_layout()
+    return fig
+
+
 def label_profile(datasets=DATASETS_ORDER, kr=12):
     """Mean normalised level along range through every label, real vs spec vs tuned simulator
     (training sequences). Where the label sits on the object's energy."""
