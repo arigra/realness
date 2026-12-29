@@ -56,7 +56,7 @@ detection), and the detector is scored on the same val split. This can only help
 | Set | Real data used | Val access | Verdict |
 |---|---|---|---|
 | coherent, spec, blobs | coherent/spec: none (specs); blobs: real train boxes (its own definition) | – | within (train) |
-| tuned | fixes fitted on radSeq carrada_seq_n50 (50 train windows; results/tuning/carrada.json) | – | within (train) |
+| tuned (and rev_*, built from it) | fixes fitted on radSeq carrada_seq_n50 (50 train windows; results/tuning/carrada.json) | **yes: which fixes to keep was chosen by AP@2 on the whole real val split** (`scripts/choose_best.py`, `docs/notes/2026-11-02-simulators.md`) | val-informed simulator choice; disclose (corrected 2026-12-29: this row said "–") |
 | swap_* (scenes, strength, background, snr, windows, labels), eng_* | real-train-fitted pieces from results/tuning/carrada.json (n50 windows) | – | within (train) |
 | step 5 (car/cyc_fixed, real_car/cyc_patch) | footprint calibration (rd_step5/calibration.json) and patches: real train | – | within (train) |
 | step 6 real_scene_patch, step 7 real_scene_simobj / patch_all | scene table = real train labels; patches = real train windows | – | within (train) |
@@ -83,3 +83,13 @@ this earlier use.
 - Shared val/test touches (recipe grid, fine-tune length, MVRSS tvt scaling, the gate's one test pass) apply to every
   arm equally and are disclosed, not rerun.
 - Wording: "N sequences" must be read as N 8-frame windows (13–18 recordings); state it in every figure and table.
+
+## Correction, 2026-12-29
+
+- **tuned used real val.** Its set of fixes was the one with the highest mean AP@2 on real val (`results/tuning/best.json`),
+  with the earlier detector and metric. The choice can only favour tuned on val. "tuned trains worse than coherent" is
+  therefore not explained by it, but the paper must disclose it, and tuned may not be described as val-blind.
+- **From now on** no simulator, generator or snapshot is chosen on real val or test. Choices use splits by recording
+  inside the N permitted clips.
+- **What the N = 25 clips contain** (100 scored frames, 4 per clip): clip choice 0: 8 pedestrian, 8 cyclist and 40 car
+  labels from 13 recordings; choice 1: 36 / 32 / 43 from 12; choice 2: 16 / 27 / 20 from 11.
