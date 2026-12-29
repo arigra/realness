@@ -135,5 +135,5 @@ registered). Contrasts: Welch 95% CIs, Holm within pre-registered families, reco
 ## State of the repository (updated 2026-12-29)
 All finished runs, scripts and notes are committed on `ablation`. The paper pack (`results/paper/`) is rebuilt with
 `scripts/journal_pack.py`, `scripts/rd_repro_table.py` and `scripts/rd_lowdata_table.py`. Left out on purpose: two
-partial runs that were restarted (`*requeue*`). Not run yet: the second detector (`second_detector_amendment.md`) and
+partial runs that were restarted (`*requeue*`). Not run yet: the second detector (`second_detector_reduced_prereg.md`, registered 2026-12-29) and
 the final test (`scripts/rd_final_test.py`).

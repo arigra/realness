@@ -90,8 +90,8 @@ def main():
         model.load_state_dict(s["model"])
         opt.load_state_dict(s["opt"])
         step = s["step"]
-        torch.set_rng_state(s["rng"])
-        torch.cuda.set_rng_state(s["cuda_rng"])
+        torch.set_rng_state(s["rng"].cpu())
+        torch.cuda.set_rng_state(s["cuda_rng"].cpu())
         print(f"resumed at step {step} of {total}", flush=True)
     print(f"{name}: {train.n} synthetic train samples ({a.source}), batch {bs}, {steps_per_epoch} steps/epoch, "
           f"{total} steps, checkpoint every {every}; recipe from results/rd_gate/selected.json: "
