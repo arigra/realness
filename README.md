@@ -1,5 +1,28 @@
 # realness
 
+Code and results for the paper **"Realism Is Not Utility"**: what makes synthetic radar range-Doppler maps useful for
+training a detector. Current work is on the `ablation` branch.
+
+## Where the paper's results are
+
+| what | where |
+|---|---|
+| every run, one row each (score, per-class AP, seed, plan, commit) | `results/paper/experiments.csv` |
+| every dataset variant, one row each (what changed, real data used, mean score) | `results/paper/variants.csv`, `docs/notes/reproducibility.md` |
+| low-data tables (real only, simulator first, generator first) | `results/paper/lowdata.md` |
+| figures and the exact numbers behind them | `results/paper/figures/`, `results/paper/captions.md` |
+| list of all experiments and decisions, by date | `docs/notes/EXPERIMENT_INDEX.md` |
+| raw score file of each run | `results/rd_*/val/*.json` |
+| simulator, detector, score | `src/coherent_sim.py`, `src/rd_detector.py`, `src/rd_metric.py` |
+
+Rebuild after new runs (CPU; the figures need the cached maps in `data/`):
+
+    python scripts/journal_pack.py && python scripts/rd_repro_table.py && python scripts/rd_lowdata_table.py
+
+Scores are on real CARRADA validation data. Datasets and trained weights stay on the cluster (`data/`, not in git).
+
+# Earlier phase: Study 1 (October 2026)
+
 **Question.** Can a cheap measure of how realistic synthetic radar data looks
 predict how much it helps a detector on real data, in the setting where there
 is too little labelled real data to check that directly?

@@ -58,6 +58,11 @@ V = {  # set: (family, parent, intervention, real-data access)
                           TRAIN_PATCH + " + real empty train windows"),
     "real_patch_shuffled": ("coherent renderer", "real_scene_patch_all", "patches permuted within class across objects",
                             TRAIN_PATCH),
+    "abl_E1": ("coherent renderer", "real_scene_simobj", "coherent's objects with the real donor boxes",
+               "real train labels and boxes"),
+    "abl_E2": ("coherent renderer", "real_scene_patch_all", "real patches with the simulator's boxes", TRAIN_PATCH),
+    "abl_patch_simboxes": ("coherent renderer", "real_scene_patch", "step-6 maps with the simulator's boxes",
+                           TRAIN_PATCH),
     "gen_real_scenes": ("DiT generator", "–", "radSeq DiT fine-tuned on all train windows, real object lists",
                         "real train maps + labels; snapshot chosen on real val"),
     **{f"recipe_R{i}": ("coherent renderer", "coherent", t, a) for i, t, a in (

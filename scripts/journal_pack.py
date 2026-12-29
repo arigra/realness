@@ -33,7 +33,7 @@ FIGS = OUT / "figures"
 CLASSES = ("pedestrian", "cyclist", "car")
 RADII = (1, 2, 4)
 VAL_DIRS = ("rd_gate", "rd_truth", "rd_swap", "rd_step5", "rd_step6", "rd_step7", "rd_step8", "rd_gen", "rd_gencurve",
-            "rd_gapladder", "rd_det2")
+            "rd_gapladder", "rd_ablation", "rd_det2")
 # Okabe-Ito (colour-blind safe), fixed order; text stays black
 C = {"a": "#000000", "b": "#0072B2", "c": "#E69F00", "d": "#009E73", "e": "#CC79A7", "R1": "#D55E00",
      "R2": "#56B4E9", "R3": "#F0E442", "R4": "#999999"}
@@ -81,6 +81,8 @@ def _prereg(d, src):
         return "rd_gate_prereg.md"
     if d == "rd_gapladder":
         return "journal_batch_prereg.md"
+    if d == "rd_ablation":
+        return "supervision_ablation_prereg.md"
     if d == "rd_det2":
         return "journal_batch2_prereg.md"
     if src.startswith("ft_a55k") or "_d" in src.rsplit("_n", 1)[-1]:
@@ -493,7 +495,7 @@ def fig7(runs):
     nums = {}
     for arm, lab in arms.items():
         pts = sorted((int(s.rsplit("_n", 1)[1]), runs.seeds(s)) for s in runs.by
-                     if s.startswith(f"ft_{arm}_n") and runs.seeds(s))
+                     if re.fullmatch(rf"ft_{arm}_n\d+", s) and runs.seeds(s))   # first clip draw only
         if not pts:
             continue
         ns = [n for n, _ in pts]
@@ -512,7 +514,8 @@ def fig7(runs):
     ax.legend(frameon=False, fontsize=7)
     save(fig, "fig7_lowdata_curve",
          "Low-data curve: real val score after a 5,000-step real-N fine-tune, by initialisation (line = seed mean, "
-         "open dots = seeds).\nSeeds 2-3 of most points are queued (journal batch part b); n per point is listed below.",
+         "open dots = seeds).\nFirst choice of real clips only; the other choices and the 55,000-step control are in "
+         "results/paper/lowdata.md.",
          nums)
 
 

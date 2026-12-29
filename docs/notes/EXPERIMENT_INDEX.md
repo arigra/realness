@@ -88,6 +88,11 @@ registered). Contrasts: Welch 95% CIs, Holm within pre-registered families, reco
 | 12-23 | transplant without physics (arm f) | is the physics in the transplant worth anything? | f at N = 25, 100 | – | prepared, not submitted | open | `rd_transplant_nophys_prereg.md`; 62c545d |
 | 12-23 | physics-constrained data distillation (Idea 1) | can a scene sampler be learned by gradient matching? | feasibility note; Phase A differentiable renderer (`src/coherent_diff.py`) | – | renderer differentiable at scatterer level; 17.1 s per 32 × 5 forward+backward (unbatched); Phase A code WIP, tests not run | **paused** (e141988) for the recipe go/no-go | `idea_physics_distillation.md`; `src/coherent_diff.py`, `scripts/rd_distill_phaseA.py` (untracked) |
 | 12-23 → 12-24 | **scene-recipe test** (stage 1) | does the scene recipe matter at N = 25? | R1 fit-to-real-25, R2 wide, R3 close-slow cars, R4 weak classes; b seeds 2–3 | R 1; b 1–3 | synthetic only: R1 0.189, R2 0.181, R3 0.153, R4 0.139 (coherent 0.179 s1); after ft: **R1 0.226**, R2 0.197, R3 0.188, R4 0.184; **b mean 0.2106** (0.2055 / 0.2121 / 0.2142) | stage 1 only, no verdict (the 0.044 pass rule is withdrawn; **stage 2 dropped 2026-12-26**, R1–R4 stay single-seed and exploratory); by seed 1, stage 2 would have been R1 (+0.015) and R2 | `rd_recipe_prereg.md`; `results/rd_recipe/report.json`, `results/rd_gen/val/recipe_*`, `results/rd_gencurve/val/ft_{R*,b}_n25_*` |
+| 12-26 → 12-27 | **label ablation** (look × boxes) | do real patches help by their look or by their boxes? | abl_E1 (simulated objects, real boxes), abl_E2 (real patches, simulator boxes), abl_patch_simboxes (step 6 maps, simulator boxes) | 1–3 | E1 0.111 (one seed 0.028; 28% of car boxes miss the peak), E2 0.223, patch_simboxes 0.164; simobj 0.228, patch_all 0.326 | neither change alone raises the score; only both together (interaction +0.220, Holm p 0.09) | `supervision_ablation_prereg.md`; `results/rd_ablation/` |
+| 12-26 → 12-27 | steps 6 and 8, seeds 2–3 | are the one-seed numbers stable? | real_scene_patch, real_bg_simobj | 1–3 | 0.176 / 0.186 | the partial mix and a real background alone do not beat simobj (0.228) | `results/rd_step6/`, `results/rd_step8/` |
+| 12-27 → 12-28 | data-size curve, seeds 2–3 | are arms a, b, c stable? | a, b, c at N = 25, 50, 100, 250 | 1–3 | b above a at every N, c below a at every N | b leads, c hurts (one generator per N) | `results/paper/lowdata.md`; `results/rd_gencurve/` |
+| 12-28 → 12-29 | other choices of real clips | is b's lead a lucky choice of clips? | a, b at N = 25, 50, draws 1–2 | 1–3 | mean over 3 choices: a 0.179 / 0.203, b 0.258 / 0.276 | b leads in every choice | `journal_batch2_prereg.md`; `results/paper/lowdata.md` |
+| 12-29 | 55,000-step control | is b's lead only longer training? | a at N = 25, 50 with 55,000 steps | 1–3 | 0.140 / 0.165 (a 0.155 / 0.201; b 0.211 / 0.264) | no: training longer on the same clips lowers the score | `journal_batch2_prereg.md`; `results/paper/lowdata.md` |
 
 ## Key decisions, and why
 
@@ -127,9 +132,8 @@ registered). Contrasts: Welch 95% CIs, Holm within pre-registered families, reco
 | `gap_ladder.md` | gap-ladder donors, class counts, compositing, fixed rules |
 | `journal_batch2_prereg.md` | batch 2 (subset redraws, step-6 seeds, ResNet-18 second detector, compute-matched control, frozen final test) |
 
-## Not committed (updated 2026-12-25)
-The result files and scripts listed here earlier were committed in a1b4c1f. The journal batch (docs/notes/journal_batch_prereg.md,
-aeace9a) adds results under `results/rd_gapladder/` and more seeds in the existing directories as its jobs finish; the
-paper pack (`scripts/journal_pack.py` → `results/paper/`) is rebuilt from whatever exists. Still uncommitted, and
-unrelated to these experiments: local edits to `benchmarks/` and `src/figures.py`, plus `notebooks/carrada_simulators.ipynb`,
-`src/sim_explain.py` and `tests/test_sim_explain.py`.
+## State of the repository (updated 2026-12-29)
+All finished runs, scripts and notes are committed on `ablation`. The paper pack (`results/paper/`) is rebuilt with
+`scripts/journal_pack.py`, `scripts/rd_repro_table.py` and `scripts/rd_lowdata_table.py`. Left out on purpose: two
+partial runs that were restarted (`*requeue*`). Not run yet: the second detector (`second_detector_amendment.md`) and
+the final test (`scripts/rd_final_test.py`).
