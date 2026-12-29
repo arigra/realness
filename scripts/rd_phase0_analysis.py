@@ -243,6 +243,17 @@ def families():
         "S simulators": ("primary", {"coherent - tuned": D_("coherent", "tuned"),
                                      "coherent - eng_obj_ped": D_("coherent", "eng_obj_ped"),
                                      "real positions - coherent": D_("simobj", "coherent")})}
+    d = "det2:"
+    f["G second detector (registered in second_detector_reduced_prereg.md)"] = ("primary", {
+        "G1 coherent - tuned": D_(d + "coherent", d + "tuned"),
+        "G2 coherent - eng_obj_ped": D_(d + "coherent", d + "eng_obj_ped"),
+        "G3 real positions - coherent": D_(d + "real_scene_simobj", d + "coherent"),
+        "G4 N = 25: simulator first - real only, mean of 3 clip choices": D_(d + "b25_mean3", d + "a25_mean3"),
+        "G5 N = 25: generator first - real only": D_(d + "ft_c_n25", d + "ft_a_n25")})
+    f["Second detector, N = 25, per clip choice and equal length (secondary, not corrected as registered tests)"] = (
+        "primary", {**{f"clip choice {i}: simulator first - real only": D_(f"{d}ft_b_n25{x}", f"{d}ft_a_n25{x}")
+                       for i, x in enumerate(("", "_d1", "_d2"))},
+                    "simulator first - real only 55,000 steps": D_(d + "ft_b_n25", d + "ft_a55k_n25")})
     return f
 
 
@@ -258,13 +269,12 @@ def analyse():
     G = {k: {s: [g(d[i]) for i in sorted(d)] for s, d in by.items()} for k, g in get.items()}
     boot = {s: np.mean([A[n]["boot"] for n in d.values()], 0) for s, d in by.items()}
     loro = {s: np.mean([A[n]["loro"] for n in d.values()], 0) for s, d in by.items()}
-    for n in (25, 50):
-        for arm in "ab":
-            sets = [f"ft_{arm}_n{n}{x}" for x in ("", "_d1", "_d2")]
-            if all(len(by.get(s, {})) == 3 for s in sets):
-                G["primary"][f"{arm}{n}_mean3"] = [float(np.mean([G["primary"][s][k] for s in sets])) for k in range(3)]
-                boot[f"{arm}{n}_mean3"] = np.mean([boot[s] for s in sets], 0)
-                loro[f"{arm}{n}_mean3"] = np.mean([loro[s] for s in sets], 0)
+    for d, n, arm in ((d, n, arm) for d in ("", "det2:") for n in (25, 50) for arm in "ab"):
+        sets, key = [f"{d}ft_{arm}_n{n}{x}" for x in ("", "_d1", "_d2")], f"{d}{arm}{n}_mean3"
+        m = {len(by.get(s, {})) for s in sets}
+        if len(m) == 1 and min(m) >= 2:
+            G["primary"][key] = [float(np.mean([G["primary"][s][k] for s in sets])) for k in range(min(m))]
+            boot[key], loro[key] = (np.mean([q[s] for s in sets], 0) for q in (boot, loro))
     res = {"n_runs": len(names), "missing": [n for n in R if n not in names], "recordings": data()["recs"],
            "rescoring": {n: {"stored": R[n]["stored"], "independent": A[n]["primary"]} for n in names}, "families": {}}
     dif = {n: abs(v["stored"] - v["independent"]) for n, v in res["rescoring"].items()}
